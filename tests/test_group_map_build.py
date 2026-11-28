@@ -56,12 +56,12 @@ def _digests() -> list[str]:
 
 
 def test_accepted_data_and_page_equal_the_rendered_snapshot() -> None:
-    """Pass the check normally and under -O for all 55 projects, leaving accepted bytes unchanged."""
+    """Pass the check normally and under -O for all 56 projects, leaving accepted bytes unchanged."""
     before = _digests()
     for optimized in (False, True):
         result = run_cli(SCRIPT, "--check", optimize=optimized)
         assert result.returncode == 0, result.stdout + result.stderr
-        assert result.stdout == "CHECK PASSED\tprojects\t55\n"
+        assert result.stdout == "CHECK PASSED\tprojects\t56\n"
     assert before == _digests()
 
 
@@ -87,18 +87,23 @@ def test_public_render_returns_the_accepted_bytes_without_writing() -> None:
 
 
 def test_accepted_data_bind_the_snapshot_and_every_cited_project() -> None:
-    """Bind the data to the exact snapshot bytes and to the 54 cited projects plus the atlas."""
+    """Bind the data to the exact snapshot bytes and to the 54 cited projects plus the atlas and challenge."""
     data = json.loads(DATA.read_text(encoding="utf-8"))
     cited = {r["project_id"] for r in json.loads(CITATIONS.read_text(encoding="utf-8"))["records"]}
     assert data["source_snapshot"]["sha256"] == hashlib.sha256(SNAPSHOT.read_bytes()).hexdigest()
-    assert {p["name"] for p in data["projects"]} == cited | {"ATLAS-REACTORUM"}
+    assert {p["name"] for p in data["projects"]} == cited | {
+        "ATLAS-REACTORUM",
+        "challenges-competitions",
+    }
     assert all(p["owning_groups"] == ["SCPN-REACTOR-SYSTEMS"] for p in data["projects"])
     released = {p["name"] for p in data["projects"] if p["status"] == "released"}
-    assert released == {p["name"] for p in data["projects"] if p["packages"]}
+    assert released == {
+        p["name"] for p in data["projects"] if p["packages"] or p["research_artifact"]
+    }
     assert data["format"] == "ecosystem-projects/1.0"
     page = PAGE.read_text(encoding="utf-8")
     assert all(p["name"] in page for p in data["projects"])
-    assert "SCPN-PHWR-CORE exclusively owns heavy-water pressure tubes" in page
+    assert "Heavy-water pressure-tube design and on-power refuelling interfaces." in page
     assert "belongs to SCPN-CHANNEL-CORE." in page and " F3 " not in page and "F13" not in page
 
 
@@ -171,6 +176,11 @@ def _atlas_duplicate(snapshot: dict[str, Any]) -> None:
         (_top("captured", None), "full ISO date"),
         (_top("count", 54), "count differs"),
         (_top("records", {}), "count differs"),
+        (_top("supplementary_entries", ["unlisted"]), "unknown supplementary entries"),
+        (
+            _manifest("SCPN-PWR-CORE", "category", "research_challenge"),
+            "declares no known family",
+        ),
         (_atlas_duplicate, "duplicated or unordered"),
         (_drop, "name different projects"),
         (_rename, "no retained portfolio citation"),
@@ -252,7 +262,7 @@ def test_release_without_classifier_or_commercial_line_is_stated_as_such(tmp_pat
     result = run_cli(SCRIPT, "--source", str(source), "--output-dir", str(bundle))
     assert result.returncode == 0, result.stdout + result.stderr
     page = (bundle / PAGE.name).read_text(encoding="utf-8")
-    assert "| PyPI scpn-fusion 4.0.0 |" in page and "PyPI scpn-mif-core 0.1.1 (pre-alpha)" in page
+    assert "| PyPI scpn-fusion 4.1.0 |" in page and "PyPI scpn-mif-core 0.1.1 (pre-alpha)" in page
     assert "Every project states AGPL-3.0-or-later.\n" in page
     data = json.loads((bundle / DATA.name).read_text(encoding="utf-8"))
     fusion = next(p for p in data["projects"] if p["name"] == "SCPN-FUSION-CORE")

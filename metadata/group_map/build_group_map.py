@@ -11,7 +11,7 @@
 The accepted source snapshot records, for every repository of the group, values
 read from that repository's own files, from the public Python index and from
 the public repository listing. This builder derives the project data file, the
-public page with its diagram from that snapshot and from the retained
+public page from its template, that snapshot and from the retained
 portfolio citations. It reads nothing else and reaches no network.
 """
 
@@ -25,6 +25,7 @@ import re
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from string import Template
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,6 +33,7 @@ SNAPSHOT = Path(__file__).with_name("source_snapshot.json")
 CITATIONS = ROOT / "metadata/reactor_portfolio/links.v1.json"
 GROUP = "SCPN-REACTOR-SYSTEMS"
 ATLAS = "ATLAS-REACTORUM"
+CHALLENGE = "challenges-competitions"
 REGISTRY_OWNER = ("SCPN-PHASE-ORCHESTRATOR", "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL")
 OUTPUTS = {
     "data": Path("metadata/group_map/ecosystem_projects.json"),
@@ -46,6 +48,7 @@ FAMILIES = {
     "hybrid_composition": "Hybrid composition scaffolds",
     "catalogue": "Catalogue scaffold",
     "evidence_library": "Evidence library",
+    "research_challenge": "Research challenges",
 }
 MANIFEST_FAMILY = {
     "reactor-domain.json": "fusion_device",
@@ -56,7 +59,12 @@ CITED_CATEGORY = {
     "shared_kernel_library": "shared_kernel_library",
     "solver_library": "solver_library",
 }
-KIND = {"solver_library": "package", "shared_kernel_library": "package", "evidence_library": "tool"}
+KIND = {
+    "solver_library": "package",
+    "shared_kernel_library": "package",
+    "evidence_library": "tool",
+    "research_challenge": "tool",
+}
 MATURITIES = {"architecture_only", "computational_prototype"}
 CLASSIFIERS = {
     "Development Status :: 2 - Pre-Alpha": "pre-alpha",
@@ -70,16 +78,7 @@ GROUP_TITLES = {
     "SCPN-QUANTUM-COMPUTING-SYSTEMS": "SCPN Quantum Computing Systems",
     "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL": "SCPN Systems Integration and Control",
 }
-HEADER = """<!--
-SPDX-License-Identifier: AGPL-3.0-or-later
-Commercial license available
-© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-© Code 2020–2026 Miroslav Šotek. All rights reserved.
-ORCID: 0009-0009-3560-0851
-Contact: www.anulum.li | protoscience@anulum.li
-ATLAS REACTORUM — SCPN Reactor Systems group and project map
--->
-"""
+TEMPLATE = Path(__file__).with_name("ecosystem_template.md")
 
 
 def load_snapshot(path: Path) -> dict[str, Any]:
@@ -116,6 +115,8 @@ def load_snapshot(path: Path) -> dict[str, Any]:
     names = [record["project"] for record in records]
     if names != sorted(set(names)):
         raise ValueError("source snapshot projects are duplicated or unordered")
+    if snapshot.get("supplementary_entries", []) not in ([], [CHALLENGE]):
+        raise ValueError("source snapshot has unknown supplementary entries")
     return snapshot
 
 
@@ -168,13 +169,15 @@ def family_of(record: dict[str, Any], cited: dict[str, str]) -> str:
     manifest = record["manifest"]
     if name == ATLAS and manifest is None and name not in cited:
         return "evidence_library"
+    if name == CHALLENGE and manifest is None and name not in cited:
+        return "research_challenge"
     if name not in cited:
         raise ValueError(f"{name} has no retained portfolio citation")
     if manifest is None:
         family = cited[name]
     else:
         family = MANIFEST_FAMILY.get(manifest["file"]) or manifest["category"]
-    if family not in FAMILIES or family == "evidence_library":
+    if family not in FAMILIES or family in {"evidence_library", "research_challenge"}:
         raise ValueError(f"{name} declares no known family")
     if CITED_CATEGORY.get(family, family) != cited[name]:
         raise ValueError(f"{name} family differs from its retained citation")
@@ -221,6 +224,19 @@ def _device(manifest: dict[str, Any]) -> dict[str, Any] | None:
 
 def _status(record: dict[str, Any], maturity: str | None) -> tuple[str, str]:
     index = record["index"]
+    if record["project"] == CHALLENGE:
+        doi = record.get("published_research_artifact")
+        tag = record.get("publication_tag")
+        if (
+            record["hosting"]["visibility"] != "public"
+            or not isinstance(doi, str)
+            or not re.fullmatch(r"10\.\d{4,9}/[-._;()/A-Za-z0-9]+", doi)
+            or not tag
+            or tag != record.get("latest_release_tag")
+            or not record["release_tags"]
+        ):
+            raise ValueError("challenge has no tagged public research archive")
+        return "released", f"public research archive {doi} with tag {tag}"
     if index and record["release_tags"]:
         return "released", f"index entry {index['name']} {index['version']} with release tags"
     if maturity == "architecture_only":
@@ -322,6 +338,16 @@ def build_data(
                     "value": index["version"] if index else None,
                     "source": f"index entry {index['name']}" if index else None,
                 },
+                "source_version": record.get("source_version"),
+                "repository_tag": record.get("latest_release_tag"),
+                "research_artifact": (
+                    {
+                        "doi": record["published_research_artifact"],
+                        "tag": record["publication_tag"],
+                    }
+                    if family == "research_challenge"
+                    else None
+                ),
                 "maturity": {
                     "value": classifier,
                     "source": "pyproject.toml classifier" if classifier else None,
@@ -344,7 +370,8 @@ def build_data(
                 "links": _links(record),
             }
         )
-    if {project["name"] for project in projects} != set(cited) | {ATLAS}:
+    expected = set(cited) | {ATLAS} | set(snapshot.get("supplementary_entries", []))
+    if {project["name"] for project in projects} != expected:
         raise ValueError("source snapshot and portfolio citations name different projects")
     return {
         "format": "ecosystem-projects/1.0",
@@ -356,6 +383,9 @@ def build_data(
 
 
 def _cell(text: str) -> str:
+    text = re.sub(r"; ([a-z])", lambda match: ". " + match[1].upper(), text)
+    text = text.replace("; ", ". ")
+    text = re.sub(r"; ([a-z])", lambda match: ". " + match[1].upper(), text)
     return text.replace("|", "\\|")
 
 
@@ -364,243 +394,123 @@ def _name(project: dict[str, Any]) -> str:
     return f"[{project['name']}]({url})" if url else project["name"]
 
 
-def _is_local_scaffold(project: dict[str, Any]) -> bool:
-    return (
-        project["repository"]["visibility"] == "not published"
-        and project["status"] == "architecture stage"
-        and project["declared_evidence_maturity"]["value"] == "architecture_only"
-        and not project["packages"]
-    )
-
-
-def _device_row(project: dict[str, Any]) -> str:
-    device = project["device"]
-    cells = [
-        _name(project),
-        device["confinement_family"].replace("_", " "),
-        ", ".join(f"`{item}`" for item in device["configurations"]),
-        str(device["implemented_capabilities"]),
-        project["status"],
-        f"`{project['declared_evidence_maturity']['value']}`",
-    ]
-    return "| " + " | ".join(cells) + " |"
+STATUS_LABELS = {
+    "released": "Released",
+    "under development": "In development",
+    "architecture stage": "Scaffold",
+}
+CONFINEMENT_LABELS = {
+    "magnetic_closed": "Closed magnetic confinement",
+    "magnetic_open": "Open magnetic confinement",
+    "self_magnetic": "Self-magnetic confinement",
+    "electrostatic": "Electrostatic confinement",
+    "beam_target": "Beam–target concepts",
+    "inertial": "Inertial confinement",
+    "magneto_inertial": "Magneto-inertial confinement",
+    "hybrid": "Hybrid confinement",
+    "extension": "Other fusion concepts",
+}
 
 
 def _project_row(project: dict[str, Any]) -> str:
-    repository = project["repository"]
-    name = _name(project)
-    package = "none"
+    package = ""
     if project["packages"]:
         package = f"{project['packages'][0]['index']} {project['version']['value']}"
-        if project["maturity"]["value"]:
-            package += f" ({project['maturity']['value']})"
+        maturity = project["maturity"]["value"]
+        if maturity:
+            package += f" ({maturity})"
+    elif artifact := project["research_artifact"]:
+        package = f"[Archive {artifact['tag']}](https://doi.org/{artifact['doi']})"
+    elif project["source_version"]:
+        package = f"Source {project['source_version']}"
+    elif project["repository_tag"]:
+        package = f"Repository {project['repository_tag']}"
+    device = project["device"]
+    function = _cell(project["function"]).rstrip(".") + "."
+    if device:
+        configurations = ", ".join(item.replace("_", " ") for item in device["configurations"])
+        function = f"{CONFINEMENT_LABELS[device['confinement_family']]}."
+        if configurations:
+            function += f" Configurations include {_cell(configurations)}."
     declared = project["declared_evidence_maturity"]["value"]
-    cells = [
-        name,
-        _cell(project["function"]),
-        project["status"],
-        f"`{declared}`" if declared else "not declared",
-        repository["visibility"],
-        package,
-    ]
+    cells = (
+        _name(project),
+        function,
+        STATUS_LABELS[project["status"]],
+        project["repository"]["visibility"].capitalize(),
+        declared.replace("_", " ").capitalize() if declared else "Unstated",
+        package or "Unstated",
+    )
     return "| " + " | ".join(cells) + " |"
 
 
-def _cross_group(data: dict[str, Any]) -> dict[tuple[str, str, str], list[dict[str, Any]]]:
-    grouped: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
-    for project in data["projects"]:
-        for link in project["links"]:
-            if link["to_group"] != GROUP:
-                key = (link["to_group"], link["to"], link["kind"])
-                grouped.setdefault(key, []).append({"project": project, "link": link})
-    return dict(sorted(grouped.items()))
-
-
-def _diagram(data: dict[str, Any]) -> list[str]:
-    projects = data["projects"]
-    lines = [
-        "```mermaid",
-        "flowchart LR",
-        '  subgraph reactor["SCPN Reactor Systems"]',
-        "    direction TB",
-    ]
+def _project_tables(projects: list[dict[str, Any]]) -> str:
+    lines = []
     for family, title in FAMILIES.items():
-        members = [p for p in projects if p["family"] == family]
-        states = ", ".join(
-            f"{sum(1 for p in members if p['status'] == status)} {status}"
-            for status in STATUS_ORDER
-            if any(p["status"] == status for p in members)
-        )
-        lines.append(f'    {family}["{title}<br/>{states}"]')
-    lines.append("  end")
-    cross = _cross_group(data)
-    for group in sorted({key[0] for key in cross}):
-        lines += [f'  subgraph {_node(group)}["{GROUP_TITLES[group]}"]', "    direction TB"]
-        lines += [
-            f'    {_node(target)}["{target}"]'
-            for target in sorted({k[1] for k in cross if k[0] == group})
-        ]
-        lines.append("  end")
-    users = sum(1 for p in projects if _installs_kernels(p))
-    lines.append(
-        f'  fusion_device -->|"{users} install it at a pinned commit"| shared_kernel_library'
-    )
-    edges = sorted(
-        {
-            (entry["project"]["family"], target, kind)
-            for (_group, target, kind), entries in cross.items()
-            for entry in entries
-        }
-    )
-    lines += [f'  {family} -.->|"{kind}"| {_node(target)}' for family, target, kind in edges]
-    lines.append("```")
-    return lines
+        members = [project for project in projects if project["family"] == family]
+        if members:
+            lines.extend(
+                [
+                    f"### {title} ({len(members)})",
+                    "",
+                    "| Project | Scope | Status | Repository | Declared evidence maturity | Version |",
+                    "| --- | --- | --- | --- | --- | --- |",
+                    *(_project_row(project) for project in members),
+                    "",
+                ]
+            )
+    return "\n".join(lines).rstrip()
 
 
-def _node(name: str) -> str:
-    return name.lower().replace("-", "_")
-
-
-def _installs_kernels(project: dict[str, Any]) -> bool:
-    return any(
-        link["to"] == "SCPN-REACTOR-KERNELS" and link["kind"] == "package dependency"
-        for link in project["links"]
-    )
+def _declared_links(projects: list[dict[str, Any]]) -> str:
+    lines = ["| From | To | Kind | Source |", "| --- | --- | --- | --- |"]
+    grouped: dict[tuple[str, str, str], list[tuple[dict[str, Any], dict[str, str]]]] = {}
+    for project in projects:
+        for link in project["links"]:
+            key = (link["to_group"], link["to"], link["kind"])
+            grouped.setdefault(key, []).append((project, link))
+    for (group, target, kind), entries in sorted(grouped.items()):
+        destination = target if group == GROUP else f"{target} ({GROUP_TITLES[group]})"
+        if len(entries) > 1 and all(p["family"] == "fusion_device" for p, _ in entries):
+            parents = f"{len(entries)} fusion device cores"
+            source = (
+                "Per-core manifests"
+                if kind == "pinned contract"
+                else "Per-core package requirements"
+            )
+            lines.append(
+                f"| {parents} | {destination} | {kind} | {source} in the project records |"
+            )
+            continue
+        for project, link in entries:
+            lines.append(
+                f"| {project['name']} | {destination} | {kind} | {_cell(link['evidence'])} |"
+            )
+    return "\n".join(lines)
 
 
 def render_page(data: dict[str, Any]) -> str:
-    """Render the public group and project map from the project data.
-
-    Parameters
-    ----------
-    data : dict
-        Project data returned by :func:`build_data`.
-
-    Returns
-    -------
-    str
-        Complete Markdown page.
-    """
+    """Render the public map from the accepted template and project data."""
     projects = data["projects"]
-    as_of = data["as_of"]
-    counts = {status: sum(1 for p in projects if p["status"] == status) for status in STATUS_ORDER}
-    kernel_users = sum(1 for p in projects if _installs_kernels(p))
-    pinned = sum(
-        1 for p in projects if any(link["kind"] == "pinned contract" for link in p["links"])
+    counts = ", ".join(
+        f"{sum(project['status'] == status for project in projects)} {label}"
+        for status, label in zip(
+            STATUS_ORDER, ("released", "in development", "scaffolds"), strict=True
+        )
     )
     licences = sorted({p["licence"] for p in projects})
-    commercial = all(p["commercial_licence_available"] for p in projects)
-    lines = [
-        HEADER,
-        "# SCPN Reactor Systems — group and project map",
-        "",
-        "This page is generated by `metadata/group_map/build_group_map.py` from the dated source",
-        f"snapshot of {as_of} and is not edited by hand. The same data are in",
-        "[`ecosystem_projects.json`](../metadata/group_map/ecosystem_projects.json); how they are",
-        "collected and what they do not establish is in the",
-        "[group map contract](../metadata/group_map/README.md).",
-        "",
-        "## What the group does",
-        "",
-        "The SCPN Reactor Systems Research Group models reactor systems. It keeps solver libraries, one",
-        "shared kernel library, one repository per device family and this atlas of reactor technology.",
-        "It has no single workbench: each repository owns one responsibility. A place in the tables",
-        "states a responsibility, not that a project is complete, validated or certified.",
-        "",
-        *_diagram(data),
-        "",
-        "Lines in the diagram are for navigation. The solid line is a package dependency inside the",
-        "group. Dashed lines are optional interfaces or data-only pins that can be checked in the",
-        "cited files; none is a hard dependency between groups.",
-        "",
-        "## Where a newcomer starts",
-        "",
-        "- To run something: SCPN-FUSION-CORE, the tokamak solver and control library. Its own README",
-        "  states which of its validation lanes are accepted and which are blocked or failing.",
-        "- To read about reactor technology with sources: this atlas, a static site with no installation.",
-        "- To see how one device family is described: any fusion device core below.",
-        "",
-        "## Words used",
-        "",
-        "- **Status** uses the common scale of the ecosystem. *Released*: a package on the public index",
-        "  and a release tag. *Under development*: a public repository without a package release.",
-        "  *Architecture stage*: the repository declares `architecture_only`.",
-        "- **Declared evidence maturity** is the repository's own statement in its manifest, per",
-        "  capability. Neither this atlas nor the group validates it.",
-        "- **Not published** means a local repository without a public remote.",
-        "",
-        f"## Projects on {as_of}",
-        "",
-        "Counts are computed from the data and are the state on that date, never a total or a target: "
-        + ", ".join(f"{counts[status]} {status}" for status in STATUS_ORDER if counts[status])
-        + ".",
-        "",
-    ]
-    for family, title in FAMILIES.items():
-        members = [p for p in projects if p["family"] == family]
-        lines += [f"### {title}", ""]
-        if family == "fusion_device":
-            members.sort(key=lambda p: (p["device"]["confinement_family"], p["name"]))
-            lines += [
-                "Every fusion device core is a public repository without a package release. The",
-                "capability count is the number of capabilities its manifest lists as implemented.",
-                "",
-                "| Project | Confinement | Configurations | Capabilities | Status | Declared evidence maturity |",
-                "|---|---|---|---|---|---|",
-                *(_device_row(project) for project in members),
-                "",
-            ]
-            continue
-        if all(_is_local_scaffold(project) for project in members):
-            lines += [
-                "Local and not published. Architecture stage; declared evidence maturity",
-                "`architecture_only`; no package.",
-                "",
-                "| Project | Scope |",
-                "|---|---|",
-                *(f"| {project['name']} | {_cell(project['function'])} |" for project in members),
-                "",
-            ]
-            continue
-        lines += [
-            "| Project | Function | Status | Declared evidence maturity | Repository | Package |",
-            "|---|---|---|---|---|---|",
-            *(_project_row(project) for project in members),
-            "",
-        ]
-    lines += [
-        "## How the parts relate",
-        "",
-        f"- {kernel_users} fusion device cores install the shared kernel library at a pinned commit.",
-        f"- {pinned} fusion device cores pin, as data, a version and digest of the reactor registry kept",
-        "  in SCPN-PHASE-ORCHESTRATOR.",
-        "- The scaffolds hold a reviewed boundary and validation tooling, and no model.",
-        "- This atlas cites every other project of the group with source digests in the",
-        "  [portfolio citations](../metadata/reactor_portfolio/README.md); it validates none of them.",
-        "",
-        "## Links to other groups that can be checked",
-        "",
-        "| From | To | Group of the target | Kind | Where |",
-        "|---|---|---|---|---|",
-    ]
-    for (group, target, kind), entries in _cross_group(data).items():
-        if all(entry["project"]["family"] == "fusion_device" for entry in entries):
-            source = f"{len(entries)} fusion device cores"
-            where = "the manifest of each, as listed per project in the data file"
-            lines.append(f"| {source} | {target} | {GROUP_TITLES[group]} | {kind} | {where} |")
-            continue
-        for entry in entries:
-            source, where = entry["project"]["name"], entry["link"]["evidence"]
-            lines.append(f"| {source} | {target} | {GROUP_TITLES[group]} | {kind} | {where} |")
-    lines += [
-        "",
-        "## Licensing",
-        "",
-        f"Every project states {' or '.join(licences)}"
-        + ("; a commercial licence is available for each." if commercial else "."),
-        "",
-    ]
-    return "\n".join(lines)
+    licence_summary = f"Every project states {' or '.join(licences)}."
+    if all(p["commercial_licence_available"] for p in projects):
+        licence_summary += " A commercial licence is available for each."
+    return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
+        as_of=data["as_of"],
+        entry_count=len(projects),
+        owning_count=sum(p["family"] != "research_challenge" for p in projects),
+        counts=counts,
+        project_tables=_project_tables(projects),
+        declared_links=_declared_links(projects),
+        licensing=licence_summary,
+    )
 
 
 def render(snapshot_path: Path, citations_path: Path) -> dict[str, str]:

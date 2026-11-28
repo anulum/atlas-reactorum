@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+Atlas Reactorum — ecosystem-core-architecture.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="489" viewBox="0 0 1200 489" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Reactor Systems core architecture</title>
+<desc id="diagram-desc">Case inputs feed the project model and its evidence record. Shared kernels may support the model. Atlas and other consumers reference scoped evidence.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#385064"/></marker></defs>
+<rect width="1200" height="489" rx="26" fill="#f4f8fa"/>
+<path d="M26 0 H1174 Q1200 0 1200 26 V114 H0 V26 Q0 0 26 0Z" fill="#103040"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="48" font-size="35" font-weight="700" fill="#ffffff">Reactor Systems core architecture</text>
+<text x="31" y="86" font-size="20" font-weight="400" fill="#dbeaed">A case, execution, comparison and receiving interface each have a distinct owner.</text>
+<rect x="28" y="149" width="350" height="153" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="48" y="187" font-size="26" font-weight="700" fill="#122a3c">Source and case</text>
+<text x="48" y="221" font-size="20" font-weight="400" fill="#385064">Geometry, units, support</text>
+<text x="48" y="250" font-size="20" font-weight="400" fill="#385064">Observable and provenance</text>
+<text x="48" y="284" font-size="19" font-weight="700" fill="#0c675f">Case and reference identity</text>
+<rect x="425" y="149" width="350" height="153" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="445" y="187" font-size="26" font-weight="700" fill="#122a3c">Project-owned model</text>
+<text x="445" y="221" font-size="20" font-weight="400" fill="#385064">Solver or predictor and ports</text>
+<text x="445" y="250" font-size="20" font-weight="400" fill="#385064">Method and applicability</text>
+<text x="445" y="284" font-size="19" font-weight="700" fill="#0c675f">Device or process owner</text>
+<rect x="822" y="149" width="350" height="153" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="842" y="187" font-size="26" font-weight="700" fill="#122a3c">Evidence record</text>
+<text x="842" y="221" font-size="20" font-weight="400" fill="#385064">Method, metric and tolerance</text>
+<text x="842" y="250" font-size="20" font-weight="400" fill="#385064">Artifacts and disposition</text>
+<text x="842" y="284" font-size="19" font-weight="700" fill="#0c675f">Exact supported claim</text>
+<rect x="425" y="337" width="350" height="126" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="445" y="375" font-size="26" font-weight="700" fill="#122a3c">Reactor Kernels</text>
+<text x="445" y="409" font-size="20" font-weight="400" fill="#385064">Optional shared numerics</text>
+<text x="445" y="438" font-size="20" font-weight="400" fill="#385064">Pinned version where declared</text>
+<rect x="822" y="337" width="350" height="126" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="842" y="375" font-size="26" font-weight="700" fill="#122a3c">Consumers</text>
+<text x="842" y="409" font-size="20" font-weight="400" fill="#385064">Atlas cites evidence</text>
+<text x="842" y="438" font-size="20" font-weight="400" fill="#385064">Studio and Discovery use scope</text>
+<path d="M378 215 L421 215" fill="none" stroke="#0c675f" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M775 215 L818 215" fill="none" stroke="#0c675f" stroke-width="3" marker-end="url(#arrow)"/>
+<path d="M600 337 L600 306" fill="none" stroke="#0c675f" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<path d="M997 302 L997 333" fill="none" stroke="#0c675f" stroke-width="3" marker-end="url(#arrow)"/>
+</g>
+</svg>

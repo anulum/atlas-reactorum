@@ -105,6 +105,13 @@ const ASSETS = new Set([
   ".yml",
   ".zip",
 ]);
+// Static illustrations owned and rendered by the ecosystem map.
+const DOCUMENTATION_FIGURES = new Set([
+  "docs/assets/ecosystem-core-architecture.svg",
+  "docs/assets/ecosystem-development-gates.svg",
+  "docs/assets/ecosystem-group-contracts.svg",
+  "docs/assets/ecosystem-reactor-families.svg",
+]);
 const NAMED_FILES = new Set([
   ".editorconfig",
   ".gitattributes",
@@ -140,6 +147,7 @@ function main() {
     if (
       !SUPPORTED.has(suffix) &&
       !ASSETS.has(suffix) &&
+      !DOCUMENTATION_FIGURES.has(file) &&
       !NAMED_FILES.has(path.basename(file))
     )
       throw Error(

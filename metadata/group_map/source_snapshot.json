@@ -1,18 +1,21 @@
 {
   "schema": "scpn.reactor-group-source-snapshot.v1",
   "group": "SCPN-REACTOR-SYSTEMS",
-  "captured": "2026-10-12",
+  "captured": "2026-11-28",
+  "supplementary_entries": [
+    "challenges-competitions"
+  ],
   "sources": {
-    "repositories": "local canonical checkouts at the recorded commits",
+    "repositories": "canonical source revisions recorded per entry",
     "index": "https://pypi.org/pypi/<package>/json",
-    "hosting": "public repository listing of github.com/anulum"
+    "hosting": "https://api.github.com/users/anulum/repos"
   },
-  "count": 55,
+  "count": 56,
   "records": [
     {
       "project": "ATLAS-REACTORUM",
-      "commit": "309f75abfc9c5a371833663710f398f3c8c8c949",
-      "commit_date": "2026-10-12",
+      "commit": "1764aa2f340046cee6650556cb7394c1d21852c5",
+      "commit_date": "2026-10-27",
       "package_name": "atlas-reactorum",
       "description": "Evidence-bounded atlas and research library of reactor technology",
       "licence": {
@@ -28,12 +31,14 @@
       },
       "release_tags": 1,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0",
+      "latest_release_tag": "v0.1.0"
     },
     {
       "project": "SCPN-ADS-CORE",
-      "commit": "7e2582bd6072751470449661ca5688ddaeec76ab",
-      "commit_date": "2026-09-29",
+      "commit": "0e525018c46eb2020482f1dd744eeaec4ad64f14",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -49,7 +54,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Subcritical blanket design and a typed beam-target interface; accelerator ownership remains separate.",
         "plan_id": "F10",
@@ -61,12 +66,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-BEAM-TARGET-CORE",
-      "commit": "63633923ff92b33771159b82a90dc2e39307c064",
-      "commit_date": "2026-09-20",
+      "commit": "b83965dae552dba66eae5d78df7b94101cb316ed",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-beam-target-core",
       "description": "Device configuration model of the SCPN-BEAM-TARGET-CORE device family",
       "licence": {
@@ -109,18 +116,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 31
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-BIOCHEM-CORE",
-      "commit": "510da404352f6c424b68611fec7a15c9069eb890",
-      "commit_date": "2026-09-29",
+      "commit": "0d0a27c51c497425146d8c188d6fc57f5fa3140f",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -136,7 +145,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Biochemical reaction engineering design, fermentation and enzymatic-kinetics boundaries.",
         "plan_id": "C6",
@@ -148,12 +157,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-BREED-BURN-CORE",
-      "commit": "c43a70489af6581f4d3aef80f54fe74534b63547",
-      "commit_date": "2026-09-29",
+      "commit": "50faa79ccbcc08f98f7d318f0cc13838796b0947",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -169,7 +180,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Breed-and-burn fuel-management concepts and evidence limitations; no moving burn-wave claim.",
         "plan_id": "F14",
@@ -181,12 +192,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-BWR-CORE",
-      "commit": "3c236c3715d43c2df859415308959b853f5cf465",
-      "commit_date": "2026-09-29",
+      "commit": "08ab2d61805c3344caa00759e1bf975199f1268c",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -202,7 +215,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Boiling-channel fission design and void-feedback evidence; no two-phase solver is implemented.",
         "plan_id": "F2",
@@ -214,12 +227,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-CATALYTIC-BED-CORE",
-      "commit": "e343b7ea6b67fe11f5d4f97008f77743d7cb9ff0",
-      "commit_date": "2026-09-29",
+      "commit": "27b99be36d3c749df23a3cbb978b665fc994cba9",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -235,7 +250,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Fixed-bed catalysis design, effectiveness and pressure-drop interfaces.",
         "plan_id": "C2",
@@ -247,12 +262,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-CHANNEL-CORE",
-      "commit": "dcc1606b5b3fc5fead561e655d29568f8ec33ef1",
-      "commit_date": "2026-09-29",
+      "commit": "3df1f3e8c3b6f4689e60c3e363dfd7f62f3db77a",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -268,7 +285,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Graphite-moderated channel reactor geometry and physics; F3 exclusively owns heavy-water pressure tubes.",
         "plan_id": "F13",
@@ -280,12 +297,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-CHEM-KINETICS-CORE",
-      "commit": "40e16d11f470ffe5ec16e9348e285640f2c4d31d",
-      "commit_date": "2026-09-29",
+      "commit": "00c781d4d1508d6a0bfa952812431dc520843e8b",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -301,7 +320,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Ideal gas-phase reactor kinetics and CSTR/PFR design; shared kinetics belongs in the kernel library.",
         "plan_id": "C1",
@@ -313,12 +332,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-CHEM-PROCESS-HYBRID-CORE",
-      "commit": "3b990422499fff76c36c8064b6ef33d9cefa424a",
-      "commit_date": "2026-09-29",
+      "commit": "58dcc17e0b2261d913d70ee49e9c00afde31ef48",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -334,7 +355,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Typed composition of chemical process families and carbon-capture interfaces.",
         "plan_id": "H4",
@@ -346,12 +367,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-DENSE-PLASMA-FOCUS-CORE",
-      "commit": "b653836f07e78998afa77faa72b93c9e6048d477",
-      "commit_date": "2026-10-04",
+      "commit": "1e9d043c807178b8e815d17d8267ee60c7b0cb18",
+      "commit_date": "2026-10-31",
       "package_name": "scpn-dense-plasma-focus-core",
       "description": "Device configuration model of the SCPN-DENSE-PLASMA-FOCUS-CORE device family",
       "licence": {
@@ -393,18 +416,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 35
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-ELECTROCHEM-CORE",
-      "commit": "e130c7abf7a845ee5b5f9fb35714c54eeeee2c68",
-      "commit_date": "2026-09-29",
+      "commit": "137d2ecf7994f4aebfefbf68a01e9da94fc53763",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -420,7 +445,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Electrochemical reactor design for electrolyser and fuel-cell process boundaries.",
         "plan_id": "C5",
@@ -432,12 +457,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-FRC-CORE",
-      "commit": "defa4abc11156d9958c2dd0b9b12633d714367d4",
-      "commit_date": "2026-09-20",
+      "commit": "626f072fdf7cc89469bfe41337b02805ace1c3e7",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-frc-core",
       "description": "Device configuration model of the SCPN-FRC-CORE device family",
       "licence": {
@@ -479,24 +506,26 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 38
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-FUSION-CORE",
-      "commit": "8ba0e1968766fce179b75b00d30b32e6b9befd34",
-      "commit_date": "2026-10-12",
+      "commit": "7f683f1cb9deb1defa155da77d3ca3b4960e1ef6",
+      "commit_date": "2026-11-24",
       "package_name": "scpn-fusion",
       "description": "SCPN Fusion Core - Advanced Plasma Physics & Control Suite",
       "licence": {
         "packaging": "AGPL-3.0-or-later",
         "readme_spdx": "AGPL-3.0-or-later",
-        "commercial_line": 20
+        "commercial_line": null
       },
       "classifier": "Development Status :: 4 - Beta",
       "manifest": null,
@@ -504,26 +533,28 @@
         "slug": "anulum/scpn-fusion-core",
         "visibility": "public"
       },
-      "release_tags": 50,
+      "release_tags": 25,
       "requirements": [
         {
           "extra": "studio",
-          "requirement": "scpn-studio-platform>=0.11.3.dev0,<0.12",
+          "requirement": "scpn-studio-platform<0.12,>=0.11.3.dev0",
           "to": "SCPN-STUDIO-PLATFORM",
           "to_group": "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL",
-          "line": 82
+          "line": 80
         }
       ],
       "index": {
         "name": "scpn-fusion",
-        "version": "4.0.0",
-        "versions": 22
-      }
+        "version": "4.1.0",
+        "versions": 23
+      },
+      "source_version": "4.1.0",
+      "latest_release_tag": "v4.1.0"
     },
     {
       "project": "SCPN-FUSION-FISSION-HYBRID-CORE",
-      "commit": "b868a66c9358ff187a3f5e5414f5a9c14bd6762d",
-      "commit_date": "2026-09-19",
+      "commit": "8f535a97de6f2869cdeee94058373b92bcf8ff7f",
+      "commit_date": "2026-10-23",
       "package_name": "scpn-fusion-fission-hybrid-core",
       "description": "Device configuration model of the SCPN-FUSION-FISSION-HYBRID-CORE device family",
       "licence": {
@@ -565,18 +596,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-FUSION-PROCESS-HEAT-CORE",
-      "commit": "b477d491c879bebec0ac255d05c0e5892d9f0c2f",
-      "commit_date": "2026-09-29",
+      "commit": "6dbb662d64b0e4679f674b3c48f4d17d0b9d8958",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -592,7 +625,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Typed fusion-to-chemical-process heat and material coupling records.",
         "plan_id": "H6",
@@ -604,12 +637,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-GFR-CORE",
-      "commit": "fb8ee6c33f3e084affe40c008a6f61ebe247c753",
-      "commit_date": "2026-09-29",
+      "commit": "f57ae5d43bae7cf5479591a8fbdaeb59ea24d1f7",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -625,7 +660,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Fast-spectrum gas-cooled reactor design and heat-removal boundaries.",
         "plan_id": "F11",
@@ -637,12 +672,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-HEAT-PIPE-CORE",
-      "commit": "b64695ce058b0cde05679d46f3a2780ffe8e885e",
-      "commit_date": "2026-09-29",
+      "commit": "7d0658468767081e8c3fa4b0f3752086e2b2c564",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -658,7 +695,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Solid-core heat-pipe microreactor design and heat-transport interfaces.",
         "plan_id": "F9",
@@ -670,12 +707,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-HTGR-CORE",
-      "commit": "775034ac56064c8e43da9cff76fb2df83e49b050",
-      "commit_date": "2026-09-29",
+      "commit": "bac09cc1c88a883aaa90ed9a353a71f7446571b3",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -691,7 +730,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Graphite-moderated, gas-cooled and TRISO design evidence with a declared process-heat interface.",
         "plan_id": "F4",
@@ -703,12 +742,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-HYBRID-ENERGY-CORE",
-      "commit": "19f9ad46e2dbcb636bf677acd66eefbf7d09ec86",
-      "commit_date": "2026-09-29",
+      "commit": "671f29ac97ee588e71633ef0e807a7bb0cd16830",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -724,7 +765,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Typed fission, renewable and storage energy-flow coupling records.",
         "plan_id": "H3",
@@ -736,12 +777,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-HYDROGEN-PROCESS-CORE",
-      "commit": "0a82f00ede86cc95f387f30cc375b12be736b621",
-      "commit_date": "2026-09-29",
+      "commit": "56f70adc67aa598347e1e673944c4c201ffa05b4",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -757,7 +800,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Hydrogen production process designs for thermal and electrical feed interfaces.",
         "plan_id": "C4",
@@ -769,12 +812,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-ICF-BEAM-CORE",
-      "commit": "7b288468fd3fc927c617eaed6bf1f142662f3e75",
-      "commit_date": "2026-09-19",
+      "commit": "ebe8e71f7f823160a659906dd3fffcdee0e4ec15",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-icf-beam-core",
       "description": "Device configuration model of the SCPN-ICF-BEAM-CORE device family",
       "licence": {
@@ -817,18 +862,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-ICF-IMPACT-CORE",
-      "commit": "c580b791e6e46947aee477b6892f10b0cd0792a3",
-      "commit_date": "2026-09-19",
+      "commit": "c79359967aa705c8e4b159b631606ddc8fd2b6c5",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-icf-impact-core",
       "description": "Device configuration model of the SCPN-ICF-IMPACT-CORE device family",
       "licence": {
@@ -870,18 +917,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-ICF-LASER-CORE",
-      "commit": "c5050cbd2defa79826046b8f375e3d99ef2d7db5",
-      "commit_date": "2026-09-19",
+      "commit": "b19b58c117a78f4b5cf7313b95e418fea4e96dda",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-icf-laser-core",
       "description": "Device configuration model of the SCPN-ICF-LASER-CORE device family",
       "licence": {
@@ -925,18 +974,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-IEC-CORE",
-      "commit": "5357a656a7eb57ce9c4819e1d6e3edfd6d98acbb",
-      "commit_date": "2026-09-19",
+      "commit": "78b4d8ac496e822aa2c3685541eaeb27de808acb",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-iec-core",
       "description": "Device configuration model of the SCPN-IEC-CORE device family",
       "licence": {
@@ -970,12 +1021,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-LATTICE-FUSION-CORE",
-      "commit": "6cb74f90af4c3d02a3744c23b9fd1d5b8438bd1b",
-      "commit_date": "2026-09-19",
+      "commit": "6dbe2e801a307ac59443be36f2676d643bc5575d",
+      "commit_date": "2026-11-15",
       "package_name": null,
       "description": null,
       "licence": {
@@ -993,7 +1046,7 @@
         "configurations": [
           "scpn.reactor_systems:lattice_confinement_fusion"
         ],
-        "capabilities": 0,
+        "capabilities": null,
         "kernels": null,
         "boundary": null,
         "plan_id": null,
@@ -1008,12 +1061,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-LEVITATED-DIPOLE-CORE",
-      "commit": "8c25082c25aff18b421d72aa987e4b5baee180b3",
-      "commit_date": "2026-09-19",
+      "commit": "ef67bba96747383b9264eba731a0a85e5570bc97",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-levitated-dipole-core",
       "description": "Device configuration model of the SCPN-LEVITATED-DIPOLE-CORE device family",
       "licence": {
@@ -1055,18 +1110,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-LFR-CORE",
-      "commit": "46d649d4502e28f0a8857f6ff43d5f39337c903d",
-      "commit_date": "2026-09-29",
+      "commit": "ec3e42d32711f246c06ddf643baeef98ca6b9228",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1082,7 +1139,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Fast-spectrum lead or lead-bismuth cooled system design and corrosion boundary.",
         "plan_id": "F6",
@@ -1094,12 +1151,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MAGNETIC-CUSP-CORE",
-      "commit": "dd0635af936e0eff9b056cb4811943add36632b3",
-      "commit_date": "2026-09-19",
+      "commit": "0aabef91cd7cc9fca95cf5a7e5dc5f6bc7919faa",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-magnetic-cusp-core",
       "description": "Device configuration model of the SCPN-MAGNETIC-CUSP-CORE device family",
       "licence": {
@@ -1132,12 +1191,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MEMBRANE-CORE",
-      "commit": "50df62b6f01b4b1a989da4f7607eaf059c7a49fa",
-      "commit_date": "2026-09-29",
+      "commit": "cbfa816d3e6256d9c98c111aa532d05355cd3288",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1153,7 +1214,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Coupled reaction-and-separation design and transport interfaces.",
         "plan_id": "C8",
@@ -1165,12 +1226,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-METHANE-REFORMER-CORE",
-      "commit": "666e86219f464c62150bcfe27542d8b18b4782db",
-      "commit_date": "2026-09-29",
+      "commit": "b0065f263ab6a90ccd3a4fca2f2c9366face1410",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1186,7 +1249,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Steam-methane reforming process design and hydrogen stream interfaces.",
         "plan_id": "C3",
@@ -1198,18 +1261,20 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MIF-CORE",
-      "commit": "cb3b104362c1f821ebc4e7861257dce572fab188",
-      "commit_date": "2026-09-19",
+      "commit": "9e6772e507681c9277d6f26fb4f14933e66d96d9",
+      "commit_date": "2026-10-31",
       "package_name": "scpn-mif-core",
       "description": "Deterministic phase synchronisation and hardware synthesis for high-beta pulsed magneto-inertial fusion plasmas",
       "licence": {
         "packaging": "AGPL-3.0-or-later",
         "readme_spdx": "AGPL-3.0-or-later",
-        "commercial_line": 2
+        "commercial_line": null
       },
       "classifier": "Development Status :: 2 - Pre-Alpha",
       "manifest": null,
@@ -1256,22 +1321,24 @@
         },
         {
           "extra": "studio",
-          "requirement": "scpn-studio-platform>=0.11.2,<0.12",
+          "requirement": "scpn-studio-platform<0.12,>=0.11.2",
           "to": "SCPN-STUDIO-PLATFORM",
           "to_group": "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL",
-          "line": 116
+          "line": 117
         }
       ],
       "index": {
         "name": "scpn-mif-core",
         "version": "0.1.1",
         "versions": 3
-      }
+      },
+      "source_version": "0.1.1",
+      "latest_release_tag": "v0.1.1"
     },
     {
       "project": "SCPN-MIF-LINER-CORE",
-      "commit": "b4a373e1fe6c5e7ecd240f17b5c1cb2261d32b54",
-      "commit_date": "2026-09-19",
+      "commit": "a7c952c20c79bb73cfe326bf36d1fa1bf680d735",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-mif-liner-core",
       "description": "Device configuration model of the SCPN-MIF-LINER-CORE device family",
       "licence": {
@@ -1313,18 +1380,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 36
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MIF-MAGLIF-CORE",
-      "commit": "526bdbb17f769feac9f9db0a161ab72c0a4eeaa5",
-      "commit_date": "2026-09-19",
+      "commit": "386e91ee0199848c2893f45fa603e7fa3700d38a",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-mif-maglif-core",
       "description": "Device configuration model of the SCPN-MIF-MAGLIF-CORE device family",
       "licence": {
@@ -1366,18 +1435,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 35
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MIF-PLASMA-JET-CORE",
-      "commit": "6fc3f905006d0f62423a88d0656a291c92a832e5",
-      "commit_date": "2026-09-19",
+      "commit": "3e97a80a548c17bbe91d2d5d6df21815106f67fb",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-mif-plasma-jet-core",
       "description": "Device configuration model of the SCPN-MIF-PLASMA-JET-CORE device family",
       "licence": {
@@ -1418,12 +1489,14 @@
           "line": 28
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MIRROR-CORE",
-      "commit": "63e16dd0c437bf5965b26e13794ce56c44738aec",
-      "commit_date": "2026-09-19",
+      "commit": "f73dd02f0a530cda979f955b77ca313840e3f853",
+      "commit_date": "2026-11-24",
       "package_name": "scpn-mirror-core",
       "description": "Device configuration model of the SCPN-MIRROR-CORE device family",
       "licence": {
@@ -1467,18 +1540,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 36
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MSR-CORE",
-      "commit": "2259400a34c8ec3692c305195b9efb7ab8934064",
-      "commit_date": "2026-09-29",
+      "commit": "3d8e62164d5392cfa6e455cce0c64477b4ad4301",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1494,7 +1569,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Liquid-fuel molten-salt design with chemistry and depletion interfaces; thermal and fast variants remain facets.",
         "plan_id": "F7",
@@ -1506,12 +1581,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-MUON-FUSION-CORE",
-      "commit": "14b629dd7cc856e9feeb1f48c4931e49e30567cf",
-      "commit_date": "2026-09-19",
+      "commit": "ec4c1fee219e6404c0cb9c91e6af835ce8105ab5",
+      "commit_date": "2026-11-15",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1529,7 +1606,7 @@
         "configurations": [
           "scpn.reactor_systems:muon_catalysed_fusion"
         ],
-        "capabilities": 0,
+        "capabilities": null,
         "kernels": null,
         "boundary": null,
         "plan_id": null,
@@ -1544,12 +1621,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-NTP-CORE",
-      "commit": "c3704302865d83f66b9f3dce0fbf703f2569a569",
-      "commit_date": "2026-09-29",
+      "commit": "510a421a8d1bb3074b14d305454584774e6c8f39",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1565,7 +1644,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Reactor-side nuclear thermal propulsion design; no verified source anchor or thrust result yet.",
         "plan_id": "F15",
@@ -1577,12 +1656,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-NUCLEAR-DESALINATION-CORE",
-      "commit": "544fb4952077812a84bd3edd7d08e19c21bbca0d",
-      "commit_date": "2026-09-29",
+      "commit": "3b46e408f051ef5dc3286c37a73fdc01a7a224a9",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1598,7 +1679,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Typed fission-to-desalination thermal and material coupling records.",
         "plan_id": "H5",
@@ -1610,12 +1691,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-NUCLEAR-HYDROGEN-CORE",
-      "commit": "ebf7069a08249d30175693add59156e6e3f9d718",
-      "commit_date": "2026-09-29",
+      "commit": "2db4decd27009ea63cfb07bc53c2e964df9a0abd",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1631,7 +1714,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Typed fission-to-hydrogen thermal, electrical and material coupling records.",
         "plan_id": "H2",
@@ -1643,12 +1726,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-PHOTOCATALYTIC-CORE",
-      "commit": "918906ccfed4edea3cb36819954859eb47be6a94",
-      "commit_date": "2026-09-29",
+      "commit": "6e56f5fc0a8d54e617c7e89f99471161b0a83744",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1664,7 +1749,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Photon-driven chemical reaction design with source and optical-flux interfaces.",
         "plan_id": "C7",
@@ -1676,12 +1761,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-PHWR-CORE",
-      "commit": "e82da0674bad6b5a730b9ad42fd6d6a39e2c361a",
-      "commit_date": "2026-09-29",
+      "commit": "d60374cc4ab350eeaeeca0ea868ccb2c90c0386c",
+      "commit_date": "2026-10-13",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1697,7 +1784,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Heavy-water pressure-tube design and on-power refuelling interfaces; graphite channel physics belongs to F13.",
         "plan_id": "F3",
@@ -1709,7 +1796,9 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-PWR-CORE",
@@ -1730,7 +1819,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Light-water moderated and cooled fission-system design records; pressure vessel and primary circuit are in scope.",
         "plan_id": "F1",
@@ -1742,12 +1831,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-REACTOR-CATALOGUE",
-      "commit": "2ae9ec5e7acab74b6fec300d27ec2ba12c20bd89",
-      "commit_date": "2026-09-29",
+      "commit": "824c816c3a4338717934e91fa6c1e06cb40c1b71",
+      "commit_date": "2026-10-23",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1763,7 +1854,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Evidence-labelled catalogue of reactor-family records; inclusion does not validate a device or approve a candidate.",
         "plan_id": "S1",
@@ -1775,12 +1866,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-REACTOR-KERNELS",
-      "commit": "905e2b9d271026364b0bba0981dad89770828221",
-      "commit_date": "2026-10-02",
+      "commit": "efaf6466c408676977059a12077ade85a5e44ade",
+      "commit_date": "2026-11-24",
       "package_name": "scpn-reactor-kernels",
       "description": "Shared physics and geometry kernels of the SCPN Reactor Systems Research Group",
       "licence": {
@@ -1808,12 +1901,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": "3.0.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-RESEARCH-REACTOR-CORE",
-      "commit": "561c6ef9a2bfec3b0eccfb81eb3d489cb36b2002",
-      "commit_date": "2026-09-29",
+      "commit": "bcffd8819e780fbd1dd44650d3c8e50c22783326",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1829,7 +1924,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Research and isotope-production reactor design, including pulse-operation boundaries.",
         "plan_id": "F8",
@@ -1841,12 +1936,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-RFP-CORE",
-      "commit": "d3ded21f2dde5a5d41384e8d44fe322fb1035ed8",
-      "commit_date": "2026-09-19",
+      "commit": "6abe21923f995a24a485f88643b9a5e67c68f24f",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-rfp-core",
       "description": "Device configuration model of the SCPN-RFP-CORE device family",
       "licence": {
@@ -1888,18 +1985,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 32
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-SCWR-CORE",
-      "commit": "bcafe5014f1958e95d53b5d0ff2b6b05cba4f467",
-      "commit_date": "2026-09-29",
+      "commit": "197910acc240e1cd2977489b219c64ba9770160a",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1915,7 +2014,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Supercritical-water reactor design and thermal-hydraulic applicability boundaries.",
         "plan_id": "F12",
@@ -1927,12 +2026,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-SFR-CORE",
-      "commit": "1e024bf2a2e09274401921b3605523b2bb31ef08",
-      "commit_date": "2026-09-29",
+      "commit": "06bce3411fa741f110612ddc2f32d99f6ac7c7f9",
+      "commit_date": "2026-10-22",
       "package_name": null,
       "description": null,
       "licence": {
@@ -1948,7 +2049,7 @@
         "device_family": null,
         "confinement_family": null,
         "configurations": null,
-        "capabilities": null,
+        "capabilities": 0,
         "kernels": null,
         "boundary": "Fast-spectrum sodium-cooled system design, coolant and materials boundaries.",
         "plan_id": "F5",
@@ -1960,12 +2061,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-SPHEROMAK-CORE",
-      "commit": "5b25c49b1982679a6f805aead1b0b7fb4ca8bb24",
-      "commit_date": "2026-09-19",
+      "commit": "ac650f52ae4d69ac291467fc1034bfaa08c1c976",
+      "commit_date": "2026-11-15",
       "package_name": "scpn-spheromak-core",
       "description": "Device configuration model of the SCPN-SPHEROMAK-CORE device family",
       "licence": {
@@ -2007,18 +2110,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 32
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-STELLARATOR-CORE",
-      "commit": "4a181b61d0a6591bedb0397d8513ec90ee661af9",
-      "commit_date": "2026-09-19",
+      "commit": "5ccc2dd764afb715a3e42305fc15f2ea489a0f57",
+      "commit_date": "2026-10-31",
       "package_name": "scpn-stellarator-core",
       "description": "Device configuration model of the SCPN-STELLARATOR-CORE device family",
       "licence": {
@@ -2053,12 +2158,14 @@
       },
       "release_tags": 0,
       "requirements": [],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-THETA-PINCH-CORE",
-      "commit": "46e57e20b93cc7d300b807850e790755b8bc497f",
-      "commit_date": "2026-09-19",
+      "commit": "2597fccc1809c88d936aa9eb0bb3ef27def47cb0",
+      "commit_date": "2026-10-31",
       "package_name": "scpn-theta-pinch-core",
       "description": "Device configuration model of the SCPN-THETA-PINCH-CORE device family",
       "licence": {
@@ -2100,18 +2207,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 36
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-TOKAMAK-CORE",
-      "commit": "9535ea78b587c1c8351fcc33fd0118e85fc5b9ce",
-      "commit_date": "2026-09-19",
+      "commit": "87be64645a549893630205498e418021668d401e",
+      "commit_date": "2026-11-24",
       "package_name": "scpn-tokamak-core",
       "description": "Device configuration model of the SCPN tokamak device family",
       "licence": {
@@ -2154,18 +2263,20 @@
         },
         {
           "extra": "cad",
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 29
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
     },
     {
       "project": "SCPN-Z-PINCH-CORE",
-      "commit": "7a5f1dc52ab3f51162814c4268fbe830420427ad",
-      "commit_date": "2026-09-04",
+      "commit": "9a53e8aeca80ad22913228c05170fe01b511784e",
+      "commit_date": "2026-10-31",
       "package_name": "scpn-z-pinch-core",
       "description": "Device configuration model of the SCPN-Z-PINCH-CORE device family",
       "licence": {
@@ -2201,13 +2312,40 @@
       "requirements": [
         {
           "extra": null,
-          "requirement": "scpn-reactor-kernels[cad]",
+          "requirement": "scpn-reactor-kernels",
           "to": "SCPN-REACTOR-KERNELS",
           "to_group": "SCPN-REACTOR-SYSTEMS",
           "line": 25
         }
       ],
-      "index": null
+      "index": null,
+      "source_version": "0.1.0.dev0",
+      "latest_release_tag": null
+    },
+    {
+      "project": "challenges-competitions",
+      "commit": "a5d245407bd3f993e9c0874353171227477ea304",
+      "commit_date": "2026-10-30",
+      "package_name": null,
+      "description": "Public tokamak equilibrium reconstruction challenge entry, evaluation and reproducibility package.",
+      "licence": {
+        "packaging": null,
+        "readme_spdx": "AGPL-3.0-or-later",
+        "commercial_line": 3
+      },
+      "classifier": null,
+      "manifest": null,
+      "hosting": {
+        "slug": "anulum/fusion-equilibrium-challenge",
+        "visibility": "public"
+      },
+      "release_tags": 1,
+      "requirements": [],
+      "index": null,
+      "source_version": null,
+      "latest_release_tag": "v1.0.0",
+      "published_research_artifact": "10.5281/zenodo.23480092",
+      "publication_tag": "v1.0.0"
     }
   ]
 }

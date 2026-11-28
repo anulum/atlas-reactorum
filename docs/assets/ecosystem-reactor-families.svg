@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+Atlas Reactorum — ecosystem-reactor-families.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="554" viewBox="0 0 1200 554" role="img" aria-labelledby="diagram-title diagram-desc">
+<title id="diagram-title">Reactor portfolio by family</title>
+<desc id="diagram-desc">Nine families and their status counts. The companion table names every project.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#385064"/></marker></defs>
+<rect width="1200" height="554" rx="26" fill="#f4f8fa"/>
+<path d="M26 0 H1174 Q1200 0 1200 26 V114 H0 V26 Q0 0 26 0Z" fill="#103040"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="30" y="48" font-size="35" font-weight="700" fill="#ffffff">Reactor portfolio by family</text>
+<text x="31" y="86" font-size="20" font-weight="400" fill="#dbeaed">2026-11-28  ·  56 entries including one supplementary challenge</text>
+<rect x="28" y="140" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="48" y="178" font-size="26" font-weight="700" fill="#122a3c">Solver libraries</text>
+<text x="48" y="212" font-size="20" font-weight="400" fill="#385064">FUSION and MIF</text>
+<text x="48" y="244" font-size="19" font-weight="700" fill="#0c675f">2 released</text>
+<rect x="417" y="140" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="437" y="178" font-size="26" font-weight="700" fill="#122a3c">Shared kernels</text>
+<text x="437" y="212" font-size="20" font-weight="400" fill="#385064">Numerics and geometry</text>
+<text x="437" y="244" font-size="19" font-weight="700" fill="#0c675f">1 in development</text>
+<rect x="806" y="140" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="826" y="178" font-size="26" font-weight="700" fill="#122a3c">Evidence library</text>
+<text x="826" y="212" font-size="20" font-weight="400" fill="#385064">Atlas Reactorum</text>
+<text x="826" y="244" font-size="19" font-weight="700" fill="#0c675f">1 in development</text>
+<rect x="28" y="274" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="48" y="312" font-size="26" font-weight="700" fill="#122a3c">Fusion device cores</text>
+<text x="48" y="346" font-size="20" font-weight="400" fill="#385064">Tokamak, stellarator and more</text>
+<text x="48" y="378" font-size="19" font-weight="700" fill="#0c675f">20 in development · 2 scaffolds</text>
+<rect x="417" y="274" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="437" y="312" font-size="26" font-weight="700" fill="#122a3c">Fission scaffolds</text>
+<text x="437" y="346" font-size="20" font-weight="400" fill="#385064">PWR, PHWR, MSR and more</text>
+<text x="437" y="378" font-size="19" font-weight="700" fill="#0c675f">15 scaffolds</text>
+<rect x="806" y="274" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="826" y="312" font-size="26" font-weight="700" fill="#122a3c">Chemical and bio</text>
+<text x="826" y="346" font-size="20" font-weight="400" fill="#385064">Reaction and process concepts</text>
+<text x="826" y="378" font-size="19" font-weight="700" fill="#0c675f">8 scaffolds</text>
+<rect x="28" y="408" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="48" y="446" font-size="26" font-weight="700" fill="#122a3c">Hybrid scaffolds</text>
+<text x="48" y="480" font-size="20" font-weight="400" fill="#385064">Composition and interface scope</text>
+<text x="48" y="512" font-size="19" font-weight="700" fill="#0c675f">5 scaffolds</text>
+<rect x="417" y="408" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="437" y="446" font-size="26" font-weight="700" fill="#122a3c">Catalogue scaffold</text>
+<text x="437" y="480" font-size="20" font-weight="400" fill="#385064">Reference metadata</text>
+<text x="437" y="512" font-size="19" font-weight="700" fill="#0c675f">1 scaffold</text>
+<rect x="806" y="408" width="366" height="122" rx="18" fill="white" stroke="#b7c8d2" stroke-width="2"/>
+<text x="826" y="446" font-size="26" font-weight="700" fill="#122a3c">Research challenge</text>
+<text x="826" y="480" font-size="20" font-weight="400" fill="#385064">Equilibrium reconstruction</text>
+<text x="826" y="512" font-size="19" font-weight="700" fill="#0c675f">1 released</text>
+</g>
+</svg>

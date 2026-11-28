@@ -1,10 +1,10 @@
 {
   "format": "ecosystem-projects/1.0",
   "group": "SCPN-REACTOR-SYSTEMS",
-  "as_of": "2026-10-12",
+  "as_of": "2026-11-28",
   "source_snapshot": {
     "file": "source_snapshot.json",
-    "sha256": "ed331f643dcbb324fe1db6a0397d98ccd3a60b0c4c06bd73a90bd3e27ac54d3c"
+    "sha256": "9ec18fc145db051a61e3557f15005d006a9ef4fd9e0426577a6e55d06bc43e24"
   },
   "projects": [
     {
@@ -20,12 +20,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0",
+      "repository_tag": "v0.1.0",
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -59,12 +62,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -98,12 +104,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -164,12 +173,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -203,12 +215,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -242,12 +257,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -281,12 +299,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -320,12 +341,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -359,12 +383,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -398,12 +425,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -437,12 +467,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -502,12 +535,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -541,12 +577,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -605,13 +644,16 @@
       "primary_group": "SCPN-REACTOR-SYSTEMS",
       "status": "released",
       "status_source": {
-        "where": "index entry scpn-fusion 4.0.0 with release tags",
-        "date": "2026-10-12"
+        "where": "index entry scpn-fusion 4.1.0 with release tags",
+        "date": "2026-11-28"
       },
       "version": {
-        "value": "4.0.0",
+        "value": "4.1.0",
         "source": "index entry scpn-fusion"
       },
+      "source_version": "4.1.0",
+      "repository_tag": "v4.1.0",
+      "research_artifact": null,
       "maturity": {
         "value": "beta",
         "source": "pyproject.toml classifier"
@@ -634,13 +676,13 @@
       ],
       "licence": "AGPL-3.0-or-later",
       "licence_source": "pyproject.toml [project].license",
-      "commercial_licence_available": true,
+      "commercial_licence_available": false,
       "links": [
         {
           "to": "SCPN-STUDIO-PLATFORM",
           "to_group": "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL",
           "kind": "optional interface",
-          "evidence": "SCPN-FUSION-CORE/pyproject.toml line 82 (extra studio)"
+          "evidence": "SCPN-FUSION-CORE/pyproject.toml line 80 (extra studio)"
         }
       ]
     },
@@ -657,12 +699,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -722,12 +767,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -761,12 +809,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -800,12 +851,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -839,12 +893,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -878,12 +935,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -917,12 +977,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -956,12 +1019,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1022,12 +1088,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1087,12 +1156,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1154,12 +1226,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1208,12 +1283,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "reactor-domain.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1228,7 +1306,7 @@
         "configurations": [
           "scpn.reactor_systems:lattice_confinement_fusion"
         ],
-        "implemented_capabilities": 0
+        "implemented_capabilities": null
       },
       "repository": {
         "hosted_in": "SCPN-LATTICE-FUSION-CORE",
@@ -1261,12 +1339,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1326,12 +1407,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1365,12 +1449,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1418,12 +1505,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1457,12 +1547,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1496,12 +1589,15 @@
       "status": "released",
       "status_source": {
         "where": "index entry scpn-mif-core 0.1.1 with release tags",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": "0.1.1",
         "source": "index entry scpn-mif-core"
       },
+      "source_version": "0.1.1",
+      "repository_tag": "v0.1.1",
+      "research_artifact": null,
       "maturity": {
         "value": "pre-alpha",
         "source": "pyproject.toml classifier"
@@ -1524,7 +1620,7 @@
       ],
       "licence": "AGPL-3.0-or-later",
       "licence_source": "pyproject.toml [project].license",
-      "commercial_licence_available": true,
+      "commercial_licence_available": false,
       "links": [
         {
           "to": "SC-NEUROCORE",
@@ -1560,7 +1656,7 @@
           "to": "SCPN-STUDIO-PLATFORM",
           "to_group": "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL",
           "kind": "optional interface",
-          "evidence": "SCPN-MIF-CORE/pyproject.toml line 116 (extra studio)"
+          "evidence": "SCPN-MIF-CORE/pyproject.toml line 117 (extra studio)"
         }
       ]
     },
@@ -1577,12 +1673,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1642,12 +1741,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1707,12 +1809,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1766,12 +1871,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1833,12 +1941,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1872,12 +1983,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "reactor-domain.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1892,7 +2006,7 @@
         "configurations": [
           "scpn.reactor_systems:muon_catalysed_fusion"
         ],
-        "implemented_capabilities": 0
+        "implemented_capabilities": null
       },
       "repository": {
         "hosted_in": "SCPN-MUON-FUSION-CORE",
@@ -1925,12 +2039,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -1964,12 +2081,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2003,12 +2123,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2042,12 +2165,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2081,12 +2207,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2120,12 +2249,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2159,12 +2291,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2198,12 +2333,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "3.0.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2237,12 +2375,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2276,12 +2417,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2341,12 +2485,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2380,12 +2527,15 @@
       "status": "architecture stage",
       "status_source": {
         "where": "project-boundary.json evidence_maturity",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": null,
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2419,12 +2569,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2484,12 +2637,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2539,12 +2695,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2604,12 +2763,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2670,12 +2832,15 @@
       "status": "under development",
       "status_source": {
         "where": "public repository without a package release",
-        "date": "2026-10-12"
+        "date": "2026-11-28"
       },
       "version": {
         "value": null,
         "source": null
       },
+      "source_version": "0.1.0.dev0",
+      "repository_tag": null,
+      "research_artifact": null,
       "maturity": {
         "value": null,
         "source": null
@@ -2716,6 +2881,51 @@
           "evidence": "SCPN-Z-PINCH-CORE/reactor-domain.json spo_registry version 1.0.0 digest 786d9542ce76"
         }
       ]
+    },
+    {
+      "name": "challenges-competitions",
+      "family": "research_challenge",
+      "kind": "tool",
+      "function": "Public tokamak equilibrium reconstruction challenge entry, evaluation and reproducibility package.",
+      "function_source": "pyproject.toml [project].description",
+      "owning_groups": [
+        "SCPN-REACTOR-SYSTEMS"
+      ],
+      "primary_group": "SCPN-REACTOR-SYSTEMS",
+      "status": "released",
+      "status_source": {
+        "where": "public research archive 10.5281/zenodo.23480092 with tag v1.0.0",
+        "date": "2026-11-28"
+      },
+      "version": {
+        "value": null,
+        "source": null
+      },
+      "source_version": null,
+      "repository_tag": "v1.0.0",
+      "research_artifact": {
+        "doi": "10.5281/zenodo.23480092",
+        "tag": "v1.0.0"
+      },
+      "maturity": {
+        "value": null,
+        "source": null
+      },
+      "declared_evidence_maturity": {
+        "value": null,
+        "source": null
+      },
+      "device": null,
+      "repository": {
+        "hosted_in": "challenges-competitions",
+        "visibility": "public",
+        "url": "https://github.com/anulum/fusion-equilibrium-challenge"
+      },
+      "packages": [],
+      "licence": "AGPL-3.0-or-later",
+      "licence_source": "README.md SPDX line",
+      "commercial_licence_available": true,
+      "links": []
     }
   ]
 }
