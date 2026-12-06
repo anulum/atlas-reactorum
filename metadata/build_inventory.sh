@@ -116,16 +116,16 @@ trap 'rm -f "$hash_tmp"' EXIT
         ! \( "${PRUNE[@]}" \) \
         ! -path './metadata/duplicate_files.tsv' \
         ! -path './metadata/validation_report.txt' \
-        -print0 | sort -z | xargs -0 sha256sum >"$hash_tmp"
+        -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >"$hash_tmp"
 )
 
 printf 'sha256\tcopies\tpaths\n' >"$duplicates"
-awk 'BEGIN { OFS="\t" } { hash=$1; path=substr($0, length(hash) + 3); count[hash]++; paths[hash]=paths[hash] (paths[hash] ? " | " : "") path } END { for (h in count) if (count[h] > 1) print h, count[h], paths[h] }' "$hash_tmp" | sort >>"$duplicates"
+awk 'BEGIN { OFS="\t" } { hash=$1; path=substr($0, length(hash) + 3); count[hash]++; paths[hash]=paths[hash] (paths[hash] ? " | " : "") path } END { for (h in count) if (count[h] > 1) print h, count[h], paths[h] }' "$hash_tmp" | LC_ALL=C sort >>"$duplicates"
 
 for section_path in "$library_root"/01_nuclear "$library_root"/02_chemical_biochemical "$library_root"/03_hybrid_emerging; do
     (
         cd "$section_path"
-        find . -type f ! -name 'SHA256SUMS' ! \( "${PRUNE[@]}" \) -print0 | sort -z | xargs -0 sha256sum >SHA256SUMS
+        find . -type f ! -name 'SHA256SUMS' ! \( "${PRUNE[@]}" \) -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >SHA256SUMS
     )
 done
 
@@ -136,7 +136,7 @@ done
     [[ -d 05_global_reactor_map ]] && checksum_paths+=(05_global_reactor_map)
     find "${checksum_paths[@]}" \
         -type f ! -name 'SHA256SUMS' ! \( "${PRUNE[@]}" \) ! -path 'metadata/validation_report.txt' \
-        -print0 | sort -z | xargs -0 sha256sum >metadata/SHA256SUMS
+        -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >metadata/SHA256SUMS
 )
 
 printf 'Created %s, %s, %s and checksums.\n' "$merged" "$inventory" "$validation"

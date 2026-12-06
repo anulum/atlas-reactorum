@@ -22,9 +22,9 @@ from jsonschema import Draft4Validator, FormatChecker
 from tools.research_objects import object_fields, object_rows
 
 PINS = {
-    "ruff": "0.17.2",
-    "mypy": "2.4.0",
-    "nbqa": "1.9.1",
+    "ruff": "0.17.6",
+    "mypy": "2.4.1",
+    "nbqa": "1.10.0",
     "nbclient": "0.11.0",
     "nbformat": "5.11.1",
     "ipykernel": "7.4.0",

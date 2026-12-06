@@ -69,7 +69,7 @@ function main(mode) {
   );
   if (!files.length) throw Error("no native web source");
   if (mode === "html") {
-    version("html-validate", "11.16.2");
+    version("html-validate", "11.26.0");
     return native("node_modules/html-validate/bin/html-validate.mjs", [
       "--config",
       "tools/htmlvalidate.cjs",
@@ -84,7 +84,7 @@ function main(mode) {
     for (const file of files) css.validate(fs.readFileSync(file, "utf8"));
     return 0;
   }
-  version("prettier", "3.9.10");
+  version("prettier", "3.10.2");
   return native("node_modules/prettier/bin/prettier.cjs", [
     "--check",
     "--",

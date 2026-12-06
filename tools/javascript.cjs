@@ -108,7 +108,7 @@ function main(mode) {
   }
   const files = sourceFiles();
   if (mode === "lint") {
-    return nativeTool("eslint", "10.12.0", "bin/eslint.js", [
+    return nativeTool("eslint", "10.16.0", "bin/eslint.js", [
       "--max-warnings=0",
       "--config",
       "eslint.config.mjs",
@@ -122,7 +122,7 @@ function main(mode) {
       "jsconfig.json",
     ]);
   }
-  return nativeTool("prettier", "3.9.10", "bin/prettier.cjs", [
+  return nativeTool("prettier", "3.10.2", "bin/prettier.cjs", [
     "--check",
     "--",
     ...files,

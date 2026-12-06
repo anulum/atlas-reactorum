@@ -318,6 +318,64 @@ def test_native_inventory_honours_epoch_and_refuses_invalid_epoch(
     assert snapshot(release_candidate) == before
 
 
+def _collating_locale() -> str | None:
+    """Return an installed locale whose collation differs from byte order, if one exists.
+
+    Returns
+    -------
+    str or None
+        Locale name that sorts ``a`` before ``B``, or ``None`` when only byte-order
+        locales are installed.
+    """
+    listed = subprocess.run(
+        ["/usr/bin/locale", "-a"], capture_output=True, text=True, timeout=30, check=False
+    ).stdout.split()
+    for name in listed:
+        if not name.lower().endswith(("utf8", "utf-8")) or name.lower().startswith(("c.", "posix")):
+            continue
+        ordered = subprocess.run(
+            ["/usr/bin/sort"],
+            input="B-probe\na-probe\n",
+            env={**os.environ, "LC_ALL": name},
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        ).stdout.split()
+        if ordered == ["a-probe", "B-probe"]:
+            return name
+    return None
+
+
+def test_native_inventory_orders_checksums_by_bytes_under_any_caller_locale(
+    release_candidate: Path,
+) -> None:
+    """Write identical checksum and duplicate products under byte order and a collating locale."""
+    for name in ("B-collation-probe.md", "a-collation-probe.md"):
+        (release_candidate / "metadata" / name).write_text("collation probe\n", encoding="utf-8")
+    products = ("metadata/SHA256SUMS", "metadata/duplicate_files.tsv")
+    outputs = []
+    for locale_name in ("C.UTF-8", _collating_locale() or "C.UTF-8"):
+        result = subprocess.run(
+            ["/usr/bin/bash", "metadata/build_inventory.sh"],
+            cwd=release_candidate,
+            env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681", "LC_ALL": locale_name},
+            capture_output=True,
+            timeout=60,
+        )
+        assert result.returncode == 0, result.stderr.decode()
+        outputs.append([(release_candidate / product).read_bytes() for product in products])
+    assert outputs[0] == outputs[1]
+    checksums = outputs[0][0].decode()
+    assert checksums.index("metadata/B-collation-probe.md") < checksums.index(
+        "metadata/a-collation-probe.md"
+    )
+    assert (
+        "./metadata/B-collation-probe.md | ./metadata/a-collation-probe.md"
+        in outputs[0][1].decode()
+    )
+
+
 def test_named_pipe_is_refused_before_reading_source_bytes(
     release_candidate: Path, tmp_path: Path
 ) -> None:
