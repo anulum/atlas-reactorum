@@ -94,7 +94,7 @@ Document the actual behaviour, invariant and assumptions being checked.
 
 `make lint` also runs ShellCheck 0.9.0 and shfmt 3.8.0 through
 `make native-shell`. Shell formatting uses four spaces, as declared by
-EditorConfig. `make validate` runs `make native-javascript` with Node 24.21.0
+EditorConfig. `make validate` runs `make native-javascript` with Node 24.23.0
 before the presentation checks. Both native targets enumerate tracked and
 new, unignored source through Git, including files in new directories;
 missing files, symlink sources, absent tools and mismatched tool versions fail.
@@ -103,9 +103,9 @@ The `native-shell` pre-commit hook runs that same complete shell gate. The
 `native-python-types` hook runs strict MyPy discovery over every maintained
 Python source, test, fixture and stub directory, including new roots.
 
-Run `npm ci` with Node24.21.0 and npm12.2.0 to install the immutable native
+Run `npm ci` with Node24.23.0 and npm12.2.3 to install the immutable native
 JavaScript development graph. Install the package manager with
-`npm install --global npm@12.2.0` first. CI instead uses
+`npm install --global npm@12.2.3` first. CI instead uses
 `tools/setup-npm.sh` to verify the published archive SHA-512 before adding its
 executables to PATH. Only canvas3.2.3 has an explicitly
 approved native installation script. TypeScript6.0.3 remains within the native

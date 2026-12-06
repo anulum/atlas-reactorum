@@ -144,8 +144,8 @@ const NAMED_FILES = new Set([
  * @throws {Error} For unknown/unqualified formats or source suffixes hidden by case differences.
  */
 function main() {
-  if (process.version !== "v24.21.0")
-    throw Error("source-language gate requires Node v24.21.0");
+  if (process.version !== "v24.23.0")
+    throw Error("source-language gate requires Node v24.23.0");
   for (const file of sourceFiles([])) {
     if (file.endsWith(".d.ts")) continue;
     const suffix = path.extname(file).toLowerCase();

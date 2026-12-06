@@ -36,8 +36,8 @@ function run(python, args, env) {
  * @throws {Error} For absent implementation, changed declaration bytes or runtime mismatch.
  */
 function main(workspace = os.tmpdir()) {
-  if (process.version !== "v24.21.0")
-    throw Error("Python stub gate requires Node v24.21.0");
+  if (process.version !== "v24.23.0")
+    throw Error("Python stub gate requires Node v24.23.0");
   const stubs = sourceFiles(["*.pyi"]),
     root = process.cwd(),
     python = process.env.ATLAS_PYTHON || path.resolve(".venv/bin/python");

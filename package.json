@@ -4,10 +4,10 @@
   "private": true,
   "license": "AGPL-3.0-or-later",
   "engines": {
-    "node": "24.21.0",
-    "npm": "12.2.0"
+    "node": "24.23.0",
+    "npm": "12.2.3"
   },
-  "packageManager": "npm@12.2.0",
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "lint:html": "node tools/web.cjs html",
     "lint:css": "node tools/web.cjs css",

@@ -103,8 +103,8 @@ function main(mode) {
   if (!["lint", "types", "format"].includes(mode || "")) {
     throw new Error("usage: node tools/javascript.cjs lint|types|format");
   }
-  if (process.version !== "v24.21.0") {
-    throw new Error("native JavaScript requires Node v24.21.0");
+  if (process.version !== "v24.23.0") {
+    throw new Error("native JavaScript requires Node v24.23.0");
   }
   const files = sourceFiles();
   if (mode === "lint") {

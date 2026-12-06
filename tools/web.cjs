@@ -56,8 +56,8 @@ function native(executable, args) {
  * @throws {Error} For absent source, tool, unsupported mode or native CSS failure.
  */
 function main(mode) {
-  if (process.version !== "v24.21.0")
-    throw Error("native web gates require Node v24.21.0");
+  if (process.version !== "v24.23.0")
+    throw Error("native web gates require Node v24.23.0");
   if (!["html", "css", "format"].includes(mode || ""))
     throw Error("usage: node tools/web.cjs html|css|format");
   const files = sourceFiles(

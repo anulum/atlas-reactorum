@@ -28,7 +28,7 @@ scope. They provide evidence for that scope, not a whole-candidate verdict.
 | Declarations       | `make native-js-lint native-js-types native-js-format`            | Every current/new `.d.ts` uses native TypeScript parser, documented declarations, strict compiler and formatter                                                                                 |
 | Python interfaces  | `make native-python-stubs`                                        | Native generated interface equality and actual runtime `stubtest`; no allowlist or missing-symbol waiver                                                                                        |
 | Foreign interfaces | `make native-ffi`                                                 | Direct Python FFI imports bind to exact qualified source; ordinary JavaScript lint refuses unqualified imports/loading                                                                          |
-| JavaScript syntax  | `make native-javascript`                                          | Node 24.21.0 parses tracked and new JS, CJS and MJS source; semantics remain owned by the dedicated native and browser suites                                                                   |
+| JavaScript syntax  | `make native-javascript`                                          | Node 24.23.0 parses tracked and new JS, CJS and MJS source; semantics remain owned by the dedicated native and browser suites                                                                   |
 | Commit hooks       | `make hooks`                                                      | The local and CI hook chain; formatters preserve captured and generated data formats                                                                                                            |
 | Types              | `make typecheck`                                                  | Strict mypy across every source directory and native strict TypeScript over handwritten JS/CJS/MJS                                                                                              |
 | Dependency locks   | `make dependency-audit`                                           | Blocking full Python and npm advisory audits, including development packages and every severity                                                                                                 |
@@ -51,7 +51,7 @@ required. The CI test runners install `poppler-utils`; Debian and Ubuntu
 development hosts can install the same package. A missing
 tool or a failed check is a failure, not a pass. The native shell gate requires
 ShellCheck 0.9.0 and shfmt 3.8.0; Ubuntu 24.04 CI installs
-`shellcheck=0.9.0-1` and `shfmt=3.8.0-1`. The syntax gate requires Node 24.21.0.
+`shellcheck=0.9.0-1` and `shfmt=3.8.0-1`. The syntax gate requires Node 24.23.0.
 Native discovery uses Git's tracked and new, unignored file set, so source in
 a new directory enters the relevant check without an allowlist update.
 Missing source, symlink source, missing tools and incorrect tool versions fail.
@@ -59,7 +59,7 @@ Run these commands from the repository root with a writable temporary parent
 selected through `TMPDIR`.
 
 The public `package-lock.json` pins the complete JavaScript development graph.
-Install it with `npm ci` using Node24.21.0/npm12.2.0. ESLint10.16.0,
+Install it with `npm ci` using Node24.23.0/npm12.2.3. ESLint10.16.0,
 JSDoc65.7.3, TypeScript6.0.3 and Prettier3.10.2 run through
 `tools/javascript.cjs`; the same native entry points are used by Make,
 pre-commit hooks and CI. Strict type checking uses declarations for dependencies
@@ -67,7 +67,7 @@ and keeps `skipLibCheck=false`; it does not infer third-party JavaScript under
 `node_modules`. Native source syntax and dedicated semantic suites remain
 separate gates.
 
-The CI package-manager bootstrap verifies the complete npm12.2.0 archive
+The CI package-manager bootstrap verifies the complete npm12.2.3 archive
 against its published SHA-512 before executing it; an existing destination
 refuses rather than replacing an earlier tool. The npm12 installation policy
 approves only the exact canvas3.2.3 lifecycle

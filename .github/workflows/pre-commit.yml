@@ -42,7 +42,7 @@ jobs:
           .venv/bin/python -m pip install --require-hashes --no-deps -r requirements-dev.txt
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24.21.0"
+          node-version: "24.23.0"
           cache: npm
           cache-dependency-path: package-lock.json
       - name: Install pinned native package manager

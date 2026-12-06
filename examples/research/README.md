@@ -13,7 +13,7 @@ Atlas Reactorum — reproducible research example
 Open [comparison.ipynb](comparison.ipynb) in a Python 3.12+ Jupyter kernel.
 Start Jupyter from the repository root or set `ATLAS_REPOSITORY` to the complete
 accepted checkout. The kernel needs the project's locked build dependencies;
-Node 24.21.0 must be on its PATH. The reader uses `/usr/bin/env` on the supported
+Node 24.23.0 must be on its PATH. The reader uses `/usr/bin/env` on the supported
 Unix host. The locked development graph includes notebook source checks and
 its Jupyter kernel. The comparison CLI requires the build graph only.
 

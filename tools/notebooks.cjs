@@ -42,8 +42,8 @@ function run(python, args, env) {
  * @throws {Error} For absent source, unsupported mode/runtime or any native refusal.
  */
 function main(mode, workspace = os.tmpdir()) {
-  if (process.version !== "v24.21.0")
-    throw Error("notebook gates require Node v24.21.0");
+  if (process.version !== "v24.23.0")
+    throw Error("notebook gates require Node v24.23.0");
   if (!["static", "execute"].includes(mode || ""))
     throw Error("usage: node tools/notebooks.cjs static|execute [workspace]");
   const sources = sourceFiles(["*.ipynb"]);
