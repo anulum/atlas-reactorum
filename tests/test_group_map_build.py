@@ -156,6 +156,11 @@ def _private(snapshot: dict[str, Any]) -> None:
     _record(snapshot, "SCPN-TOKAMAK-CORE")["hosting"]["visibility"] = "private"
 
 
+def _challenge_without_archive(snapshot: dict[str, Any]) -> None:
+    """Withdraw the research archive DOI of the public research challenge."""
+    _record(snapshot, "challenges-competitions")["published_research_artifact"] = None
+
+
 def _no_function(snapshot: dict[str, Any]) -> None:
     """Remove the only function source of an architecture-only device core."""
     _record(snapshot, "SCPN-MUON-FUSION-CORE")["manifest"]["device_family"] = None
@@ -197,6 +202,7 @@ def _atlas_duplicate(snapshot: dict[str, Any]) -> None:
         (_no_function, "states no function"),
         (_unpublished_prototype, "matches no status rule"),
         (_private, "neither public nor unpublished"),
+        (_challenge_without_archive, "challenge has no tagged public research archive"),
     ],
 )
 def test_changed_snapshot_refuses_with_its_reason(
@@ -268,3 +274,82 @@ def test_release_without_classifier_or_commercial_line_is_stated_as_such(tmp_pat
     fusion = next(p for p in data["projects"] if p["name"] == "SCPN-FUSION-CORE")
     assert fusion["maturity"] == {"value": None, "source": None}
     assert fusion["commercial_licence_available"] is False
+
+
+def _render(tmp_path: Path, *arguments: str) -> tuple[str, dict[str, Any]]:
+    """Render a bundle from changed sources and return the page and the project data."""
+    bundle = tmp_path / "bundle"
+    bundle.mkdir()
+    result = run_cli(SCRIPT, *arguments, "--output-dir", str(bundle))
+    assert result.returncode == 0, result.stdout + result.stderr
+    data: dict[str, Any] = json.loads((bundle / DATA.name).read_text(encoding="utf-8"))
+    return (bundle / PAGE.name).read_text(encoding="utf-8"), data
+
+
+def _row(page: str, project: str) -> str:
+    """Return the project table row of one project from a rendered page."""
+    return next(line for line in page.splitlines() if line.startswith(f"| [{project}]("))
+
+
+def test_release_tag_without_source_version_is_shown_as_the_repository_tag(
+    tmp_path: Path,
+) -> None:
+    """Name the latest repository tag when no package or source version exists."""
+
+    def no_source_version(snapshot: dict[str, Any]) -> None:
+        _record(snapshot, "ATLAS-REACTORUM")["source_version"] = None
+
+    page, _ = _render(tmp_path, "--source", str(_changed(tmp_path, no_source_version)))
+    assert _row(page, "ATLAS-REACTORUM").endswith("| Repository v0.1.0 |")
+    assert _row(PAGE.read_text(encoding="utf-8"), "ATLAS-REACTORUM").endswith("| Source 0.1.0 |")
+
+
+def test_device_without_configurations_states_only_its_confinement(tmp_path: Path) -> None:
+    """Omit the configuration sentence for a device manifest that names none."""
+
+    def no_configurations(snapshot: dict[str, Any]) -> None:
+        _record(snapshot, "SCPN-TOKAMAK-CORE")["manifest"]["configurations"] = []
+
+    page, data = _render(tmp_path, "--source", str(_changed(tmp_path, no_configurations)))
+    row = _row(page, "SCPN-TOKAMAK-CORE")
+    assert "| Closed magnetic confinement. |" in row and "Configurations include" not in row
+    assert "Configurations include" in _row(PAGE.read_text(encoding="utf-8"), "SCPN-TOKAMAK-CORE")
+    tokamak = next(p for p in data["projects"] if p["name"] == "SCPN-TOKAMAK-CORE")
+    assert tokamak["device"]["configurations"] == []
+
+
+def test_family_without_members_has_no_table(tmp_path: Path) -> None:
+    """Leave out the heading and table of a family whose only project is withdrawn."""
+
+    def without_catalogue(document: dict[str, Any]) -> None:
+        document["records"] = [
+            record
+            for record in document["records"]
+            if record.get("project", record.get("project_id")) != "SCPN-REACTOR-CATALOGUE"
+        ]
+        if "count" in document:
+            document["count"] -= 1
+
+    source = _changed(tmp_path, without_catalogue)
+    citations = _changed(tmp_path, without_catalogue, CITATIONS)
+    page, data = _render(tmp_path, "--source", str(source), "--citations", str(citations))
+    assert "### Catalogue scaffold" not in page
+    assert "### Catalogue scaffold (1)" in PAGE.read_text(encoding="utf-8")
+    assert "### Research challenges (1)" in page
+    assert all(p["family"] != "catalogue" for p in data["projects"])
+
+
+def test_commercial_sentence_when_every_project_offers_a_commercial_licence(
+    tmp_path: Path,
+) -> None:
+    """State the commercial licence for all projects once every record carries it."""
+
+    def all_commercial(snapshot: dict[str, Any]) -> None:
+        line = _record(snapshot, "SCPN-TOKAMAK-CORE")["licence"]["commercial_line"]
+        for project in ("SCPN-FUSION-CORE", "SCPN-MIF-CORE"):
+            _record(snapshot, project)["licence"]["commercial_line"] = line
+
+    page, data = _render(tmp_path, "--source", str(_changed(tmp_path, all_commercial)))
+    assert "A commercial licence is available for each." in page
+    assert "A commercial licence is available for each." not in PAGE.read_text(encoding="utf-8")
+    assert all(p["commercial_licence_available"] for p in data["projects"])
