@@ -200,6 +200,37 @@ def test_unknown_source_formats_require_explicit_owning_enrollment(
     assert str(source.relative_to(language_candidate)) in result.stderr
 
 
+@pytest.mark.parametrize(
+    ("original", "name"),
+    [
+        ("docs/assets/brand/PROTOSCIENCE.svg", "docs/assets/brand/PROTOSCIENCE-copy.svg"),
+        ("docs/assets/ecosystem-design-cycle.svg", "docs/assets/ecosystem-unlisted.svg"),
+        ("docs/assets/repo_header.xmp", "docs/assets/repo_header_copy.xmp"),
+    ],
+)
+def test_figures_marks_and_image_metadata_enter_only_at_their_enrolled_paths(
+    language_candidate: Path, original: str, name: str
+) -> None:
+    """Refuse a real figure, brand mark or image metadata file moved off its enrolled path.
+
+    Parameters
+    ----------
+    language_candidate : pathlib.Path
+        Actual source/index candidate and original native gate dependencies.
+    original : str
+        Enrolled repository file whose bytes are copied.
+    name : str
+        Unenrolled path of the same format that must stay refused.
+    """
+    target = language_candidate / name
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes((ROOT / original).read_bytes())
+    result = run_languages(language_candidate)
+    assert result.returncode != 0
+    assert "format requires explicit owning qualification" in result.stderr
+    assert name in result.stderr
+
+
 def test_complete_current_source_and_asset_formats_have_explicit_roles(
     notebook_candidate: Path,
 ) -> None:

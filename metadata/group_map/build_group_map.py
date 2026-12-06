@@ -78,7 +78,7 @@ GROUP_TITLES = {
     "SCPN-QUANTUM-COMPUTING-SYSTEMS": "SCPN Quantum Computing Systems",
     "SCPN-SYSTEMS-INTEGRATION-AND-CONTROL": "SCPN Systems Integration and Control",
 }
-TEMPLATE = Path(__file__).with_name("ecosystem_template.md")
+TEMPLATE = Path(__file__).with_name("ecosystem_template.md.in")
 
 
 def load_snapshot(path: Path) -> dict[str, Any]:

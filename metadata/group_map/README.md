@@ -21,7 +21,7 @@ projects on it and validates none of their statements.
 | `source_snapshot.json` | Dated source snapshot: one record per group repository or supplementary research entry. |
 | `ecosystem_projects.json` | Project data derived from the snapshot, one entry per project. |
 | `build_group_map.py` | Offline builder of the project data and of the page. |
-| `ecosystem_template.md` | Public text and references to the reviewed figures. |
+| `ecosystem_template.md.in` | Public text and references to the reviewed figures, written relative to `docs/` where the page is rendered. |
 
 ## What a snapshot record holds
 
@@ -100,3 +100,10 @@ with the inventory and prose.
   a pinned registry version is not a hard dependency.
 - Unpublished repositories are named as local scaffolds. Naming them grants
   no registration, configuration identifier or publication.
+
+
+## Architectural outlook in the public map
+
+The target-design section is dated separately from the captured software and publication inventory. Its interface matrix counts distinct directed pairs between owning repositories, grouped by the supplier and receiver families in the portfolio. Each pair contributes one to a cell regardless of the number of operations it carries. The equivalent Markdown table is included below the figure for text readers.
+
+When the proposed assignments change, update the dated matrix, table and total together. Preserve the distinction between a proposed connection and an accepted operation. The design-cycle and world-model lineage figures describe the intended workflow; neither changes a repository’s dated inventory status.

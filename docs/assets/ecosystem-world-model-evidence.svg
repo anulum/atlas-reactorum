@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+Atlas Reactorum — ecosystem-world-model-evidence.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="478" viewBox="0 0 1000 478" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">Evidence for world models</title>
+  <desc id="desc">Measured and simulated inputs are bound to versioned episodes, partitioned by campaign and evaluated before a model is used in design.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57747a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="478" rx="15" fill="#f6f8f5" />
+  <text x="32" y="48" font-size="29" fill="#183044" font-weight="bold">Evidence for world models</text>
+  <text x="32" y="79" font-size="16" fill="#3c5867">Target data contract  /  Provenance follows each episode through to its consumer.</text>
+  <rect x="32" y="113" width="245" height="104" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="32" y="126" width="4" height="78" fill="#8a4c2b" />
+  <text x="47" y="149" font-size="19" fill="#8a4c2b" font-weight="bold">Measured</text>
+  <text x="47" y="179" font-size="15" fill="#183044">Acquisition and calibration</text>
+  <text x="47" y="204" font-size="15" fill="#183044">Time and permitted use</text>
+  <rect x="32" y="252" width="245" height="104" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="32" y="265" width="4" height="78" fill="#0e655e" />
+  <text x="47" y="288" font-size="19" fill="#0e655e" font-weight="bold">Simulated</text>
+  <text x="47" y="318" font-size="15" fill="#183044">Solver, revision and case</text>
+  <text x="47" y="343" font-size="15" fill="#183044">Inputs and reproducible run</text>
+  <rect x="362" y="178" width="262" height="118" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="362" y="191" width="4" height="92" fill="#0e655e" />
+  <text x="377" y="214" font-size="19" fill="#0e655e" font-weight="bold">Versioned episode</text>
+  <text x="377" y="244" font-size="15" fill="#183044">State, input and trajectory</text>
+  <text x="377" y="269" font-size="15" fill="#183044">Missingness and uncertainty</text>
+  <rect x="703" y="178" width="262" height="118" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="703" y="191" width="4" height="92" fill="#0e655e" />
+  <text x="718" y="214" font-size="19" fill="#0e655e" font-weight="bold">Held-out evaluation</text>
+  <text x="718" y="244" font-size="15" fill="#183044">Campaign-aware split</text>
+  <text x="718" y="269" font-size="15" fill="#183044">Regime error and calibration</text>
+  <path d="M278 164 H314 V216 H357" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M278 304 H314 V258 H357" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M625 237 H699" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <text x="32" y="399" font-size="17" fill="#183044" font-weight="bold">Evaluate at the level of the claim</text>
+  <rect x="32" y="416" width="246" height="40" rx="6" fill="#dcebe7" />
+  <text x="155.0" y="442" font-size="17" text-anchor="middle" fill="#0e655e" font-weight="bold">Mechanism</text>
+  <rect x="351" y="416" width="246" height="40" rx="6" fill="#dcebe7" />
+  <text x="474.0" y="442" font-size="17" text-anchor="middle" fill="#0e655e" font-weight="bold">Process</text>
+  <rect x="670" y="416" width="296" height="40" rx="6" fill="#dcebe7" />
+  <text x="818.0" y="442" font-size="17" text-anchor="middle" fill="#0e655e" font-weight="bold">Technology / system</text>
+</svg>

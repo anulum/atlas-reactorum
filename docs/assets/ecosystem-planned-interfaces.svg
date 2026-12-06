@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+Atlas Reactorum — ecosystem-planned-interfaces.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="529" viewBox="0 0 1000 529" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">Planned interfaces by supplier and receiver</title>
+  <desc id="desc">Directed pairs in the proposed design. Rows are suppliers and columns are receivers. The numeric table in the page gives an equivalent view.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57747a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="529" rx="15" fill="#f6f8f5" />
+  <text x="32" y="48" font-size="29" fill="#183044" font-weight="bold">Planned interfaces by supplier and receiver</text>
+  <text x="32" y="82" font-size="16" fill="#3c5867">2 December 2026  /  70 internal pairs  /  One pair can carry several operations.</text>
+  <text x="32" y="140" font-size="16" fill="#3c5867" font-weight="bold">Supplier</text>
+  <text x="271" y="111" font-size="15" fill="#3c5867">Receiver family</text>
+  <text x="317" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Solvers</text>
+  <text x="429" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Fusion</text>
+  <text x="541" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Fission</text>
+  <text x="653" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Chemical</text>
+  <text x="765" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Hybrid</text>
+  <text x="877" y="141" font-size="16" fill="#183044" text-anchor="middle" font-weight="bold">Evidence</text>
+  <text x="32" y="185" font-size="17" fill="#183044">Shared kernels</text>
+  <rect x="266" y="155" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="317" y="184" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">2</text>
+  <rect x="378" y="155" width="102" height="45" rx="5" fill="#105c52" />
+  <text x="429" y="184" font-size="20" fill="white" text-anchor="middle" font-weight="bold">22</text>
+  <rect x="490" y="155" width="102" height="45" rx="5" fill="#247d70" />
+  <text x="541" y="184" font-size="20" fill="white" text-anchor="middle" font-weight="bold">15</text>
+  <rect x="602" y="155" width="102" height="45" rx="5" fill="#78b7a7" />
+  <text x="653" y="184" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">8</text>
+  <rect x="714" y="155" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="765" y="184" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="826" y="155" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="877" y="184" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <text x="32" y="237" font-size="17" fill="#183044">Solver libraries</text>
+  <rect x="266" y="207" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="317" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">1</text>
+  <rect x="378" y="207" width="102" height="45" rx="5" fill="#78b7a7" />
+  <text x="429" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">7</text>
+  <rect x="490" y="207" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="541" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="602" y="207" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="653" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="714" y="207" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="765" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">1</text>
+  <rect x="826" y="207" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="877" y="236" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <text x="32" y="289" font-size="17" fill="#183044">Fusion devices</text>
+  <rect x="266" y="259" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="317" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="378" y="259" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="429" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="490" y="259" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="541" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">1</text>
+  <rect x="602" y="259" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="653" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="714" y="259" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="765" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="826" y="259" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="877" y="288" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <text x="32" y="341" font-size="17" fill="#183044">Fission devices</text>
+  <rect x="266" y="311" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="317" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="378" y="311" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="429" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="490" y="311" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="541" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="602" y="311" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="653" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="714" y="311" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="765" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">4</text>
+  <rect x="826" y="311" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="877" y="340" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <text x="32" y="393" font-size="17" fill="#183044">Chemical processes</text>
+  <rect x="266" y="363" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="317" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="378" y="363" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="429" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="490" y="363" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="541" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="602" y="363" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="653" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">4</text>
+  <rect x="714" y="363" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="765" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">4</text>
+  <rect x="826" y="363" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="877" y="392" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <text x="32" y="445" font-size="17" fill="#183044">Catalogue</text>
+  <rect x="266" y="415" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="317" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="378" y="415" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="429" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="490" y="415" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="541" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="602" y="415" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="653" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="714" y="415" width="102" height="45" rx="5" fill="#e7ece9" />
+  <text x="765" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="normal">0</text>
+  <rect x="826" y="415" width="102" height="45" rx="5" fill="#c1e1d8" />
+  <text x="877" y="444" font-size="20" fill="#183044" text-anchor="middle" font-weight="bold">1</text>
+  <text x="32" y="500" font-size="15" fill="#3c5867">Numbers count planned project pairs; qualification is recorded per selected operation and case.</text>
+</svg>

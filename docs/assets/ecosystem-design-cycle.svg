@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+SPDX-License-Identifier: AGPL-3.0-or-later
+Commercial license available
+© Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+© Code 2020–2026 Miroslav Šotek. All rights reserved.
+ORCID: 0009-0009-3560-0851
+Contact: www.anulum.li | protoscience@anulum.li
+Atlas Reactorum — ecosystem-design-cycle.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">From design requirements to a reviewable specification</title>
+  <desc id="desc">Six handoffs trace the selected requirement, component definition, simulation, comparison, specification and feedback.</desc>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#57747a" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1000" height="455" rx="15" fill="#f6f8f5" />
+  <text x="32" y="48" font-size="29" fill="#183044" font-weight="bold">From design requirements to a reviewable specification</text>
+  <text x="32" y="79" font-size="17" fill="#3c5867">Target architecture  /  Each handoff retains the case and revision.</text>
+  <rect x="32" y="109" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="32" y="122" width="4" height="90" fill="#0e655e" />
+  <text x="47" y="145" font-size="19" fill="#0e655e" font-weight="bold">Define the case</text>
+  <text x="47" y="175" font-size="15" fill="#183044">Requirements, constraints</text>
+  <text x="47" y="200" font-size="15" fill="#183044">and candidate alternatives</text>
+  <rect x="362" y="109" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="362" y="122" width="4" height="90" fill="#0e655e" />
+  <text x="377" y="145" font-size="19" fill="#0e655e" font-weight="bold">Define the design</text>
+  <text x="377" y="175" font-size="15" fill="#183044">CAD, materials, electronics</text>
+  <text x="377" y="200" font-size="15" fill="#183044">and control interfaces</text>
+  <rect x="692" y="109" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="692" y="122" width="4" height="90" fill="#0e655e" />
+  <text x="707" y="145" font-size="19" fill="#0e655e" font-weight="bold">Simulate and scale</text>
+  <text x="707" y="175" font-size="15" fill="#183044">Coupled mechanisms, time</text>
+  <text x="707" y="200" font-size="15" fill="#183044">support and balance residuals</text>
+  <rect x="692" y="279" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="692" y="292" width="4" height="90" fill="#8a4c2b" />
+  <text x="707" y="315" font-size="19" fill="#8a4c2b" font-weight="bold">Compare with evidence</text>
+  <text x="707" y="345" font-size="15" fill="#183044">Independent reference,</text>
+  <text x="707" y="370" font-size="15" fill="#183044">uncertainty and valid range</text>
+  <rect x="362" y="279" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="362" y="292" width="4" height="90" fill="#8a4c2b" />
+  <text x="377" y="315" font-size="19" fill="#8a4c2b" font-weight="bold">Issue the specification</text>
+  <text x="377" y="345" font-size="15" fill="#183044">Selected configuration,</text>
+  <text x="377" y="370" font-size="15" fill="#183044">interfaces and inspections</text>
+  <rect x="32" y="279" width="275" height="116" rx="8" fill="white" stroke="#afc3c4" />
+  <rect x="32" y="292" width="4" height="90" fill="#8a4c2b" />
+  <text x="47" y="315" font-size="19" fill="#8a4c2b" font-weight="bold">Receive feedback</text>
+  <text x="47" y="345" font-size="15" fill="#183044">Commissioning or service</text>
+  <text x="47" y="370" font-size="15" fill="#183044">observations reopen a case</text>
+  <path d="M308 167 H358" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M638 167 H688" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M830 226 V275" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M691 337 H641" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M361 337 H311" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <path d="M169 278 V229" fill="none" stroke="#57747a" stroke-width="2.5" marker-end="url(#tip)" />
+  <text x="32" y="429" font-size="15" fill="#3c5867">A released specification identifies its reviewing disciplines and the scope of their decisions.</text>
+</svg>

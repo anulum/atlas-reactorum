@@ -111,7 +111,21 @@ const DOCUMENTATION_FIGURES = new Set([
   "docs/assets/ecosystem-development-gates.svg",
   "docs/assets/ecosystem-group-contracts.svg",
   "docs/assets/ecosystem-reactor-families.svg",
+  "docs/assets/ecosystem-design-cycle.svg",
+  "docs/assets/ecosystem-planned-interfaces.svg",
+  "docs/assets/ecosystem-world-model-evidence.svg",
 ]);
+// Owner-supplied brand marks, copied unchanged from the owner's brand kit.
+const OWNER_BRAND_MARKS = new Set([
+  "docs/assets/brand/PROTOSCIENCE.svg",
+  "docs/assets/brand/anulum_aaa.svg",
+  "docs/assets/brand/SCPN-RS_emblem_color.svg",
+  "docs/assets/brand/SCPN-RS_emblem_white.svg",
+  "docs/assets/brand/SCPN-RS_logo_color.svg",
+  "docs/assets/brand/SCPN-RS_logo_white.svg",
+]);
+// Descriptive metadata stored beside the README illustration.
+const ILLUSTRATION_METADATA = new Set(["docs/assets/repo_header.xmp"]);
 const NAMED_FILES = new Set([
   ".editorconfig",
   ".gitattributes",
@@ -148,6 +162,8 @@ function main() {
       !SUPPORTED.has(suffix) &&
       !ASSETS.has(suffix) &&
       !DOCUMENTATION_FIGURES.has(file) &&
+      !OWNER_BRAND_MARKS.has(file) &&
+      !ILLUSTRATION_METADATA.has(file) &&
       !NAMED_FILES.has(path.basename(file))
     )
       throw Error(

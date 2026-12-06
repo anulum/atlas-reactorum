@@ -20,6 +20,63 @@ The snapshot dated **$as_of** covers **$entry_count entries**. It includes $owni
 - **Run a model.** Start with [SCPN-FUSION-CORE](https://github.com/anulum/scpn-fusion-core) for tokamak research or [SCPN-MIF-CORE](https://github.com/anulum/scpn-mif-core) for magneto-inertial research. Read the project's install instructions and the evidence for the exact operation.
 - **Reproduce a public comparison.** Use the [Fusion Equilibrium Challenge reproduction package](https://github.com/anulum/fusion-equilibrium-challenge) for its separately documented task, data splits and metrics.
 
+## The system the group intends to build
+
+The group’s design objective is to carry a civil reactor or process concept from a requirement to a reviewable engineering specification. A designer should be able to propose alternatives, simulate a selected configuration, test its sensitivity to scale and uncertainty, and trace each design decision back to a calculation or observation. The portfolio below records what exists at the dated snapshot. The architecture described here is the **target design as of 2 December 2026**; group-wide adoption, owner qualification and independent assessment remain open.
+
+![Requirements and alternatives feed a design definition, coupled simulation and an evidence review. Feedback can change the definition or the original requirement before a specification is released.](assets/ecosystem-design-cycle.svg)
+
+| Design step | What a project contributes | What the next team receives |
+| --- | --- | --- |
+| Define the case and alternatives | Requirements, operating domain, constraints, measurable acceptance criteria and candidate configurations. | A versioned case with a rationale for selecting, deferring or rejecting each alternative. |
+| Design the components | Parametric CAD and exchange geometry, material identities and validity ranges, electronics and sensor interfaces, actuator definitions and control logic. | A component definition with coordinate frames, dimensions and units, interface revisions and named owners. Geometry and materials refer to the same revision. |
+| Simulate, couple and scale | Mechanism models compose into process and system simulations. Each connection declares quantities, sign convention, clock, uncertainty and behaviour when an input is missing. | A reproducible run with solver versions, boundary conditions, mesh or time-step studies where applicable, balance residuals and sensitivity to assumptions. Physical size and operating regime are distinct from computational throughput. |
+| Compare and synthesise | Replay against an independent reference, inspect disagreements, and screen alternatives against requirements and uncertainty. | A comparison that explains why a candidate advances, which alternatives were rejected and which measurements could change the decision. Predictions beyond a model’s domain remain open questions. |
+| Specify and maintain | Assemble the selected design, interfaces, material and component specifications, control and electronics definitions, inspection criteria and supporting evidence. | A revision-controlled specification for discipline and independent review. Later manufacturing, commissioning or service observations can reopen the case and revise its assumptions. |
+
+Consider the heat-exchanger boundary of a desalination concept. The energy-source owner supplies the usable heat conditions; the process owner supplies the seawater and product boundaries. They select one case, compare heat and mass balances, and record the heat-exchanger geometry and material revisions used by the calculation. A comparison with a measured exchanger can support the conditions actually observed. A larger proposed installation needs a separate scaling argument. This distinction determines which parts of a specification have evidence and which still need a test.
+
+### Shared engineering services
+
+The target architecture assigns eight shared services to these exchanges. The **Interactive Solver Workbench** exposes the selected case and its alternatives. **Geometry Witness** identifies the CAD representation received by a mesher or solver. **Engineering Balance** checks inventories and conservation, while **Coupling Witness** compares the sending and receiving sides of a connection. **Uncertainty Study** tracks parameter, model and measurement uncertainty across the stated domain. **Data Witness** traces original observations, rights and transformations. **Model Witness** identifies the model and the evidence supporting its intended use. **Run Pack** brings the environment, inputs, outputs and decisions together for replay. Each family owner remains responsible for the scientific interpretation of its case.
+
+### Where the coupling work falls
+
+The 2 December design register assigns **70 directed supplier–receiver pairs** among the 55 owning repositories. A pair counts once even when several operations use it. The largest supplier is Reactor Kernels, with 47 planned receiving pairs. These figures measure the proposed integration workload. A receiving test and a scoped owner decision are still required to qualify an individual connection.
+
+![Matrix of planned supplier and receiver pairs. The shared kernel library supplies 22 fusion-family, 15 fission-family, eight chemical-family and two solver-library receivers.](assets/ecosystem-planned-interfaces.svg)
+
+<details>
+<summary>Read the interface counts as a table</summary>
+
+| Supplier family | Solver libraries | Fusion devices | Fission devices | Chemical processes | Hybrid systems | Evidence library | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Shared kernels | 2 | 22 | 15 | 8 | 0 | 0 | 47 |
+| Solver libraries | 1 | 7 | 0 | 0 | 1 | 0 | 9 |
+| Fusion devices | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| Fission devices | 0 | 0 | 0 | 0 | 4 | 0 | 4 |
+| Chemical processes | 0 | 0 | 0 | 4 | 4 | 0 | 8 |
+| Catalogue | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| **Total** | **3** | **29** | **16** | **12** | **9** | **1** | **70** |
+
+</details>
+
+A row can connect two distinct repositories in the same family. An optional dependency can also have a pair: Fusion supplies an optional operation to MIF. The base installation and the installation with that operation enabled need separate evidence. External control, Studio and data-provider contracts are described below and lie outside this matrix.
+
+### World models and the engineering feedback loop
+
+The long-term aim is to learn how a system responds to a change in state or input. Three levels need separate datasets and evaluation: a **mechanism** such as heat transfer at a surface; a **process** such as a heat-exchanger transient; and a **technology or integrated system** such as a thermal source coupled to a desalination train. Evidence at one level does not automatically qualify a model at the next.
+
+![Measured and simulated records retain separate origins. A versioned episode and a held-out evaluation lead to a model scoped to a mechanism, a process or a complete system.](assets/ecosystem-world-model-evidence.svg)
+
+| Handoff | Information that must survive |
+| --- | --- |
+| Observation or simulation → episode | Source, rights and permitted use, configuration and revision, units, calibration or solver settings, event time and availability time, missing channels and uncertainty. A mixed episode keeps links to both origins. |
+| Episode → training or evaluation | Initial state, admissible inputs or interventions, trajectories, targets, episode boundaries and immutable data members. Related runs from one campaign stay together when separating training and evaluation. |
+| Evaluation → design decision | Held-out performance by regime, uncertainty calibration, known failure cases, comparison baseline and the checkpoint actually consumed. Family owners decide where a prediction is suitable for screening an alternative and where a new simulation or measurement is needed. |
+
+A capability description, repository banner or CAD rendering can document a concept. Training a world model requires traceable observations or simulated episodes and a reproducible consumer. The Fusion Equilibrium Challenge illustrates one narrower, already documented path from observations to a reconstruction score. Whole-system forecasting, automated design synthesis and construction release each need additional evidence and authority.
+
 ## Portfolio by family
 
 ![The reactor portfolio grouped into foundations, fusion devices, fission concepts, chemical and biological processes, hybrid systems, a catalogue and a challenge collection.](assets/ecosystem-reactor-families.svg)

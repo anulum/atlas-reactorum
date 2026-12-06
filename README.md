@@ -10,6 +10,8 @@ ATLAS REACTORUM — public documentation
 
 # Atlas Reactorum
 
+![An open reactor atlas connects a geographic record to a source card.](docs/assets/repo_header.png)
+
 ![Atlas Reactorum logo](docs/assets/atlas-reactorum-logo.png)
 
 The interactive facility map includes country borders from Natural Earth, with disputed or uncertain boundary segments drawn as dashed lines. [Basemap provenance](metadata/map_basemap/README.md).
@@ -238,6 +240,22 @@ Support development through GitHub Sponsors or the other destinations in
 review or the evidence assigned to a record.
 
 The [power-unit source review](05_global_reactor_map/imports/power_units/official_source_enrichment/README.md) covers all 930 originally blank operator/class fields: 54 qualified fills, 35 held candidates and 841 bounded unknowns. Map details and exports retain documentary role, period, scope and failed capture attempts. Historical, intended and licensed roles do not imply current generation; independent review remains unrecorded.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 
