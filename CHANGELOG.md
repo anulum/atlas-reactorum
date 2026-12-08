@@ -17,6 +17,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ### Changed — 2026-12-08
 
+- The ANULUM company logo is the file of the owner's 2026-12-08 brand kit:
+  the same image in the kit's encoding, with the shared house set (title,
+  author, description, copyright and licence, and the kit's name) as its
+  metadata.
 - The brand marks are those of the owner's 2026-12-08 brand kit: their
   metadata is the shared house set (title, author, description, copyright
   and licence, and the kit's name) instead of the editing tool's entries;
