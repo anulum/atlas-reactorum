@@ -15,6 +15,13 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed — 2026-12-08
+
+- The metadata of `docs/assets/repo_header.png` is the house set (title,
+  author, description, copyright and licence, and a comment naming the
+  collection and the repository) instead of the tool and provenance text it
+  carried; the pixel data and every other chunk are unchanged.
+
 ### Added — 2026-10-12
 
 - Group and project map of the SCPN Reactor Systems Research Group (`docs/ecosystem.md`), generated offline from a dated source snapshot of all 55 projects with their own declared state, licence and checkable links (`metadata/group_map/`). ADR 0002 records the atlas as host of the map.
