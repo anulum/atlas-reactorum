@@ -24,6 +24,12 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ### Changed — 2026-12-08
 
+- The ANULUM logo, the Fortis Studio logo and the ANULUM company logo in
+  `docs/assets/` are licensed as the owner's brand marks
+  (`LicenseRef-Owner-Supplied-Emblem`, its text naming them), like the
+  group's other marks, instead of under the repository licence. The ANULUM
+  logo is the full-colour copy the group's other repositories carry instead
+  of a reduced-palette copy.
 - The ANULUM company logo is the file of the owner's 2026-12-08 brand kit:
   the same image in the kit's encoding, with the shared house set (title,
   author, description, copyright and licence, and the kit's name) as its

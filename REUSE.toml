@@ -345,7 +345,13 @@ SPDX-License-Identifier = "AGPL-3.0-or-later AND LicenseRef-Natural-Earth-Public
 
 # Owner-supplied brand marks, copied unchanged from the owner's brand kit.
 [[annotations]]
-path = ["docs/assets/brand/**", "docs/assets/protoscience_logo.png"]
+path = [
+    "docs/assets/brand/**",
+    "docs/assets/protoscience_logo.png",
+    "docs/assets/anulum_logo.png",
+    "docs/assets/fortis_studio_logo.jpg",
+    "docs/assets/anulum_logo_company.jpg",
+]
 precedence = "override"
 SPDX-FileCopyrightText = "1998-2026 Miroslav Šotek <protoscience@anulum.li>"
 SPDX-License-Identifier = "LicenseRef-Owner-Supplied-Emblem"
