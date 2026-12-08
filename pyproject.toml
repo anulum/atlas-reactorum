@@ -16,11 +16,10 @@ version = "0.1.0"
 description = "Evidence-bounded atlas and research library of reactor technology"
 readme = "README.md"
 requires-python = ">=3.12"
-license = { text = "AGPL-3.0-or-later" }
+license = "AGPL-3.0-or-later"
 authors = [{ name = "Miroslav Šotek", email = "protoscience@anulum.li" }]
 keywords = ["reactors", "fission", "fusion", "chemical engineering", "atlas"]
 classifiers = [
-  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
   "Programming Language :: Python :: 3.12",
   "Topic :: Scientific/Engineering",
 ]

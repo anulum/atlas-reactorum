@@ -24,6 +24,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ### Changed — 2026-12-08
 
+- The package metadata declares the licence as the SPDX expression
+  `AGPL-3.0-or-later` (`project.license`) instead of a free-text table, and
+  drops the licence classifier that an expression supersedes, as in the
+  group's other repositories.
 - The OpenSSF Scorecard workflow publishes its result, like the group's other
   repositories: it requests `id-token: write` to sign the publication and
   uploads the SARIF report to code scanning instead of keeping it as a
