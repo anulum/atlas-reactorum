@@ -24,6 +24,10 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ### Changed — 2026-12-08
 
+- The OpenSSF Scorecard workflow publishes its result, like the group's other
+  repositories: it requests `id-token: write` to sign the publication and
+  uploads the SARIF report to code scanning instead of keeping it as a
+  fourteen-day artifact.
 - The ANULUM logo, the Fortis Studio logo and the ANULUM company logo in
   `docs/assets/` are licensed as the owner's brand marks
   (`LicenseRef-Owner-Supplied-Emblem`, its text naming them), like the
