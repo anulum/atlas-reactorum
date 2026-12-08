@@ -15,6 +15,13 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+### Security — 2026-12-08
+
+- The build back-end setuptools moves from 80.9.0 to 84.2.1, the version of
+  the group's other repositories, for two published advisories
+  (GHSA-h35f-9h28-mq5c, fixed in 83.0.0, and GHSA-xmj3-9gf7-h52w, fixed in
+  84.1.0).
+
 ### Changed — 2026-12-08
 
 - The ANULUM company logo is the file of the owner's 2026-12-08 brand kit:
