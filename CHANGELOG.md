@@ -15,6 +15,15 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 
 ## [Unreleased]
 
+### Added — 2026-12-13
+
+- `SECURITY-INSIGHTS.yml`, an OpenSSF Security Insights 2.2.0 document of the
+  reporting route, the owner, the licence, the linked policies, the security
+  tools the workflows run and the release distribution point, and
+  `MAINTAINERS.md` with the bus factor (one).
+  `tests/test_security_insights.py` binds every fact the document states to
+  the repository.
+
 ### Security — 2026-12-08
 
 - The build back-end setuptools moves from 80.9.0 to 84.2.1, the version of
