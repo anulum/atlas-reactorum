@@ -12,7 +12,7 @@ ATLAS REACTORUM — security policy
 
 ## Reporting
 
-Report a suspected vulnerability privately to protoscience@anulum.li, or
+Report a suspected vulnerability privately to <protoscience@anulum.li>, or
 through a GitHub private security advisory. Do not open a public issue.
 
 Include what you observed, how to reproduce it, and the affected paths. You

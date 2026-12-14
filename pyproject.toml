@@ -110,15 +110,17 @@ select = [
   "RUF",
 ]
 ignore = [
-  "D203",  # conflicts with D211
-  "D213",  # conflicts with D212
+  "D203", # conflicts with D211
+  "D213", # conflicts with D212
   # `ruff format` owns code line length. E501 then fires only on lines the
   # formatter cannot split: SPARQL query bodies and verbatim provenance
   # strings, which must stay byte-exact to preserve source precision.
   "E501",
   # Typographic characters (en dash, non-breaking space) appear inside quoted
   # source titles and provenance notes, where they are correct, not ambiguous.
-  "RUF001", "RUF002", "RUF003",
+  "RUF001",
+  "RUF002",
+  "RUF003",
 ]
 
 [tool.ruff.lint.pydocstyle]
@@ -188,9 +190,9 @@ history_input = ["tools", "*/test_real_candidate_with_unava*/tools"]
 # These cases copy every executed Python module byte-for-byte before damaging
 # only its schema. Count the real native refusals under the canonical owners.
 review_schema_owners = [
-    "metadata/evidence_profiles",
-    "*/test_real_owner_copy_refuse*/metadata/evidence_profiles",
-    "*/test_real_owning_reviewed_sc*/owner/metadata/evidence_profiles",
+  "metadata/evidence_profiles",
+  "*/test_real_owner_copy_refuse*/metadata/evidence_profiles",
+  "*/test_real_owning_reviewed_sc*/owner/metadata/evidence_profiles",
 ]
 
 [tool.coverage.report]

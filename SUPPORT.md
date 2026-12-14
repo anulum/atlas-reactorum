@@ -25,7 +25,7 @@ reachable by keyboard and assistive technology.
   that contradicts it. Corrections without a source cannot be accepted.
 - **Coverage is missing.** Open a coverage request with candidate sources and
   their licence terms.
-- **Commercial licensing.** protoscience@anulum.li; see
+- **Commercial licensing.** <protoscience@anulum.li>; see
   `COMMERCIAL-LICENCE.md`.
 - **Security.** See `SECURITY.md`. Never a public issue.
 

@@ -15,7 +15,7 @@ front end. There is no server, no database and no runtime dependency.
 
 ## Shape
 
-```
+```text
 01_nuclear/  02_chemical_biochemical/  03_hybrid_emerging/   literature catalogues (TSV)
 05_global_reactor_map/imports/                               source layers + per-round validators
 metadata/                                                    audits, inventories, provenance, checksums

@@ -6,6 +6,11 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # Atlas Reactorum — .pre-commit-config.yaml
 
+# Every hook runs before the commit unless it names its own stage; the commit-message form check runs at
+# commit-msg. `pre-commit install` installs both.
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
 repos:
   - repo: local
     hooks:
@@ -123,3 +128,33 @@ repos:
         entry: python tools/preflight.py --check secrets
         language: system
         pass_filenames: false
+      - id: yamllint
+        name: YAML lint
+        entry: python -m yamllint -c .yamllint.yaml
+        language: system
+        types: [yaml]
+      - id: markdownlint
+        name: Markdown lint of the maintained prose
+        entry: node node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs
+        language: system
+        types: [markdown]
+        # The catalogue trees are records whose bytes the dataset inventories bind.
+        exclude: '^(0[0-5]_[a-z_]+|metadata)/'
+      - id: taplo-format
+        name: TOML formatting
+        entry: taplo fmt --check
+        language: system
+        types: [toml]
+        # Captured publisher sources are named by their digest.
+        exclude: '^metadata/'
+      - id: taplo-lint
+        name: TOML lint
+        entry: taplo lint
+        language: system
+        types: [toml]
+        exclude: '^metadata/'
+      - id: conventional-commit
+        name: Conventional commit subject
+        entry: conventional-pre-commit
+        language: system
+        stages: [commit-msg]

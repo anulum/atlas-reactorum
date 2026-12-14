@@ -30,6 +30,10 @@ jobs:
     permissions:
       contents: read
     steps:
+      - name: Harden the runner (audit egress)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        with:
+          egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
@@ -53,3 +57,23 @@ jobs:
       - run: .venv/bin/python -m pip_audit --require-hashes -r requirements-dev.txt
       - run: .venv/bin/reuse lint
       - run: .venv/bin/zizmor --offline .github/workflows
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.3"
+          cache: false
+      - name: Build the pinned vulnerability scanner
+        run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
+      - name: Known-vulnerability scan of both locks (OSV)
+        run: >-
+          "$(go env GOPATH)/bin/osv-scanner" scan source
+          -L requirements.txt:requirements-dev.txt
+          -L package-lock.json
+      - name: Repository Semgrep policy (local rules, no network)
+        run: >-
+          docker run --rm --network none --read-only --tmpfs /tmp:rw,size=256m
+          --user "$(id -u):$(id -g)" --env HOME=/tmp
+          --env SEMGREP_SEND_METRICS=off --env SEMGREP_ENABLE_VERSION_CHECK=0
+          --volume "$PWD:/src:ro" --workdir /src
+          docker.io/semgrep/semgrep:1.188.0@sha256:6b9720fe4840fd9469f9189ce61a8cfa5ff6200c786e7ef5a822c3ec58f880c8
+          semgrep scan --error --metrics off --config .semgrep.yml
+          tools 04_interactive_presentation 05_global_reactor_map metadata

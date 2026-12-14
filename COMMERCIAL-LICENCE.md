@@ -14,7 +14,7 @@ Atlas Reactorum is released under the GNU Affero General Public License,
 version 3 or later; the full text is in `LICENSE`.
 
 A commercial licence is available for use that the AGPL's network-use and
-source-disclosure obligations do not suit. Enquiries: protoscience@anulum.li.
+source-disclosure obligations do not suit. Enquiries: <protoscience@anulum.li>.
 
 ## Third-party source material
 

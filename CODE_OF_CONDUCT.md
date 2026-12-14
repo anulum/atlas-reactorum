@@ -28,7 +28,7 @@ here, not merely an error, because the atlas exists to keep those apart.
 
 ## Reporting
 
-Report concerns to protoscience@anulum.li. Reports are handled confidentially.
+Report concerns to <protoscience@anulum.li>. Reports are handled confidentially.
 
 ## Enforcement
 

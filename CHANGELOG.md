@@ -23,6 +23,37 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
   `MAINTAINERS.md` with the bus factor (one).
   `tests/test_security_insights.py` binds every fact the document states to
   the repository.
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans both locks
+  (`requirements-dev.txt` and `package-lock.json`) with osv-scanner and runs
+  the repository's own Semgrep rules (`.semgrep.yml`) in a digest-pinned
+  container without network; pull requests get a dependency review.
+  `tests/test_ci_hardening.py` keeps the arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg. They run as
+  local hooks from the two locked development graphs, like every other
+  hook here: yamllint 1.38.0, taplo 0.9.3 and conventional-pre-commit 4.5.0
+  join `requirements-dev.txt`, markdownlint-cli2 0.24.2 joins
+  `package-lock.json`.
+
+### Changed — 2026-12-13
+
+- The maintained prose (the repository root, `docs/` and `.github/`),
+  `pyproject.toml` and `REUSE.toml` follow the new linters: e-mail addresses
+  are autolinked, two table rows are re-aligned, a repeated `Fixed` list
+  within one release section is one list (no entry changed), and the two
+  TOML files take one format (two-space indentation, one array item per
+  line, one space before a comment; the data are unchanged). The catalogue
+  trees are not linted or reformatted: dataset inventories bind the bytes
+  of their files.
+- One workflow command longer than 160 characters is split with a line
+  continuation; what runs is unchanged.
+
+### Security — 2026-12-13
+
+- markdownlint-cli2 0.24.2 reaches katex through its declared range
+  `^0.16.0`, which GHSA-238p-pmpm-9mq7 (low) covers up to 0.18.1. An npm
+  override takes katex 0.19.1, so `npm audit` reports no advisory.
 
 ### Security — 2026-12-08
 
@@ -70,7 +101,6 @@ Keep a Changelog, and the project adheres to Semantic Versioning.
 - Complete 930-field review of the original GEM power unit gaps, with 54 qualified fills, 35 held and 841 bounded unknown outcomes. Preserve original source bytes and known values.
 - Explicit historical, intended, designated and licensed roles plus documentary dates, scope observations and capture refusals in actual map details and standalone downloads. Independent review remains null.
 - Offline hash-bound producer, matching Python/Node/browser admission and facility schema 1.4.0. CSV adds class, model, original tracker stage and complete decision JSON.
-
 
 ### Changed — 2026-10-12
 
@@ -228,6 +258,15 @@ date. Publisher data uses its source-specific permission reference.
   JSON and JavaScript agree across all 39 enriched profiles. Current reference
   lists use the latest reviewed links without retaining superseded citations.
 
+- `validate.sh` reported success when a checker was absent: the Slovak UI
+  residue check depended on `ripgrep`, whose absence was read as "no matches"
+  inside an `if`, so the check silently never ran.
+- Facility points no longer carry a per-point drop shadow, which rendered
+  dense regions as opaque mass.
+- Keyboard access to mapped records no longer disappears above 500 rows.
+- Cluster glyphs are capped below half the aggregation cell, so adjacent
+  counts no longer overlap into an unreadable label.
+
 ### Added
 
 - Pinned IAEA FFDB catalogue with 174 source identities, 137 publisher map
@@ -330,7 +369,6 @@ date. Publisher data uses its source-specific permission reference.
 - Reconciled public validation, coverage and threat-model documentation with
   the current source selection and bounded independent security disposition.
 
-
 - Industrial facility builds require an isolated candidate destination and
   verify all six complete source counts, scalar observations and stable IDs.
   Offline snapshots reproduce the dated catalogue without network access.
@@ -365,17 +403,6 @@ date. Publisher data uses its source-specific permission reference.
 - `browser-check.py` asserts canvas engine state, projection equal-area
   property, keyboard reachability and cluster record conservation.
 - SPDX headers applied to all Python, shell and JavaScript sources.
-
-### Fixed
-
-- `validate.sh` reported success when a checker was absent: the Slovak UI
-  residue check depended on `ripgrep`, whose absence was read as "no matches"
-  inside an `if`, so the check silently never ran.
-- Facility points no longer carry a per-point drop shadow, which rendered
-  dense regions as opaque mass.
-- Keyboard access to mapped records no longer disappears above 500 rows.
-- Cluster glyphs are capped below half the aggregation cell, so adjacent
-  counts no longer overlap into an unreadable label.
 
 ### Security
 
