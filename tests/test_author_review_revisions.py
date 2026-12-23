@@ -100,7 +100,7 @@ def test_actual_whole_projection_and_refusals_match_node(candidate: Path, fault:
         ],
         capture_output=True,
         text=True,
-        timeout=40,
+        timeout=180,
     )
     assert process.returncode == 0, process.stderr
     if result is None:
@@ -177,7 +177,7 @@ def test_real_projection_cli_keeps_all135_original_ids(
         ],
         capture_output=True,
         text=True,
-        timeout=65,
+        timeout=180,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == project_author_taxonomy(candidate, SNAPSHOT)

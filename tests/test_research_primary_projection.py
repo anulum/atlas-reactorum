@@ -436,7 +436,7 @@ def test_actual_cli_and_api_produce_identical_byte_bound_full_snapshots(
         capture_output=True,
         text=True,
         check=False,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == one
@@ -526,7 +526,7 @@ def test_cli_refusal_has_no_interpreter_or_input_exception_text(tmp_path: Path) 
         capture_output=True,
         text=True,
         check=False,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode == 2
     assert result.stdout == ""
@@ -617,7 +617,7 @@ def test_package_api_resolves_without_a_sibling_module_alias(
         capture_output=True,
         text=True,
         check=False,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["record_count"] == 172

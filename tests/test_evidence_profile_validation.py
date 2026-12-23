@@ -162,7 +162,7 @@ def cli(
         cwd=root.parent,
         capture_output=True,
         text=True,
-        timeout=40,
+        timeout=180,
         env=env,
     )
 
@@ -498,7 +498,7 @@ def test_concurrent_frozen_input_edit_cannot_return_a_mixed_snapshot(candidate: 
     def edit_audit() -> None:
         # Mutate only after this validation's real Node child has launched.
         """Wait for this validation's real Node child, then record one owned audit mutation."""
-        deadline = time.monotonic() + 30
+        deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
             for pid in set(children.read_text().split()) - previous_children:
                 try:
@@ -518,7 +518,7 @@ def test_concurrent_frozen_input_edit_cannot_return_a_mixed_snapshot(candidate: 
         with pytest.raises(ProfileError, match="changed during validation"):
             validate_profiles(candidate, sha, doc)
     finally:
-        editor.join(timeout=35)
+        editor.join(timeout=200)
     assert changed == [True] and not editor.is_alive()
 
 

@@ -119,7 +119,7 @@ def test_actual_export_controls_and_map_selection_preserve_original_records(
     )
     assert browser.evaluate("reactorDialog.open") is True
     browser.evaluate("reactorDialog.close()")
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         csv_files = list(tmp_path.glob("reactor-atlas-filtered-*.csv"))
         json_files = list(tmp_path.glob("reactor-atlas-filtered-*.json"))

@@ -124,7 +124,8 @@ def test_atomic_replacement_keeps_hardlinked_real_input_intact(tmp_path: Path) -
 
     output = tmp_path / "output"
     output.mkdir()
-    source = INPUTS / "reviewed_sources.tsv"
+    source = tmp_path / "reviewed_sources.tsv"
+    shutil.copy2(INPUTS / "reviewed_sources.tsv", source)
     before = source.read_bytes()
     os.link(source, output / "gap_review.tsv")
     result = run_cli(SCRIPT, "--output-directory", str(output))

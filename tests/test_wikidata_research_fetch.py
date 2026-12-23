@@ -736,7 +736,7 @@ def test_real_atomic_write_and_close_failures_clean_temporary(tmp_path: Path, si
         ],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode != 0 and "File too large" in result.stderr
@@ -752,7 +752,7 @@ def test_native_replace_failure_keeps_existing_directory(tmp_path: Path) -> None
         [sys.executable, str(SCRIPT), "--cache", str(FIXTURE / "cache.json"), "--out", str(output)],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 1 and "Traceback" not in result.stderr

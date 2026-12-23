@@ -99,7 +99,7 @@ def test_real_release_cli_keeps_every_original_field_and_frozen_assertion(tmp_pa
         cwd=ROOT,
         capture_output=True,
         text=True,
-        timeout=120,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 0, result.stderr

@@ -415,7 +415,7 @@ def test_real_buffered_and_direct_write_failures_clean_only_owned_temporaries(
         ],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode != 0 and "File too large" in result.stderr

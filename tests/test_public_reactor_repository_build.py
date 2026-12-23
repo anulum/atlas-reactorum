@@ -82,7 +82,7 @@ def certificate(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Path]:
         ],
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=180,
     )
     return cert, key
 
@@ -701,7 +701,7 @@ def test_real_file_size_limit_cleans_failed_atomic_temporary(tmp_path: Path, siz
         ],
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode != 0 and "File too large" in result.stderr

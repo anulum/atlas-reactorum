@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pytest
 
-from ._native_gate_ranges import run_gate, run_node_fault
+from ._native_gate_ranges import link_or_copy, run_gate, run_node_fault
 from .test_javascript_tools import required_tool
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,7 +58,7 @@ def web_candidate(tmp_path: Path) -> Path:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, target)
     shutil.copytree(
-        ROOT / "node_modules", root / "node_modules", copy_function=os.link, symlinks=True
+        ROOT / "node_modules", root / "node_modules", copy_function=link_or_copy, symlinks=True
     )
     subprocess.run([required_tool("git"), "init", "-q", str(root)], check=True, capture_output=True)
     subprocess.run(

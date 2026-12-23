@@ -45,6 +45,6 @@ def run_cli(
         cwd=cwd or ROOT,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )

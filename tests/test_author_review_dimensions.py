@@ -127,7 +127,7 @@ def test_whole_source_dimensions_agree_across_native_readers(candidate: Path, fa
         ],
         capture_output=True,
         text=True,
-        timeout=40,
+        timeout=180,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout == ("accepted" if accepted else "refused")

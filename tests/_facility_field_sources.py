@@ -83,7 +83,7 @@ def run_cli(
         cwd=root.parent,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
 

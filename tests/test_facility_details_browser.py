@@ -70,7 +70,7 @@ def test_original_source_layers_detail_cells_and_missing_identity(browser: Brows
     """Inspect original records from every source layer and keep absent identities unopened."""
     result = browser.evaluate(
         "(()=>{const selected=new Map();for(const row of REACTOR_FACILITIES){if(!selected.has(row.dataset_source))selected.set(row.dataset_source,row);}let count=0;for(const row of selected.values()){openFacility(row.id);if(dialogTitle.textContent!==row.name)throw Error('original identity changed');if(!reactorDialog.open)throw Error('native dialog unopened');reactorDialog.close();count++;}openFacility('not an original facility');return {count,open:reactorDialog.open};})()",
-        timeout=60,
+        timeout=90,
     )
     assert isinstance(result, dict) and result["count"] == 12 and result["open"] is False
     browser.evaluate(

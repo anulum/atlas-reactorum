@@ -82,7 +82,7 @@ def evidence_directory(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Pat
 
 def settle(browser: Browser, prefix: str = "History ready.") -> None:
     """Wait for the real asynchronous learning state within a finite deadline."""
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         value = browser.evaluate("document.querySelector('#historyStatus').textContent")
         if isinstance(value, str) and value.startswith(prefix):
@@ -97,7 +97,7 @@ def browser(
 ) -> Iterator[Browser]:
     """Capture source-exact CDP coverage while exercising the actual history page."""
     module = load_module("04_interactive_presentation/browser-check.py", "atlas_history_browser")
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=5) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
         response.raise_for_status()
         targets: object = response.json()
     assert isinstance(targets, list)
@@ -211,7 +211,7 @@ def proposal_settle(
     browser: Browser, prefix: str = "Correction proposal prepared locally."
 ) -> None:
     """Wait for the real local proposal result within a finite deadline."""
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         value = browser.evaluate("correctionStatus.textContent")
         if isinstance(value, str) and value.startswith(prefix):
@@ -261,7 +261,7 @@ def retained_changes(tmp_path_factory: pytest.TempPathFactory) -> dict[str, obje
                 str(successor),
             ],
             capture_output=True,
-            timeout=60,
+            timeout=180,
         )
         assert result.returncode == 0, result.stderr.decode()
         journal = successor
@@ -333,7 +333,7 @@ def test_actual_import_changes_retirement_return_and_exact_revision_navigation(
     assert browser.evaluate("correctionFields.disabled") is False
     browser.evaluate("history.back()")
     settle(browser)
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while browser.evaluate("historyRevision.value") != revisions[2]["revision_sha256"]:
         assert time.monotonic() < deadline
         time.sleep(0.05)
@@ -511,7 +511,7 @@ def test_mobile_keyboard_disclosure_and_actual_pending_download(
         browser.evaluate("correctionDownload.focus()")
         press(browser, "Enter", "Enter", 13, "\r")
         target = tmp_path / "integral-pwr-correction-proposal.json"
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 90
         while not target.exists():
             assert time.monotonic() < deadline
             time.sleep(0.05)

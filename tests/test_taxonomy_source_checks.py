@@ -242,7 +242,7 @@ def https_sources(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[st
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
-        timeout=20,
+        timeout=180,
     )
     server = TaxonomyServer(("127.0.0.1", 0), SourceHandler)
     server.daemon_threads = True

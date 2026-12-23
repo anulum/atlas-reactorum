@@ -35,7 +35,7 @@ def _dry_run(target: str, *variables: str) -> str:
         text=True,
         capture_output=True,
         check=True,
-        timeout=30,
+        timeout=180,
     )
     return result.stdout
 

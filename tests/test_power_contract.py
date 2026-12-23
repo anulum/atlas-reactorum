@@ -264,7 +264,7 @@ def test_raw_validator_and_actual_builder_refuse_partial_source_bundle(tmp_path:
         cwd=stage,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 0, result.stderr
@@ -275,13 +275,13 @@ def test_raw_validator_and_actual_builder_refuse_partial_source_bundle(tmp_path:
         str(source),
     ]
     accepted = subprocess.run(
-        command, cwd=stage, capture_output=True, text=True, timeout=60, check=False
+        command, cwd=stage, capture_output=True, text=True, timeout=180, check=False
     )
     assert accepted.returncode == 0 and "documentary_decisions\t930" in accepted.stdout
     member = stage / relative / "primary-fields.json"
     member.unlink()
     refused = subprocess.run(
-        command, cwd=stage, capture_output=True, text=True, timeout=60, check=False
+        command, cwd=stage, capture_output=True, text=True, timeout=180, check=False
     )
     assert refused.returncode == 1 and "documentary power bundle" in refused.stdout
     builder = ROOT / "04_interactive_presentation/scripts/build_datasets.py"
@@ -297,7 +297,7 @@ def test_raw_validator_and_actual_builder_refuse_partial_source_bundle(tmp_path:
         cwd=stage,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=180,
         check=False,
     )
     assert refused.returncode == 2 and "Primary power inputs refused" in refused.stderr

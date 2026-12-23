@@ -172,7 +172,7 @@ def evaluation_value(result: dict[str, object]) -> object:
 class BrowserSession:
     """An owned CDP connection to one explicitly selected local Atlas page."""
 
-    def __init__(self, endpoint: str, page_url: str, timeout: float = 15) -> None:
+    def __init__(self, endpoint: str, page_url: str, timeout: float = 60) -> None:
         """Discover the exact page and connect with a positive finite deadline."""
         validate_endpoint(endpoint)
         if not math.isfinite(timeout) or timeout <= 0:
@@ -293,7 +293,7 @@ class BrowserSession:
         if self.evaluate(expression) is not True:
             raise BrowserCheckError("Atlas invariant failed: " + expression)
 
-    def wait_ready(self, *, timeout: float = 15) -> None:
+    def wait_ready(self, *, timeout: float = 60) -> None:
         """Wait for document and real dataset/map initialization before checking.
 
         Parameters

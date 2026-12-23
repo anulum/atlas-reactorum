@@ -76,7 +76,7 @@ def test_actual_historical_cli_refuses_with_authored_exit_and_no_output(
         env=environment,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 2

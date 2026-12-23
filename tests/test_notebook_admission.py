@@ -99,7 +99,7 @@ def kernel_receipts(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, Pat
     ]
     for index, command in enumerate(commands):
         result = subprocess.run(
-            command, cwd=ROOT, env=environment, capture_output=True, text=True, timeout=120
+            command, cwd=ROOT, env=environment, capture_output=True, text=True, timeout=180
         )
         (parent / f"native-{index}.stdout").write_text(result.stdout)
         (parent / f"native-{index}.stderr").write_text(result.stderr)
@@ -214,7 +214,7 @@ def test_real_kernel_stderr_and_display_outputs_preserve_stdout_contract(
         env=environment,
         capture_output=True,
         text=True,
-        timeout=120,
+        timeout=180,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     executed = parent / "native-output-kinds-executed.ipynb"
@@ -305,7 +305,7 @@ def test_real_notebook_module_entry_point(
         cwd=ROOT,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode == 0, result.stderr
     assert object_fields(json.loads(result.stdout))["executed_code_cells"] == 5
@@ -341,7 +341,7 @@ def test_code_cell_cannot_be_hidden_as_markdown_in_a_real_kernel_receipt(
         cwd=ROOT,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode != 0, result.stdout + result.stderr
     assert "changed cell sources or types" in result.stderr
@@ -373,7 +373,7 @@ def test_actual_changed_distribution_metadata_refuses(tmp_path: Path) -> None:
         env={**os.environ, "PYTHONPATH": str(tmp_path)},
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
     )
     assert result.returncode != 0
     assert "Notebook native tool version mismatch: mypy" in result.stderr

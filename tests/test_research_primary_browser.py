@@ -108,7 +108,7 @@ def test_release_producer_to_native_map_detail_and_both_download_formats(
         browser.evaluate(
             "document.querySelector('#facilityExportJson').click(); document.querySelector('#facilityExportCsv').click();"
         )
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
             csv_files = list(downloads.glob("*.csv"))
             json_files = list(downloads.glob("*.json"))

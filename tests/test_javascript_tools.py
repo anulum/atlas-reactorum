@@ -16,15 +16,17 @@ of package metadata, never the accepted source or installed graph.
 
 from __future__ import annotations
 
+import filecmp
 import json
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 import pytest
 
-from ._native_gate_ranges import run_gate, run_node_fault
+from ._native_gate_ranges import link_or_copy, run_gate, run_node_fault
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTION = Path("04_interactive_presentation/map/projection.js")
@@ -93,7 +95,7 @@ def javascript_candidate(tmp_path: Path) -> Path:
     graph = ROOT / "node_modules"
     if not graph.is_dir():
         raise FileNotFoundError("run npm ci before native JavaScript regressions")
-    shutil.copytree(graph, root / "node_modules", copy_function=os.link, symlinks=True)
+    shutil.copytree(graph, root / "node_modules", copy_function=link_or_copy, symlinks=True)
     subprocess.run([required_tool("git"), "init", "-q", str(root)], check=True, capture_output=True)
     subprocess.run(
         [required_tool("git"), "add", "--", *names],
@@ -304,6 +306,45 @@ def test_empty_actual_javascript_discovery_refuses(javascript_candidate: Path) -
     result = run_tool(javascript_candidate, "lint")
     assert result.returncode != 0
     assert "no native JavaScript source" in result.stderr
+
+
+def test_installed_packages_reach_a_candidate_on_another_file_system(tmp_path: Path) -> None:
+    """Copy the packages when a memory-backed temporary directory cannot hold hard links to them.
+
+    Parameters
+    ----------
+    tmp_path : pathlib.Path
+        Pytest-owned directory; the links to the installed files are tried here first.
+    """
+    source = ROOT / "node_modules/acorn"
+    mounts = [line.split() for line in Path("/proc/self/mounts").read_text().splitlines()]
+    memory = [Path(fields[1]) for fields in mounts if fields[2] == "tmpfs"]
+    writable = next(path for path in memory if os.access(path, os.W_OK | os.X_OK))
+    for parent in (tmp_path, writable):
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
+            target = Path(directory) / "acorn"
+            shutil.copytree(source, target, copy_function=link_or_copy, symlinks=True)
+            compared = filecmp.dircmp(source, target, shallow=False)
+            assert (target / "package.json").is_file()
+            assert not (compared.left_only or compared.right_only or compared.diff_files)
+            linked = (source / "package.json").samefile(target / "package.json")
+            assert linked is (source.stat().st_dev == target.stat().st_dev)
+
+
+def test_a_refused_link_is_not_hidden_by_a_copy(tmp_path: Path) -> None:
+    """Keep an existing file, whose link the system refuses, from being replaced.
+
+    Parameters
+    ----------
+    tmp_path : pathlib.Path
+        Pytest-owned directory with the source and an occupied target.
+    """
+    source, target = tmp_path / "source", tmp_path / "target"
+    source.write_text("new")
+    target.write_text("kept")
+    with pytest.raises(FileExistsError):
+        link_or_copy(str(source), str(target))
+    assert target.read_text() == "kept"
 
 
 @pytest.mark.parametrize("fault", ["missing-runtime", "terminated-child"])

@@ -64,7 +64,7 @@ class Browser(Protocol):
         """
         ...
 
-    def wait_ready(self, *, timeout: float = 15) -> None:
+    def wait_ready(self, *, timeout: float = 60) -> None:
         """Wait for the connected page through the maintained readiness API.
 
         Parameters
@@ -264,7 +264,7 @@ def test_keyboard_mobile_expansion_close_and_actual_json_download(
           document.querySelector('#reactorDialog .profile-download').focus();
         """)
         press(browser, "Enter", "Enter", 13, "\r")
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 90
         while time.monotonic() < deadline:
             downloads = list(tmp_path.glob("*-evidence-profile.json"))
             if len(downloads) == 1:

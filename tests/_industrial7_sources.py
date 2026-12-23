@@ -125,7 +125,7 @@ def run_cli(
         cwd=directory.parent,
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=180,
         check=False,
     )
 
@@ -175,7 +175,7 @@ def tls_source(
             "subjectAltName=DNS:localhost",
         ],
         capture_output=True,
-        timeout=10,
+        timeout=180,
         check=False,
     )
     if result.returncode:

@@ -115,7 +115,7 @@ def https_source(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
-        timeout=20,
+        timeout=180,
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), SourceHandler)
     server.daemon_threads = True

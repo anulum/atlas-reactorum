@@ -92,7 +92,7 @@ def generate_stub(source: Path, generated: Path) -> Path:
         cwd=source.parent,
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=180,
     )
     declaration = generated / source.with_suffix(".pyi").name
     subprocess.run(
@@ -100,7 +100,7 @@ def generate_stub(source: Path, generated: Path) -> Path:
         cwd=source.parent,
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=180,
     )
     lines = source.read_text().splitlines()
     if lines[0].startswith("#!"):

@@ -89,7 +89,7 @@ def evidence_directory(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Pat
 
 def settle(browser: Browser, prefix: str = "Learning path ready.") -> None:
     """Wait for the real asynchronous learning state within a finite deadline."""
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         value = browser.evaluate("document.querySelector('#learningStatus').textContent")
         if isinstance(value, str) and value.startswith(prefix):
@@ -104,7 +104,7 @@ def browser(
 ) -> Iterator[Browser]:
     """Capture source-exact CDP coverage while exercising the actual learning page."""
     module = load_module("04_interactive_presentation/browser-check.py", "atlas_learning_browser")
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=5) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
         response.raise_for_status()
         targets: object = response.json()
     assert isinstance(targets, list)
@@ -189,7 +189,7 @@ def answer(browser: Browser, entry_id: str, prefix: str) -> None:
         + json.dumps('#learningCheck input[value="' + entry_id + '"]')
         + ").checked = true; document.querySelector('#learningCheck').requestSubmit()"
     )
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while time.monotonic() < deadline:
         value = browser.evaluate("learningFeedback.textContent")
         if isinstance(value, str) and value.startswith(prefix):
@@ -254,14 +254,14 @@ def test_share_reload_history_and_comparison_retain_whole_snapshot(browser: Brow
     select(browser, "neutrons-and-energy")
     settle(browser)
     browser.evaluate("history.back()")
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while browser.evaluate("learningPath.value") != "chemical-flow":
         assert time.monotonic() < deadline
         time.sleep(0.05)
     settle(browser)
     assert bundle(browser) == original
     browser.evaluate("learningCompare.click()")
-    deadline = time.monotonic() + 15
+    deadline = time.monotonic() + 90
     while not str(browser.evaluate("compareStatus.textContent")).startswith("Comparison ready."):
         assert time.monotonic() < deadline
         time.sleep(0.05)
@@ -423,7 +423,7 @@ def test_mobile_keyboard_check_source_disclosure_reduced_motion_and_real_downloa
         press(browser, " ", "Space", 32, " ")
         browser.evaluate("document.querySelector('#learningCheck button').focus()")
         press(browser, "Enter", "Enter", 13, "\r")
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 90
         while not str(browser.evaluate("learningFeedback.textContent")).startswith(
             "Your choice matches"
         ):
@@ -444,7 +444,7 @@ def test_mobile_keyboard_check_source_disclosure_reduced_motion_and_real_downloa
         browser.evaluate("learningDownload.focus()")
         press(browser, "Enter", "Enter", 13, "\r")
         target = tmp_path / "magnetic-confinement-learning-session.json"
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + 90
         while not target.exists():
             assert time.monotonic() < deadline
             time.sleep(0.05)

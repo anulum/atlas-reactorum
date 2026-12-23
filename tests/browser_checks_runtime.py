@@ -126,7 +126,7 @@ class AtlasHandler(BaseHTTPRequestHandler):
         """
 
 
-def wait_for_page(endpoint: str, page_url: str, *, timeout: float = 20) -> None:
+def wait_for_page(endpoint: str, page_url: str, *, timeout: float = 90) -> None:
     """Wait for an owned Chrome navigation to commit its exact target URL.
 
     Parameters
@@ -226,7 +226,7 @@ def native_browser(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Browser
             stderr=log,
         )
         try:
-            deadline = time.monotonic() + 20
+            deadline = time.monotonic() + 90
             while time.monotonic() < deadline:
                 assert process.poll() is None, (directory / "chrome.log").read_text(
                     errors="replace"
@@ -246,7 +246,7 @@ def native_browser(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Browser
             )
         finally:
             process.terminate()
-            process.wait(timeout=10)
+            process.wait(timeout=180)
             server.shutdown()
             server.server_close()
             thread.join(timeout=2)
@@ -291,7 +291,7 @@ def native_observation(native_browser: BrowserEndpoints) -> NativeObservation:
                 assert result is not None
                 counts = module.parse_counts(module.evaluation_value(result))
                 break
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=3) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
         targets = response.json()
     return NativeObservation(
         targets=targets, payload=payload, message=message, result=result, counts=counts

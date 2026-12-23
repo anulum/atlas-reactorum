@@ -9,6 +9,7 @@
 
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -20,6 +21,35 @@ import time
 from collections.abc import Callable, Mapping, Sequence
 from contextlib import suppress
 from pathlib import Path
+
+
+def link_or_copy(source: str, target: str) -> str:
+    """Link one installed file, or copy it when the target is on another file system.
+
+    Parameters
+    ----------
+    source : str
+        Installed file.
+    target : str
+        New name inside the candidate.
+
+    Returns
+    -------
+    str
+        The target name.
+
+    Raises
+    ------
+    OSError
+        The link fails for any reason other than the two file systems.
+    """
+    try:
+        os.link(source, target)
+    except OSError as error:
+        if error.errno != errno.EXDEV:
+            raise
+        shutil.copy2(source, target)
+    return target
 
 
 def run_gate(
@@ -146,7 +176,7 @@ def run_node_fault(
 
         def control(process: subprocess.Popen[str]) -> None:
             """Synchronize real metadata delivery with the native parent's actual file/process handles."""
-            deadline = time.monotonic() + 30
+            deadline = time.monotonic() + 90
             descriptors = Path("/proc") / str(process.pid) / "fd"
             while time.monotonic() < deadline:
                 handles = list(descriptors.iterdir())

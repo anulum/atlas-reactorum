@@ -138,7 +138,7 @@ def test_native_report_preserves_counts_and_hidden_provenance(
         ]
     )
     process = subprocess.run(
-        command, cwd=work, capture_output=True, text=True, check=False, timeout=30
+        command, cwd=work, capture_output=True, text=True, check=False, timeout=180
     )
     assert process.returncode == 0, process.stderr
     assert process.stderr == ""

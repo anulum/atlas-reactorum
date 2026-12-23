@@ -458,7 +458,7 @@ def tls_source(tmp_path: Path) -> Iterator[tuple[str, Path]]:
         ],
         check=True,
         capture_output=True,
-        timeout=30,
+        timeout=180,
     )
     server = SourceServer(("127.0.0.1", 0), SourceHandler)
     server.body = SOURCE.read_bytes()

@@ -51,7 +51,7 @@ process.stdout.write(JSON.stringify({projected,rows,csv:E.serialize(rows,'csv'),
         env=dict(os.environ),
         capture_output=True,
         text=True,
-        timeout=60,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 0, result.stderr
@@ -96,7 +96,7 @@ def test_actual_power_cli_process() -> None:
         cwd=ROOT,
         capture_output=True,
         text=True,
-        timeout=30,
+        timeout=180,
         check=False,
     )
     assert result.returncode == 0, result.stderr

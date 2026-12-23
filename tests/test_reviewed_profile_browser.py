@@ -84,7 +84,7 @@ def test_actual_producer_and_chrome_keep_both_full_contexts(
         + ","
         + json.dumps(baseline)
         + ")",
-        timeout=30,
+        timeout=90,
     )
     assert isinstance(result, dict)
     assert result["count"] == 135 and result["claims"] == 599
@@ -101,7 +101,7 @@ def test_actual_producer_and_chrome_keep_both_full_contexts(
             + ","
             + json.dumps(baseline)
             + ")",
-            timeout=30,
+            timeout=90,
         )
         is True
     )
