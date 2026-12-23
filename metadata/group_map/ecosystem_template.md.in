@@ -12,11 +12,11 @@ ATLAS REACTORUM — SCPN Reactor Systems group and project map
 
 SCPN Reactor Systems develops software and evidence for studying reactor and process systems. This map helps researchers find a model or dataset, software teams find a stable interface, and reviewers distinguish a runnable calculation from evidence that supports a physical claim.
 
-The snapshot dated **$as_of** covers **$entry_count entries**. It includes $owning_count owning repositories. The challenge collection occupies one supplementary entry, alongside those repositories. The [project records](../metadata/group_map/ecosystem_projects.json) identify the sources behind the inventory. The [map contract](../metadata/group_map/README.md) explains how those records are built and checked.
+The snapshot dated **$as_of** covers **$entry_count entries**. It includes $owning_count owning repositories. The challenge collection occupies one supplementary entry, alongside those repositories. The [project records](https://github.com/anulum/atlas-reactorum/blob/main/metadata/group_map/ecosystem_projects.json) identify the sources behind the inventory. The [map contract](https://github.com/anulum/atlas-reactorum/blob/main/metadata/group_map/README.md) explains how those records are built and checked.
 
 ## Where to start
 
-- **Study the evidence.** Start with [Atlas Reactorum](https://github.com/anulum/atlas-reactorum) and its [portfolio citations](../metadata/reactor_portfolio/README.md). Follow a specific source, comparison and stated scope before relying on a result.
+- **Study the evidence.** Start with [Atlas Reactorum](https://github.com/anulum/atlas-reactorum) and its [portfolio citations](https://github.com/anulum/atlas-reactorum/blob/main/metadata/reactor_portfolio/README.md). Follow a specific source, comparison and stated scope before relying on a result.
 - **Run a model.** Start with [SCPN-FUSION-CORE](https://github.com/anulum/scpn-fusion-core) for tokamak research or [SCPN-MIF-CORE](https://github.com/anulum/scpn-mif-core) for magneto-inertial research. Read the project's install instructions and the evidence for the exact operation.
 - **Reproduce a public comparison.** Use the [Fusion Equilibrium Challenge reproduction package](https://github.com/anulum/fusion-equilibrium-challenge) for its separately documented task, data splits and metrics.
 
@@ -125,7 +125,7 @@ $declared_links
 - The [Fusion Equilibrium Challenge package](https://github.com/anulum/fusion-equilibrium-challenge) now has its own entry and separates development-fold scores, final-submission identity and physics diagnostics. It provides a reproducible, task-bounded reference alongside the owning reactor projects.
 - [FUSION](https://github.com/anulum/scpn-fusion-core/blob/main/CHANGELOG.md) publishes versioned equilibrium and control software, including explicit accepted and open numerical validation lanes. Public release status is recorded independently from the scope of the benchmark results.
 - Shared [Reactor Kernels](https://github.com/anulum/scpn-reactor-kernels/blob/main/VALIDATION.md) keeps numerical, geometry and native checks close to the implementation. Core-local cases identify which shared operations and revisions they actually depend on.
-- Atlas reports publisher-source drift as its own observation. Publication checks read the retained, validated evidence instead of treating a current publisher response as a substitute. [Atlas validation scope](../VALIDATION.md).
+- Atlas reports publisher-source drift as its own observation. Publication checks read the retained, validated evidence instead of treating a current publisher response as a substitute. [Atlas validation scope](https://github.com/anulum/atlas-reactorum/blob/main/VALIDATION.md).
 
 ## Evidence by claim
 
@@ -156,6 +156,6 @@ $licensing
 
 Software, datasets, facility records and third-party papers retain their respective terms. Follow the owning repository, release and dataset source before redistributing an artefact.
 
-- [Snapshot and renderer contract](../metadata/group_map/README.md)
-- [Atlas portfolio citations](../metadata/reactor_portfolio/README.md)
+- [Snapshot and renderer contract](https://github.com/anulum/atlas-reactorum/blob/main/metadata/group_map/README.md)
+- [Atlas portfolio citations](https://github.com/anulum/atlas-reactorum/blob/main/metadata/reactor_portfolio/README.md)
 - [Fusion Equilibrium Challenge archived research record](https://doi.org/10.5281/zenodo.23480092)

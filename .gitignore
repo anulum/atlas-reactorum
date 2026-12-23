@@ -19,6 +19,7 @@ docs/internal/
 docs/internal/**
 
 # Reproducible build trees and local artefacts.
+/build/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
@@ -34,9 +35,7 @@ MODELS/
 .venv/
 .pytest-scratch/
 
-# Tier-0 scaffold profile: these trees are never repository-owned
-# content. Coordination records and Arcane continuity live in the
-# monorepo; backups and archives are custody artefacts.
+# These trees are never content of this repository.
 /BACKUP/
 /ARCHIVE/
 /.coordination/

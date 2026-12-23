@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: "3.12.15"
+          python-version: "3.14.11"
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - name: Install verified development graph
@@ -63,11 +63,12 @@ jobs:
           cache: false
       - name: Build the pinned vulnerability scanner
         run: go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1
-      - name: Known-vulnerability scan of both locks (OSV)
+      - name: Known-vulnerability scan of every lock (OSV)
         run: >-
           "$(go env GOPATH)/bin/osv-scanner" scan source
           -L requirements.txt:requirements-dev.txt
           -L package-lock.json
+          -L .github/web-checks/package-lock.json
       - name: Repository Semgrep policy (local rules, no network)
         run: >-
           docker run --rm --network none --read-only --tmpfs /tmp:rw,size=256m

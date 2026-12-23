@@ -39,7 +39,9 @@ and executable-selection guards require source-specific transport tests.
 The retained historical Fusion collector refuses every live request before
 opening any protocol. Its CLI returns an authored refusal with exit code 2;
 the frozen historical integration remains separate from acquisition. Workflows pin every action
-to a full commit SHA; development dependencies use a hash-locked graph.
+to a full commit SHA; development dependencies use a hash-locked graph. The
+accessibility checker has its own lock with integrity digests, the link checker
+and the development container are pinned by digest, and the hooks by revision.
 
 **Captured-source integrity.** The default FFDB integration redecodes the
 complete visible-data selection and requires agreement with its manifest, TSV and

@@ -10,7 +10,7 @@ Atlas Reactorum — reproducible research example
 
 # Restore a research comparison
 
-Open [comparison.ipynb](comparison.ipynb) in a Python 3.12+ Jupyter kernel.
+Open [comparison.ipynb](comparison.ipynb) in a Python 3.13+ Jupyter kernel.
 Start Jupyter from the repository root or set `ATLAS_REPOSITORY` to the complete
 accepted checkout. The kernel needs the project's locked build dependencies;
 Node 24.23.0 must be on its PATH. The reader uses `/usr/bin/env` on the supported
@@ -74,7 +74,7 @@ It can therefore restore through the real native chain with only Node on `PATH`.
 
 The native [research reader](../../04_interactive_presentation/scripts/research_comparison.cjs)
 exports/restores through `AtlasTaxonomyComparison.createComparison`:
-Direct native commands also need Python 3.12+ with the locked `jsonschema`
+Direct native commands also need Python 3.13+ with the locked `jsonschema`
 build dependency. Set `ATLAS_PYTHON` to that interpreter; otherwise the reader
 uses `python3` on `PATH`. With the normal development environment:
 

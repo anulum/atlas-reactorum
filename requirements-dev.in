@@ -35,3 +35,6 @@ nbqa==1.10.0
 yamllint==1.38.0
 taplo==0.9.3
 conventional-pre-commit==4.5.0
+mkdocs==1.6.1
+mkdocs-material==9.8.2
+towncrier==26.9.0

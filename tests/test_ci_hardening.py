@@ -88,13 +88,14 @@ def test_every_job_starts_with_pinned_egress_hardening(
 
 
 def test_osv_scan_covers_every_lock() -> None:
-    """The OSV scan names both locks: the hashed Python graph and the npm graph."""
+    """The OSV scan names every lock: the hashed Python graph and both npm graphs."""
     runs = " ".join(step.get("run", "") for step in audit_steps())
     assert "osv-scanner" in runs
     assert (REPO / "requirements-dev.txt").is_file()
     assert (REPO / "package-lock.json").is_file()
     assert "-L requirements.txt:requirements-dev.txt" in runs
     assert "-L package-lock.json" in runs
+    assert "-L .github/web-checks/package-lock.json" in runs
 
 
 def test_semgrep_runs_local_rules_without_network() -> None:

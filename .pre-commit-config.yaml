@@ -12,6 +12,22 @@ default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
 
 repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+  - repo: https://github.com/errata-ai/vale
+    rev: v3.30.0
+    hooks:
+      - id: vale
+        types: [markdown]
+        args: [--no-wrap]
+        # The catalogue trees are records whose bytes the dataset inventories bind.
+        exclude: '^(0[0-5]_[a-z_]+|metadata)/'
   - repo: local
     hooks:
       - id: native-shell
@@ -111,7 +127,8 @@ repos:
         exclude: '\.(tsv|json|ndjson|csv|geojson|frames|md)$|^04_interactive_presentation/data/'
       - id: check-merge-conflict
         name: Merge conflict markers
-        entry: check-merge-conflict
+        # without the option the hook passes every file unless a merge is in progress
+        entry: check-merge-conflict --assume-in-merge
         language: system
         types: [text]
       - id: detect-private-key

@@ -196,8 +196,8 @@ class TestEmit:
         build_datasets.emit("sample", "SAMPLE_GLOBAL", records, tmp_path)
 
         written = json.loads((tmp_path / "sample.json").read_text(encoding="utf-8"))
-        # The record array is wrapped in an object, because the Tier-0 scaffold
-        # profile requires an object at the top level of every repository JSON.
+        # The record array is wrapped in an object, which also states the schema
+        # version and the number of records.
         assert written["records"] == records
         assert written["record_count"] == len(records)
         assert isinstance(written["schema_version"], str)

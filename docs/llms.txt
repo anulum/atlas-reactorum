@@ -1,0 +1,14 @@
+# Atlas Reactorum
+
+> A source-aware atlas and research library of reactor technology. Physical principle, technology maturity and strength of evidence are separate fields; records are rows of publishers, not verified reactor vessels.
+
+The rightsholder reserves text and data mining, including training and evaluation of machine learning models, under Article 4(3) of Directive (EU) 2019/790.
+
+## Documentation
+
+- [Overview](index.md): scope and current status
+- [Architecture](ARCHITECTURE.md)
+- [Threat model](THREAT_MODEL.md)
+- [SCPN Reactor Systems](ecosystem.md)
+- [ADR 0001 — Repository boundary](adr/0001-repository-boundary.md)
+- [ADR 0002 — The atlas hosts the group and project map](adr/0002-group-and-project-map.md)

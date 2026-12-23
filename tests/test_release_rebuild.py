@@ -318,6 +318,28 @@ def test_native_inventory_honours_epoch_and_refuses_invalid_epoch(
     assert snapshot(release_candidate) == before
 
 
+def test_a_local_site_build_changes_no_product(release_candidate: Path) -> None:
+    """A documentation build beside the sources is neither counted nor compared."""
+    before = snapshot(release_candidate)
+    site = release_candidate / "build" / "site"
+    site.mkdir(parents=True)
+    (site / "index.html").write_text("<title>local</title>", encoding="utf-8")
+    shutil.copyfile(release_candidate / "README.md", site / "README.md")
+    result = subprocess.run(
+        ["/usr/bin/bash", "metadata/build_inventory.sh"],
+        cwd=release_candidate,
+        env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681"},
+        capture_output=True,
+        timeout=60,
+    )
+    assert result.returncode == 0, result.stderr.decode()
+    assert snapshot(release_candidate) == before
+    nested = release_candidate / "metadata" / "build"
+    nested.mkdir()
+    (nested / "note.md").write_text("content", encoding="utf-8")
+    assert nested / "note.md" in set(repository_files(release_candidate))
+
+
 def _collating_locale() -> str | None:
     """Return an installed locale whose collation differs from byte order, if one exists.
 

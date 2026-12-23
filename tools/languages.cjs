@@ -133,10 +133,12 @@ const NAMED_FILES = new Set([
   ".nojekyll",
   ".npmrc",
   ".prettierignore",
+  ".vale.ini",
   "CODEOWNERS",
   "LICENSE",
   "Makefile",
   "SHA256SUMS",
+  "changes.md.j2",
 ]);
 /**
  * Refuse source/backend formats whose complete native role has not been enrolled.

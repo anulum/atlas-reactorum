@@ -15,12 +15,14 @@ name = "atlas-reactorum"
 version = "0.1.0"
 description = "Evidence-bounded atlas and research library of reactor technology"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 license = "AGPL-3.0-or-later"
 authors = [{ name = "Miroslav Šotek", email = "protoscience@anulum.li" }]
 keywords = ["reactors", "fission", "fusion", "chemical engineering", "atlas"]
 classifiers = [
-  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
   "Topic :: Scientific/Engineering",
 ]
 dependencies = []
@@ -54,6 +56,9 @@ dev = [
   "nbformat==5.11.1",
   "ipykernel==7.4.0",
   "nbqa==1.10.0",
+  "mkdocs==1.6.1",
+  "mkdocs-material==9.8.2",
+  "towncrier==26.9.0",
 ]
 
 [project.urls]
@@ -67,7 +72,7 @@ packages = []
 # --- Typing -----------------------------------------------------------------
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.13"
 strict = true
 # The repository is a set of standalone build and validation scripts, several
 # of which share a basename across import directories (validate.py,
@@ -94,7 +99,7 @@ ignore_missing_imports = true
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py313"
 # Local environments and scratch space are not project sources.
 extend-exclude = [".venv", ".pytest-scratch"]
 
@@ -159,6 +164,44 @@ convention = "numpy"
 
 [tool.ruff.format]
 quote-style = "double"
+
+# --- Change fragments --------------------------------------------------------
+
+[tool.towncrier]
+directory = "changelog.d"
+filename = "CHANGELOG.md"
+template = "changelog.d/changes.md.j2"
+# the version line is a Markdown heading, so nothing is drawn below it
+underlines = ["", "", ""]
+start_string = "<!-- towncrier release notes start -->\n"
+title_format = "## [{version}] - {project_date}"
+issue_format = ""
+ignore = ["README.md"]
+
+[[tool.towncrier.type]]
+directory = "added"
+name = "Added"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "changed"
+name = "Changed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "fixed"
+name = "Fixed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "removed"
+name = "Removed"
+showcontent = true
+
+[[tool.towncrier.type]]
+directory = "security"
+name = "Security"
+showcontent = true
 
 # --- Tests ------------------------------------------------------------------
 

@@ -1,0 +1,14 @@
+{
+  "name": "Atlas Reactorum",
+  "image": "mcr.microsoft.com/devcontainers/base:3.0.14-ubuntu24.04@sha256:88171bb581e19bbb45db77a16a3a5475e2f9ddce025b044c2e5a69a6a1e24fa1",
+  "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "24.23.0"
+    },
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.14.11",
+      "installTools": false
+    }
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils shellcheck=0.9.0-1 shfmt=3.8.0-1 && export PATH=\"$(bash tools/setup-npm.sh \"$(mktemp -d)\" | tail -n 1):$PATH\" && make setup"
+}

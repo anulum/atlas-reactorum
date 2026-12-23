@@ -24,13 +24,13 @@ speak for the others.
 [ADR 0001](0001-repository-boundary.md) keeps portfolio, federation and
 execution responsibilities out of this repository. The atlas already cites
 every project of the group with source digests
-([portfolio citations](../../metadata/reactor_portfolio/README.md)).
+([portfolio citations](https://github.com/anulum/atlas-reactorum/blob/main/metadata/reactor_portfolio/README.md)).
 
 ## Decision
 
 The atlas hosts the group's public map and is the presentation of the group's
 portfolio: the page [`docs/ecosystem.md`](../ecosystem.md), generated from the
-data in [`metadata/group_map/`](../../metadata/group_map/README.md).
+data in [`metadata/group_map/`](https://github.com/anulum/atlas-reactorum/blob/main/metadata/group_map/README.md).
 
 This is navigation and citation. ADR 0001 stands unchanged: the atlas owns no
 project on the map, assigns no configuration, registers nothing, federates

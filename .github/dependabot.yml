@@ -6,17 +6,51 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # Atlas Reactorum — .github/dependabot.yml
 
+# Version updates arrive once a month, minor and patch updates together per
+# ecosystem and major updates alone. Security updates do not follow this
+# schedule; Dependabot opens them as soon as an advisory applies.
+
 version: 2
 updates:
   - package-ecosystem: pip
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      python-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      javascript-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: "/.github/web-checks"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      web-checks-minor-patch:
+        update-types: [minor, patch]
   # Actions are pinned to full commit SHAs; Dependabot keeps the pins current
   # without loosening them to tags.
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      actions-minor-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: devcontainers
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      container-minor-patch:
+        update-types: [minor, patch]

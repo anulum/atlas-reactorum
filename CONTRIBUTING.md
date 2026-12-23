@@ -19,7 +19,12 @@ a failure, not a pass.
 make lint typecheck
 make test
 make validate preflight
+make links accessibility changelog
 ```
+
+The development container (`.devcontainer/devcontainer.json`) holds the same
+toolchain except Chrome, which the browser cases need. A change that a reader
+can notice adds a fragment in [`changelog.d/`](changelog.d/README.md).
 
 `make test` enumerates every production Python source directory, including
 standalone importers and validators. Measuring only the two central generators
@@ -200,7 +205,7 @@ filesystem paths, and keep runtime-refusal measurements distinct from approval
 of that runtime or backend.
 Native imports/loading in JavaScript are blocked by the ordinary linter until
 their role is qualified.
-These static checks do not prove arbitrary dynamic library behavior. Native
+These static checks do not prove arbitrary dynamic library behaviour. Native
 runtime/interface tests, exact source review and all applicable domain gates
 remain required for a new backend; code coverage is not physical validation.
 
@@ -233,13 +238,13 @@ serializer against admitted original records; do not extract declarations from
 normal/optimised browser CLI remain integration gates.
 
 Map changes run `make native-map-runtime` and the original map test cohort.
-The shared engine delegates pointer/key behavior to `map/interactions.js` and
+The shared engine delegates pointer/key behaviour to `map/interactions.js` and
 source-row controls to `map/accessibility.js`; both loading modes consume the
 same owners. Runtime qualification binds all nine complete sources to their
 actual bytes, genuine DOM/Cairo execution and the complete Chrome page. Every
 native function and region must execute across those runtimes. Keep this
 measurement distinct from Node AST coverage, and retain the original
-call-recording tests as behavior checks rather than runtime qualification.
+call-recording tests as behaviour checks rather than runtime qualification.
 
 `validate.sh` also runs the native taxonomy citation, exporter and detail
 serializer tests at 100 per cent line, branch and function coverage. The

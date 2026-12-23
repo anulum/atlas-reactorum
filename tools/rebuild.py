@@ -42,6 +42,12 @@ SKIP_DIRS = frozenset(
         "agentic_project_memory",
     }
 )
+LOCAL_DIRS = {
+    Path("."): frozenset({"build"}),
+    Path("docs"): frozenset({"internal"}),
+}
+"""Directories that are local at one place only: the site build and private documents."""
+
 DATA = "04_interactive_presentation/data"
 PRODUCTS = tuple(
     Path(path)
@@ -102,7 +108,7 @@ def repository_files(root: Path) -> Iterator[Path]:
 
     for directory, names, files in os.walk(root, onerror=unreadable):
         base = Path(directory)
-        excluded = SKIP_DIRS | ({"internal"} if base == root / "docs" else set())
+        excluded = SKIP_DIRS | LOCAL_DIRS.get(base.relative_to(root), frozenset())
         names[:] = sorted(name for name in names if name not in excluded)
         files = sorted(name for name in files if name not in excluded)
         for name in [*names, *files]:
@@ -156,7 +162,7 @@ def copy_source(root: Path, destination: Path) -> None:
 
     def omit(directory: str, names: list[str]) -> set[str]:
         base = Path(directory)
-        excluded = SKIP_DIRS | ({"internal"} if base == root / "docs" else set())
+        excluded = SKIP_DIRS | LOCAL_DIRS.get(base.relative_to(root), frozenset())
         omitted = {
             name
             for name in names

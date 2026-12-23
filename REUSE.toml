@@ -74,7 +74,7 @@ SPDX-License-Identifier = "AGPL-3.0-or-later"
 # Original presentation files, repository metadata and owner branding only.
 # Third-party downloaded works are excluded from Git; this does not license them.
 [[annotations]]
-path = [".gitignore", ".zenodo.json", "docs/assets/**", "docs/internal/*.md", "04_interactive_presentation/.nojekyll", "04_interactive_presentation/*.md", "04_interactive_presentation/SHA256SUMS", "04_interactive_presentation/SOURCES.tsv", "04_interactive_presentation/index.html", "04_interactive_presentation/styles.css", "04_interactive_presentation/map/README.md"]
+path = [".gitignore", ".zenodo.json", "docs/llms.txt", "docs/assets/**", "docs/internal/*.md", "04_interactive_presentation/.nojekyll", "04_interactive_presentation/*.md", "04_interactive_presentation/SHA256SUMS", "04_interactive_presentation/SOURCES.tsv", "04_interactive_presentation/index.html", "04_interactive_presentation/styles.css", "04_interactive_presentation/map/README.md"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "© 2020-2026 Miroslav Šotek"
 SPDX-License-Identifier = "AGPL-3.0-or-later"

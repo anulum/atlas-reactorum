@@ -24,6 +24,8 @@ else
 fi
 
 library_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+# The local documentation build at the top of the tree is no content either.
+PRUNE+=(-o -path "$library_root/build/*" -o -path "./build/*")
 metadata_dir="$library_root/metadata"
 merged="$metadata_dir/all_sources.tsv"
 inventory="$metadata_dir/library_inventory.tsv"

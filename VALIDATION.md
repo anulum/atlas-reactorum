@@ -44,6 +44,10 @@ scope. They provide evidence for that scope, not a whole-candidate verdict.
 | Source security    | `.venv/bin/python -m bandit -r . -x ./tests -f json`              | Unsuppressed production-source scan; current residuals are described below                                                                                                                      |
 | Repository         | `make preflight`                                                  | Reproducibility, documented paths, credential content and headers                                                                                                                               |
 | Per-layer          | Each import's own builder and validator                           | Source schema, provenance, earlier-layer immutability and declared failure behaviour                                                                                                            |
+| Documentation site | `make links`                                                      | Every page of `docs/` builds without a warning; every internal link and anchor of the site exists                                                                                               |
+| Accessibility      | `make accessibility`                                              | Every built page of the site meets the machine-checkable rules of WCAG 2.2 AA (axe)                                                                                                             |
+| Change fragments   | `make changelog`                                                  | Every file in `changelog.d/` renders into release notes                                                                                                                                         |
+| Prose              | `make hooks`                                                      | British spelling, typing errors and statements of fact in the maintained prose (Vale, typos)                                                                                                    |
 
 The locked development environment supplies Python tooling. Native Node,
 Chrome or Chromium, Poppler `pdftotext` and the shell inventory tools are also
@@ -365,7 +369,7 @@ Complete scientific-entry review and current maturity/evidence classifications
 remain pending. Source locators, software tests and custody receipts do not
 certify reactor performance or commercial readiness.
 
-Historical pre-commit finding, resolved on 2026-10-03: the shared Tier-0
+Historical pre-commit finding, resolved on 2026-10-03: the shared
 structural auditor rejected the unchanged GitHub API array fixture as though
 every JSON document had to be an object. The corrected generic JSON contract
 accepts arrays and scalars while retaining object-only governance profiles,

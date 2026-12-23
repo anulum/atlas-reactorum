@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Fusion company and programme evidence-screening catalog",
-  "description": "Dataset document. The record array is wrapped in an object because the Tier-0 scaffold profile requires an object at the top level of every repository JSON file.",
+  "description": "Dataset document. The record array is wrapped in an object which also states the schema version and the number of records.",
   "type": "object",
   "required": [
     "schema_version",

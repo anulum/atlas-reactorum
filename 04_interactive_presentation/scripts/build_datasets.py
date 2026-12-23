@@ -317,8 +317,8 @@ def emit(
     The JavaScript form exists because the atlas must load over ``file://``,
     where `fetch` of a sibling JSON file is blocked.
     """
-    # The Tier-0 scaffold profile requires every repository JSON file to have an
-    # object at its top level, so the record array is wrapped. The wrapper
+    # Every JSON document of this repository has an object at its top level, so
+    # that it can state its schema version; the record array is wrapped. The wrapper
     # carries only deterministic fields: a build that embedded a timestamp
     # would stop reproducing byte for byte.
     document = {"schema_version": schema_version, "record_count": len(records), "records": records}

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# Atlas Reactorum — spelling checker settings
+#
+# The catalogue trees hold the words of publishers, byte for byte, so only the
+# maintained prose and code are checked, as by the Markdown lint.
+
+[default.extend-words]
+# The Power Reactor Information System of the IAEA.
+pris = "pris"
+# Hyphenated prefix: "mis-steer", "mis-set".
+mis = "mis"
+# Accepted alternative spelling used in test names.
+unparseable = "unparseable"
+
+[files]
+extend-exclude = [
+  "00_index/",
+  "01_nuclear/",
+  "02_chemical_biochemical/",
+  "03_hybrid_emerging/",
+  "04_interactive_presentation/data/",
+  "05_global_reactor_map/",
+  "metadata/",
+  "tests/data/",
+  "LICENSES/",
+  "*.png",
+]

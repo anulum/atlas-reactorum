@@ -27,6 +27,7 @@
     "**/*.d.ts"
   ],
   "exclude": [
+    "build",
     "node_modules",
     ".venv",
     ".pytest-scratch",

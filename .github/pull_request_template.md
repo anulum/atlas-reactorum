@@ -18,6 +18,7 @@ Atlas Reactorum — pull request template
 - [ ] `./tools/typecheck.sh` reports zero errors
 - [ ] `pytest` passes at 100 % coverage (the floor is never lowered)
 - [ ] `04_interactive_presentation/validate.sh` passes, including the map engine tests
+- [ ] `make links` and `make changelog` pass; a noticeable change has its fragment
 - [ ] Published datasets reproduce byte for byte after a rebuild
 - [ ] No source value was altered to satisfy a check
 

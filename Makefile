@@ -6,9 +6,11 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # Atlas Reactorum — Makefile
 
-PYTHON ?= python3.12
+PYTHON ?= python3.14
 VENV   ?= .venv
 ATLAS_PYTHON ?= $(abspath $(VENV))/bin/python
+# A caller can run other tests than the whole suite: make test PYTEST='...'
+PYTEST ?= $(VENV)/bin/python -m pytest
 SHELL  := /bin/bash
 
 .DEFAULT_GOAL := help
@@ -116,7 +118,7 @@ test:  ## Python tests at the 100 per cent coverage floor
 	  test "$${#source_dirs[@]}" -gt 0 || exit 1; \
 	  coverage_args=(); \
 	  for directory in "$${source_dirs[@]}"; do coverage_args+=("--cov=$$directory"); done; \
-	  ATLAS_PYTHON="$(ATLAS_PYTHON)" $(VENV)/bin/python -m pytest tests/ -m "not live_source" "$${coverage_args[@]}"
+	  ATLAS_PYTHON="$(ATLAS_PYTHON)" $(PYTEST) -m "not live_source" "$${coverage_args[@]}"
 
 CUSTODY ?=
 source-drift:  ## Run the live publisher cases, then acquire the sources into CUSTODY; never part of the gate
@@ -143,6 +145,32 @@ verify: lint typecheck test validate preflight  ## Everything a change must pass
 
 clean:  ## Remove local caches and scratch space
 	rm -rf .mypy_cache .ruff_cache .pytest_cache .pytest-scratch .coverage
+
+.PHONY: site links accessibility changelog
+site:  ## Build the documentation site, where a warning is an error
+	$(VENV)/bin/mkdocs build --strict --clean
+
+links: site  ## Check every internal link and anchor of the built site
+	lychee --offline --include-fragments --no-progress --root-dir $(CURDIR)/build/site build/site
+
+WEB := build/web-checks
+CHROME ?= $(shell command -v google-chrome chromium 2>/dev/null | head -n 1)
+PORT ?= 8137
+
+accessibility: site  ## Every built page against WCAG 2.2 AA with axe, served over HTTP
+	mkdir -p $(WEB)
+	cp .github/web-checks/*.json $(WEB)/
+	PUPPETEER_SKIP_DOWNLOAD=1 npm ci --ignore-scripts --no-audit --no-fund --prefix $(WEB)
+	set -eu; \
+	$(VENV)/bin/python -m http.server $(PORT) --bind 127.0.0.1 --directory build/site >/dev/null 2>&1 & \
+	server=$$!; trap 'kill $$server' EXIT; \
+	curl --fail --silent --retry 20 --retry-connrefused --retry-delay 1 --output /dev/null http://127.0.0.1:$(PORT)/index.html; \
+	for page in $$(cd build/site && find . -name '*.html' | sort); do \
+	  PUPPETEER_EXECUTABLE_PATH="$(CHROME)" $(WEB)/node_modules/.bin/pa11y --config $(WEB)/pa11y.json "http://127.0.0.1:$(PORT)/$${page#./}" || exit 1; \
+	done
+
+changelog:  ## Render the change fragments without changing a file
+	$(VENV)/bin/towncrier build --draft --version check
 
 research-example:  ## Restore the included comparison without changing source files
 	$(VENV)/bin/python -c 'import json; from pathlib import Path; from tools.research_comparison import restore_comparison; p=Path("examples/research"); m=json.loads((p/"comparison-manifest.json").read_text()); print(json.dumps(restore_comparison(Path.cwd(),p/m["comparison_file"],m["profile_sha256"],m["bundle_sha256"]),ensure_ascii=False,indent=2,allow_nan=False))'
