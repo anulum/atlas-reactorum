@@ -13,6 +13,11 @@ ATLAS REACTORUM — public documentation
 All notable changes to this project are documented here. The format follows
 Keep a Changelog, and the project adheres to Semantic Versioning.
 
+Each release adds its notes below this paragraph. The older entries were written
+by hand.
+
+<!-- towncrier release notes start -->
+
 ## [Unreleased]
 
 ### Added — 2026-12-13
