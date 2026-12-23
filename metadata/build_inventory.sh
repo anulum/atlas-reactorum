@@ -124,7 +124,8 @@ trap 'rm -f "$hash_tmp"' EXIT
 printf 'sha256\tcopies\tpaths\n' >"$duplicates"
 awk 'BEGIN { OFS="\t" } { hash=$1; path=substr($0, length(hash) + 3); count[hash]++; paths[hash]=paths[hash] (paths[hash] ? " | " : "") path } END { for (h in count) if (count[h] > 1) print h, count[h], paths[h] }' "$hash_tmp" | LC_ALL=C sort >>"$duplicates"
 
-for section_path in "$library_root"/01_nuclear "$library_root"/02_chemical_biochemical "$library_root"/03_hybrid_emerging; do
+for section_path in "$library_root"/01_nuclear "$library_root"/02_chemical_biochemical "$library_root"/03_hybrid_emerging "$library_root"/04_interactive_presentation; do
+    [[ -d "$section_path" ]] || continue
     (
         cd "$section_path"
         find . -type f ! -name 'SHA256SUMS' ! \( "${PRUNE[@]}" \) -print0 | LC_ALL=C sort -z | xargs -0 sha256sum >SHA256SUMS

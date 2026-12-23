@@ -79,6 +79,7 @@ PRODUCTS = tuple(
         "01_nuclear/SHA256SUMS",
         "02_chemical_biochemical/SHA256SUMS",
         "03_hybrid_emerging/SHA256SUMS",
+        "04_interactive_presentation/SHA256SUMS",
     )
 )
 

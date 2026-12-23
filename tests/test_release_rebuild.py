@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 from threading import Thread
 
@@ -316,6 +317,29 @@ def test_native_inventory_honours_epoch_and_refuses_invalid_epoch(
     )
     assert result.returncode == 0
     assert snapshot(release_candidate) == before
+
+
+@pytest.mark.parametrize(
+    "section",
+    [
+        "01_nuclear",
+        "02_chemical_biochemical",
+        "03_hybrid_emerging",
+        "04_interactive_presentation",
+    ],
+)
+def test_every_published_checksum_list_holds_for_its_section(section: str) -> None:
+    """Each list names every file of its section, once, with the present digest."""
+    listed = {}
+    for row in (ROOT / section / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        digest, _, name = row.partition("  ")
+        assert name not in listed
+        listed[name] = digest
+    assert listed == {
+        f"./{path.relative_to(ROOT / section).as_posix()}": sha256(path.read_bytes()).hexdigest()
+        for path in repository_files(ROOT / section)
+        if path.name != "SHA256SUMS"
+    }
 
 
 def test_a_local_site_build_changes_no_product(release_candidate: Path) -> None:
