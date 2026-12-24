@@ -38,7 +38,9 @@
     "typescript": "6.0.3"
   },
   "overrides": {
-    "katex": "0.19.1"
+    "katex": "0.19.1",
+    "markdown-it": "15.2.1",
+    "re2js": "2.13.0"
   },
   "allowScripts": {
     "canvas@3.2.5": true
