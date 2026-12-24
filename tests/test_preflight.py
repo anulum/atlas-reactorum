@@ -13,6 +13,7 @@ import os
 import shutil
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -186,6 +187,19 @@ def test_every_branding_header_line_is_required(release_candidate: Path, mutatio
     assert check_headers(release_candidate) == [
         "headers: tools/preflight.py lacks the seven-line header"
     ]
+
+
+def test_a_new_end_year_is_accepted_from_its_first_day(release_candidate: Path) -> None:
+    """Accept a file changed in the new year, never one dated ahead or in two different years."""
+    target = release_candidate / "tools/preflight.py"
+    text = target.read_text(encoding="utf-8")
+    refused = ["headers: tools/preflight.py lacks the seven-line header"]
+    new_year = text.replace("1996–2026", "1996–2027", 1).replace("2020–2026", "2020–2027", 1)
+    target.write_text(new_year, encoding="utf-8")
+    assert check_headers(release_candidate, today=date(2026, 12, 31)) == refused
+    assert check_headers(release_candidate, today=date(2027, 1, 1)) == []
+    target.write_text(text.replace("1996–2026", "1996–2027", 1), encoding="utf-8")
+    assert check_headers(release_candidate, today=date(2027, 1, 1)) == refused
 
 
 def test_argparse_rejects_unknown_check_before_work(release_baseline: Path) -> None:

@@ -20,6 +20,7 @@ import argparse
 import re
 import sys
 from collections.abc import Callable
+from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -39,14 +40,30 @@ SECRET_PATTERNS = (
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     re.compile(r"(?i)\baws_secret_access_key\b\s*[:=]"),
 )
-HEADER = (
-    "SPDX-" + "License-Identifier: AGPL-3.0-or-later",
-    "Commercial license available",
-    "© Concepts 1996–2026 Miroslav Šotek. All rights reserved.",
-    "© Code 2020–2026 Miroslav Šotek. All rights reserved.",
-    "ORCID: 0009-0009-3560-0851",
-    "Contact: www.anulum.li | protoscience@anulum.li",
-)
+FIRST_END_YEAR = 2026
+
+
+def ownership(year: int) -> tuple[str, ...]:
+    """Return the ownership lines of a file that was last changed in a year.
+
+    Parameters
+    ----------
+    year : int
+        End year of both copyright ranges.
+
+    Returns
+    -------
+    tuple of str
+        The six lines without their comment prefix.
+    """
+    return (
+        "SPDX-" + "License-Identifier: AGPL-3.0-or-later",
+        "Commercial license available",
+        f"© Concepts 1996–{year} Miroslav Šotek. All rights reserved.",
+        f"© Code 2020–{year} Miroslav Šotek. All rights reserved.",
+        "ORCID: 0009-0009-3560-0851",
+        "Contact: www.anulum.li | protoscience@anulum.li",
+    )
 
 
 def check_reproducibility(
@@ -132,19 +149,26 @@ def check_secrets(root: Path = ROOT) -> list[str]:
     return failures
 
 
-def check_headers(root: Path = ROOT) -> list[str]:
+def check_headers(root: Path = ROOT, *, today: date | None = None) -> list[str]:
     """Require the branding header on every source file.
+
+    A changed file takes the year of its change and an unchanged one keeps its
+    year, so every end year from 2026 up to the present one is accepted.
 
     Parameters
     ----------
     root : pathlib.Path
         Candidate containing Python, shell and CommonJS source scripts.
+    today : datetime.date or None
+        Day whose year is the latest one accepted; the present UTC day if None.
 
     Returns
     -------
     list of str
         Failures, empty when every source carries the header.
     """
+    present = (today or datetime.now(UTC).date()).year
+    accepted = [ownership(year) for year in range(FIRST_END_YEAR, present + 1)]
     failures: list[str] = []
     for path in repository_files(root):
         if path.suffix not in {".py", ".sh", ".cjs"}:
@@ -154,7 +178,7 @@ def check_headers(root: Path = ROOT) -> list[str]:
             lines = lines[1:]
         prefix = "// " if path.suffix == ".cjs" else "# "
         if (
-            lines[:6] != [prefix + line for line in HEADER]
+            lines[:6] not in [[prefix + line for line in owner] for owner in accepted]
             or len(lines) < 7
             or not lines[6].startswith(prefix + "Atlas Reactorum — ")
         ):
