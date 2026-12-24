@@ -232,11 +232,13 @@ Atlas Reactorum — 04_interactive_presentation/index.html
           Loading the source-bound learning path.
         </p>
         <div class="learning-actions">
-          <a id="learningShare" aria-disabled="true">Share this path</a>
-          <a id="learningDownload" aria-disabled="true"
+          <a id="learningShare" role="link" aria-disabled="true"
+            >Share this path</a
+          >
+          <a id="learningDownload" role="link" aria-disabled="true"
             >Download path and original evidence (JSON)</a
           >
-          <a id="learningCompare" aria-disabled="true"
+          <a id="learningCompare" role="link" aria-disabled="true"
             >Compare these same examples</a
           >
         </div>
@@ -323,10 +325,10 @@ Atlas Reactorum — 04_interactive_presentation/index.html
             Loading the retained original revision.
           </p>
           <div class="history-actions">
-            <a id="historyShare" aria-disabled="true"
+            <a id="historyShare" role="link" aria-disabled="true"
               >Share this exact revision</a
             >
-            <a id="historyDownload" aria-disabled="true"
+            <a id="historyDownload" role="link" aria-disabled="true"
               >Download original claim history (JSON)</a
             >
           </div>
@@ -371,7 +373,7 @@ Atlas Reactorum — 04_interactive_presentation/index.html
             </fieldset>
           </form>
           <p id="correctionStatus" role="status" aria-live="polite"></p>
-          <a id="correctionDownload" aria-disabled="true"
+          <a id="correctionDownload" role="link" aria-disabled="true"
             >Download pending proposal (JSON)</a
           >
           <p>
@@ -395,7 +397,11 @@ Atlas Reactorum — 04_interactive_presentation/index.html
             </p></noscript
           >
         </section>
-        <dialog id="reactorDialog" aria-labelledby="dialogTitle">
+        <dialog
+          id="reactorDialog"
+          aria-label="Details of the selected entry"
+          aria-labelledby="dialogTitle"
+        >
           <button type="button" class="dialog-close" aria-label="Close">
             ×
           </button>
@@ -425,10 +431,10 @@ Atlas Reactorum — 04_interactive_presentation/index.html
         </div>
         <p id="compareStatus" role="status" aria-live="polite"></p>
         <div class="comparison-actions">
-          <a id="compareShare" aria-disabled="true"
+          <a id="compareShare" role="link" aria-disabled="true"
             >Open a link to this comparison</a
           >
-          <a id="compareDownload" aria-disabled="true"
+          <a id="compareDownload" role="link" aria-disabled="true"
             >Download comparison with sources (JSON)</a
           >
         </div>

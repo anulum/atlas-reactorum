@@ -61,7 +61,7 @@ b3ef09d5f92948d2f7e4a3aaf2c5b4eb33afc0aeee42d8ef47ac0e90da91d855  ./facility-exp
 b6c89cc28debd9ba927c0a7a5fbb1ec69aa41545247b1943b2727acb7aa107b4  ./facility-field-sources.js
 afcc8160198dab4a2cb272938469234313dd74c9183132fb756a101e60b51b4b  ./facility-source-assertions.js
 9cc8b5527baba7e8cde41a83db77e8d82f463cd5167ee6e345bc97ee8cc7041f  ./fallback-taxonomy.js
-315f0afd739c4d86ced86299d594782a1fb437ad852a4870e2ec0b6106aa85d6  ./index.html
+becee309169794cc55890c37c0c9d376255b6e530034851c048b78cdd467c544  ./index.html
 88329afcf9a7aad10ece87057809bd5a59da6968fe9b19c5d57aefac0c88506c  ./learning-path-catalogue.js
 232117ef5127a6ae60cf16a3297cd3b07560948eb386a933c104ca7b1da3c50d  ./learning-path-controller.js
 bb0d54ba3af2b03cd53055013b724704707e03f20ffecd7236600419a38aeda7  ./learning-paths.js

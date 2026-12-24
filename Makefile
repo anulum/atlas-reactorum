@@ -62,7 +62,7 @@ native-shell:  ## ShellCheck and shfmt on tracked and new shell source
 native-javascript: native-languages  ## Node syntax checks on tracked and new JS, CJS and MJS source
 	@set -euo pipefail; \
 	  for tool in git node; do command -v "$$tool" >/dev/null; done; \
-	  test "$$(node --version)" = 'v24.23.0'; \
+	  test "$$(node --version)" = 'v26.15.1'; \
 	  files="$$(mktemp)"; trap 'rm -f "$$files"' EXIT; \
 	  git ls-files --cached --others --exclude-standard --deduplicate -z -- '*.js' '*.cjs' '*.mjs' >"$$files"; \
 	  test -s "$$files"; \

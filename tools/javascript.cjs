@@ -103,12 +103,12 @@ function main(mode) {
   if (!["lint", "types", "format"].includes(mode || "")) {
     throw new Error("usage: node tools/javascript.cjs lint|types|format");
   }
-  if (process.version !== "v24.23.0") {
-    throw new Error("native JavaScript requires Node v24.23.0");
+  if (process.version !== "v26.15.1") {
+    throw new Error("native JavaScript requires Node v26.15.1");
   }
   const files = sourceFiles();
   if (mode === "lint") {
-    return nativeTool("eslint", "10.16.0", "bin/eslint.js", [
+    return nativeTool("eslint", "10.17.0", "bin/eslint.js", [
       "--max-warnings=0",
       "--config",
       "eslint.config.mjs",
@@ -122,7 +122,7 @@ function main(mode) {
       "jsconfig.json",
     ]);
   }
-  return nativeTool("prettier", "3.10.2", "bin/prettier.cjs", [
+  return nativeTool("prettier", "3.10.3", "bin/prettier.cjs", [
     "--check",
     "--",
     ...files,

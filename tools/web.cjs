@@ -56,8 +56,8 @@ function native(executable, args) {
  * @throws {Error} For absent source, tool, unsupported mode or native CSS failure.
  */
 function main(mode) {
-  if (process.version !== "v24.23.0")
-    throw Error("native web gates require Node v24.23.0");
+  if (process.version !== "v26.15.1")
+    throw Error("native web gates require Node v26.15.1");
   if (!["html", "css", "format"].includes(mode || ""))
     throw Error("usage: node tools/web.cjs html|css|format");
   const files = sourceFiles(
@@ -69,7 +69,7 @@ function main(mode) {
   );
   if (!files.length) throw Error("no native web source");
   if (mode === "html") {
-    version("html-validate", "11.26.0");
+    version("html-validate", "11.30.0");
     return native("node_modules/html-validate/bin/html-validate.mjs", [
       "--config",
       "tools/htmlvalidate.cjs",
@@ -84,7 +84,7 @@ function main(mode) {
     for (const file of files) css.validate(fs.readFileSync(file, "utf8"));
     return 0;
   }
-  version("prettier", "3.10.2");
+  version("prettier", "3.10.3");
   return native("node_modules/prettier/bin/prettier.cjs", [
     "--check",
     "--",

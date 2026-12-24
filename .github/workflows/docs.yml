@@ -46,7 +46,7 @@ jobs:
           .venv/bin/python -m pip install --require-hashes --no-deps -r requirements-dev.txt
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
-          node-version: "24.23.0"
+          node-version: "26.15.1"
       - run: .venv/bin/python tools/preflight.py --check docs --check headers
       - name: Install the link checker (verified digest)
         run: |

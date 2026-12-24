@@ -8,5 +8,7 @@ Contact: www.anulum.li | protoscience@anulum.li
 Atlas Reactorum — change fragment
 -->
 
-The development tools, the prose checker and the runner hardening action are at
-their newest releases of 24 December 2026.
+The development tools, the JavaScript packages, the prose checker and the runner
+hardening action are at their newest releases of 24 December 2026; TypeScript
+stays at 6.0.3, the newest that its ESLint parser accepts. The checks run on
+Node.js 26.15.1 and Go 1.27.5.

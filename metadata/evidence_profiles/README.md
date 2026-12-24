@@ -33,7 +33,7 @@ acceptance. This contract does not certify performance, safety or readiness.
 
 ## Read an explicit snapshot
 
-Use the pinned build dependencies, Python 3.12 or later and Node 24.23.0.
+Use the pinned build dependencies, Python 3.12 or later and Node 26.15.1.
 Obtain the taxonomy hash from a trusted snapshot manifest and pass it explicitly:
 
 ```sh

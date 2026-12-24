@@ -21,8 +21,8 @@ const LIBC_SOURCE =
  * @throws {Error} For missing tools, any native finding or a new/changed unqualified interface.
  */
 function main() {
-  if (process.version !== "v24.23.0")
-    throw Error("FFI gate requires Node v24.23.0");
+  if (process.version !== "v26.15.1")
+    throw Error("FFI gate requires Node v26.15.1");
   const files = sourceFiles(["*.py", "*.pyi", "*.ipynb"]);
   if (!files.length) throw Error("no Python FFI source");
   const python = process.env.ATLAS_PYTHON || path.resolve(".venv/bin/python");
