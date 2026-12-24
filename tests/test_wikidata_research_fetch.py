@@ -94,7 +94,9 @@ def first_claim(document: dict[str, Any], prop: str) -> dict[str, Any]:
     StopIteration
         No core entity has a claim for the selected property.
     """
-    return next(c for e in document["core"].values() for c in e["claims"].get(prop, []))
+    claims = (c for e in document["core"].values() for c in e["claims"].get(prop, []))
+    first: dict[str, Any] = next(claims)
+    return first
 
 
 def routes(

@@ -124,12 +124,13 @@ def test_original_scope_roles_attempts_and_complete_target_set() -> None:
     baseline = CONTRACT.sequence(packet["baseline"])
     ledger = CONTRACT.sequence(packet["ledger"])
     sources = CONTRACT.sequence(packet["sources"])
-    for rows, fields in [
+    refused: list[tuple[object, object]] = [
         ([], ledger),
         (baseline * 2, ledger),
         (baseline, []),
         (baseline, ledger * 2),
-    ]:
+    ]
+    for rows, fields in refused:
         with pytest.raises(ValueError):
             PROJECT.project_fields(rows, fields, sources)
     with pytest.raises(ValueError):
