@@ -73,10 +73,9 @@ separate gates.
 
 The CI package-manager bootstrap verifies the complete npm12.2.3 archive
 against its published SHA-512 before executing it; an existing destination
-refuses rather than replacing an earlier tool. The npm12 installation policy
-approves only the exact canvas3.2.5 lifecycle
-script required by the native renderer. All other dependency scripts retain
-the package manager's default refusal. TypeScript6.0.3 matches the native
+refuses rather than replacing an earlier tool. No package of the lock has an
+installation script, the native renderer included, and npm12 keeps its default
+refusal of such scripts without an exception. TypeScript6.0.3 matches the native
 parser's declared `>=4.8.4 <6.1.0` peer range; TypeScript7 is outside it.
 
 Individually named generated data wrappers preserve their source bytes

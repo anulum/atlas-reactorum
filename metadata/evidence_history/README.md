@@ -46,7 +46,7 @@ canonical two-space representation with a final newline; member order is
 retained. Noncanonical inputs and duplicate keys are refused. All imports and
 decisions use a new, nonexistent output path, preserving input custody.
 
-The CLI requires Python 3.12 or newer with the locked `jsonschema` build
+The CLI requires Python 3.13 or newer with the locked `jsonschema` build
 dependency. Set `ATLAS_PYTHON` to that environment's interpreter for direct
 commands; otherwise the CLI uses `python3` on `PATH`. `make build` passes its
 configured `ATLAS_PYTHON` to both exporters. The native

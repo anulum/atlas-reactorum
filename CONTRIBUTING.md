@@ -112,8 +112,8 @@ Run `npm ci` with Node26.15.1 and npm12.2.3 to install the immutable native
 JavaScript development graph. Install the package manager with
 `npm install --global npm@12.2.3` first. CI instead uses
 `tools/setup-npm.sh` to verify the published archive SHA-512 before adding its
-executables to PATH. Only canvas3.2.5 has an explicitly
-approved native installation script. TypeScript6.0.3 remains within the native
+executables to PATH. No package of this lock has an installation script, and the
+package manager refuses such scripts by default. TypeScript6.0.3 remains within the native
 parser's declared `>=4.8.4 <6.1.0` peer range. `make lint` includes ESLint10.17.0,
 JSDoc65.10.1 and Prettier3.10.3; `make typecheck` includes TypeScript6.0.3
 with `allowJs`, `checkJs`, `strict` and declaration checking. The same
