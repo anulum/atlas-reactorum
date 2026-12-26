@@ -10,3 +10,7 @@ Atlas Reactorum — change fragment
 
 The packages below the Markdown and JavaScript linters move to their repaired
 releases, markdown-it 15.2.1 and re2js 2.13.0 through overrides.
+
+The browser that checks the documentation pages is driven through ws 8.23.4,
+which repairs two published faults that let a remote peer exhaust memory or time
+(GHSA-8862-65x6-997w and GHSA-25qv-j4h4-x525).

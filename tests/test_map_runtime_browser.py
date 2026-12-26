@@ -5,7 +5,7 @@
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # Atlas Reactorum — complete shared map source and real runtime qualification.
-"""Require source-exact shared map execution across genuine Node/Cairo and Chrome runtimes."""
+"""Require source-exact shared map execution across genuine Node/Skia and Chrome runtimes."""
 
 from __future__ import annotations
 
@@ -106,11 +106,11 @@ def evidence_directory(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Pat
                 "source": str(source),
                 "source_sha256": source_hashes[str(source)],
                 "native_source_equal": True,
-                "runtime": "node/cairo",
+                "runtime": "node/skia",
                 "scripts": scripts,
             }
         )
-    with (directory / "case-actual-node-cairo.json").open("x") as handle:
+    with (directory / "case-actual-node-skia.json").open("x") as handle:
         json.dump(reports, handle, indent=2)
     yield directory
     verify_ranges(directory, MODULES)

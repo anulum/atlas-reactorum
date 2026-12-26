@@ -241,7 +241,7 @@ Map changes run `make native-map-runtime` and the original map test cohort.
 The shared engine delegates pointer/key behaviour to `map/interactions.js` and
 source-row controls to `map/accessibility.js`; both loading modes consume the
 same owners. Runtime qualification binds all nine complete sources to their
-actual bytes, genuine DOM/Cairo execution and the complete Chrome page. Every
+actual bytes, genuine DOM/Skia execution and the complete Chrome page. Every
 native function and region must execute across those runtimes. Keep this
 measurement distinct from Node AST coverage, and retain the original
 call-recording tests as behaviour checks rather than runtime qualification.

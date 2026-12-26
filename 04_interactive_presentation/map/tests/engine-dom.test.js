@@ -4,7 +4,7 @@
 // © Code 2020–2026 Miroslav Šotek. All rights reserved.
 // ORCID: 0009-0009-3560-0851
 // Contact: www.anulum.li | protoscience@anulum.li
-// Atlas Reactorum — engine integration with jsdom and Cairo canvas.
+// Atlas Reactorum — engine integration with jsdom and Skia canvas.
 
 "use strict";
 
@@ -71,7 +71,7 @@ function sourceRow(overrides) {
 }
 
 /**
- * Mount the real constructor in a DOM with a Cairo-backed canvas.
+ * Mount the real constructor in a DOM with a Skia-backed canvas.
  * @param {import("node:test").TestContext} t Case owning window teardown.
  * @param {import("../engine.js").EngineOptions<import("../engine.js").FacilityRow>} [options] Public engine options; this function supplies the required host.
  * @param {boolean} [frames] Whether jsdom should expose its animation-frame implementation.
@@ -97,7 +97,7 @@ function mount(t, options = {}, frames = false) {
   canvas.height = 480;
   engine.viewport.resize(960, 480);
   const ctx = canvas.getContext("2d");
-  assert.ok(ctx, "Cairo canvas backend is unavailable");
+  assert.ok(ctx, "Skia canvas backend is unavailable");
   return { dom, engine, canvas, ctx };
 }
 

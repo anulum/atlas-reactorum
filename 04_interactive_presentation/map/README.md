@@ -140,7 +140,7 @@ verified to conserve every record, and the renderer is checked against a
 recording context for draw ordering and balanced canvas state.
 
 Run `make native-map-runtime` for complete source-bound qualification. Its
-dedicated Node cases use genuine DOM Windows and a Cairo canvas; Chrome loads
+dedicated Node cases use genuine DOM Windows and a Skia canvas; Chrome loads
 the complete maintained page and dispatches native pointer input. All nine
 map sources must retain their current bytes and execute every observed native
 function and region across those two runtimes. These V8 execution regions are

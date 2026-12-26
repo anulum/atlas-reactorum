@@ -4,7 +4,7 @@
 // © Code 2020–2026 Miroslav Šotek. All rights reserved.
 // ORCID: 0009-0009-3560-0851
 // Contact: www.anulum.li | protoscience@anulum.li
-// Atlas Reactorum — real Cairo canvas painting and refusal contracts.
+// Atlas Reactorum — real Skia canvas painting and refusal contracts.
 "use strict";
 const test = require("node:test"),
   assert = require("node:assert/strict");
@@ -97,7 +97,7 @@ test("native graticule defaults are pixel-identical and invalid spacing refuses 
     assert.equal(canvas.toDataURL(), reference);
   }
 });
-test("complete Natural Earth boundaries draw through native Cairo in every projection and viewport", (context) => {
+test("complete Natural Earth boundaries draw through native Skia in every projection and viewport", (context) => {
   const fs = require("node:fs"),
     path = require("node:path");
   const packet = JSON.parse(

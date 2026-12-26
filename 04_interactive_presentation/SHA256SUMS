@@ -65,7 +65,7 @@ becee309169794cc55890c37c0c9d376255b6e530034851c048b78cdd467c544  ./index.html
 88329afcf9a7aad10ece87057809bd5a59da6968fe9b19c5d57aefac0c88506c  ./learning-path-catalogue.js
 232117ef5127a6ae60cf16a3297cd3b07560948eb386a933c104ca7b1da3c50d  ./learning-path-controller.js
 bb0d54ba3af2b03cd53055013b724704707e03f20ffecd7236600419a38aeda7  ./learning-paths.js
-d128831b683e1448ac7d19586c3b0591c3ecaec85bed32101448810011639703  ./map/README.md
+6aaa8993a6eb9e9a2673362ffff8a773e94795c38644980fd18b5a35c74ce5f4  ./map/README.md
 f7ae983606bb7e09feaba505d1b333a13c1b502d5a44ef871526955a63a8fbaa  ./map/accessibility.js
 083bd54f09a300cb8aa6b1bafd6238ac88696f23d16daf8dacbc35c2488f4dbc  ./map/cluster.js
 121df857da9896196134ab4a21c6c05ed818e89ac32e2ed3d84b4cfaec61e708  ./map/coastline.js
@@ -78,13 +78,13 @@ ad579d7532c71eeb53506428ae283b76dee136efc86444cb2e06af50f396fcf4  ./map/renderer
 7446fc3a302682c8c39b08c376e07857867691d2215a6e9ff2ce445231d5343e  ./map/tests/cluster.test.js
 f822596b48ece1e5a09539ad7d5e7f09ae1c9b80be034aeb4d0e246f80ee22d3  ./map/tests/coastline.test.js
 5646fddd881ea3cca7d6a7322d836e0331e946952d256f411aebec3cd2a20b3d  ./map/tests/engine-browser-fixture.js
-aa7c209f65fdd2b1ecdb37ba0a6222afd894349df969175a6b373edeb63c6d38  ./map/tests/engine-dom.test.js
+f2a1311ba42da57006981e548e17fc47eab664f99533c2cf34d6e72d2b0afa58  ./map/tests/engine-dom.test.js
 3a5195a4b2d3ddb63d814ee1a534d3dc4f5628bc31b482961d5621bb3723da05  ./map/tests/engine-native-contract.test.js
 67807a4f8219a00a621041dbaccc4f0ac7e36ed6eedf77b90a70311d329fbe86  ./map/tests/engine.test.js
 3886de3b0581d12fd3bea42ba7d65beae45ef58ab62a99cda75ea52c14e47332  ./map/tests/interactions.test.js
 55d4d614852314620eb79f601ddc1d675d5d12f383734e63e303149c644d4a1e  ./map/tests/native-geometry.test.js
 6d42b7de57d93d33ac1ea79c23d946990b432df9cc5f2232a9ae40348628b7a9  ./map/tests/native-map-fixture.cjs
-2a4f128de297bb7232180c4f590231a02b543f20aaf4f93b76b0c2e3a7d67305  ./map/tests/native-renderer.test.js
+36d1f0cc222238a61b84b5653b8201877c4cb6f2d12c7c368f24a19373c1d851  ./map/tests/native-renderer.test.js
 6dc9da2a01fe98f33eba696a06d0ccd5986e60a427df2e474be8f7fe1998cd27  ./map/tests/projection.test.js
 7d5078284ab2270ff942dc09d2527be4f7f99e591c79e12e16be356250bde83c  ./map/tests/quadtree.test.js
 1535ce56551a40c6132c3b763132e2d2f582ad7de8c404001ae9745e71281029  ./map/tests/renderer.test.js
