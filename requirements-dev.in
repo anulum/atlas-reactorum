@@ -13,7 +13,7 @@ pytest==9.2.0
 pytest-cov==7.1.0
 jsonschema==4.26.0
 referencing==0.37.0
-types-jsonschema==4.26.0.20261006
+types-jsonschema==4.26.0.20261223
 types-requests==2.33.0.20261030
 types-PyYAML==6.0.12.20261206
 types-beautifulsoup4==4.12.0.20250516
