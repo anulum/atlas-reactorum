@@ -9,7 +9,9 @@ Atlas Reactorum — change fragment
 -->
 
 The packages below the Markdown and JavaScript linters move to their repaired
-releases, markdown-it 15.2.1 and re2js 2.13.0 through overrides.
+releases, markdown-it 15.2.2 and re2js 2.13.0 through overrides. markdown-it
+15.2.2 repairs a text that made the parser work for a time that grows with the
+square of its length (GHSA-jjvp-r8pp-c49x).
 
 The browser that checks the documentation pages is driven through ws 8.23.4,
 which repairs two published faults that let a remote peer exhaust memory or time
