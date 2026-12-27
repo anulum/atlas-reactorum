@@ -17,7 +17,6 @@ import ssl
 import subprocess
 import sys
 import threading
-import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import date
@@ -99,7 +98,7 @@ def api_server(
     certificate
         Localhost certificate and private-key paths used by the TLS listener.
     routes
-        Request-path mapping to HTTP status, headers, body bytes and delay in seconds.
+        Request-path mapping to HTTP status, headers, body bytes and longest delay in seconds.
 
     Yields
     ------
@@ -108,10 +107,12 @@ def api_server(
 
     Notes
     -----
-    Refusal tests may close a live connection early. Cleanup shuts down the
-    listener, closes its sockets and verifies the serving thread has stopped.
+    Refusal tests may close a live connection early. Cleanup ends every delay,
+    shuts down the listener, closes its sockets and verifies the serving thread
+    has stopped.
     """
     requests: list[str] = []
+    closing = threading.Event()
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
@@ -119,7 +120,7 @@ def api_server(
             requests.append(self.path)
             status, headers, body, delay = routes.get(self.path, (404, {}, b"not found", 0))
             if delay:
-                time.sleep(delay)
+                closing.wait(delay)
             try:
                 self.send_response(status)
                 for name, value in headers.items():
@@ -142,6 +143,7 @@ def api_server(
     try:
         yield f"https://localhost:{server.server_port}/repos", requests
     finally:
+        closing.set()
         server.shutdown()
         server.server_close()
         thread.join(timeout=600)
@@ -541,8 +543,8 @@ def test_real_tls_api_refusals(
         elif case == "untrusted":
             options["ca_file"] = None
         else:
-            routes["/repos"] = (200, {}, api_body(records), 0.15)
-            options["timeout"] = 0.03
+            routes["/repos"] = (200, {}, api_body(records), 600.0)
+            options["timeout"] = 1
         with pytest.raises((ValueError, OSError)):
             producer.fetch_repositories(url, **options)
         assert all(path in {"/repos", "/repos?page=2"} for path in requests)

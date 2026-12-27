@@ -622,10 +622,10 @@ def test_missing_claim_value_and_noncanonical_row_date(
 def test_actual_socket_timeout_is_bounded(
     producer: ModuleType, certificate: tuple[Path, Path]
 ) -> None:
-    """A real delayed HTTPS response exhausts the single 0.01-second request and raises cleanly."""
-    with api_server(certificate, {"/repos": (200, {}, b"{}", 0.1)}) as (url, requests):
+    """A real HTTPS response held back until the listener closes exhausts the single request and raises cleanly."""
+    with api_server(certificate, {"/repos": (200, {}, b"{}", 600.0)}) as (url, requests):
         with pytest.raises(RuntimeError):
-            producer.get_json(url, ca_file=certificate[0], attempts=1, timeout=0.01)
+            producer.get_json(url, ca_file=certificate[0], attempts=1, timeout=5)
         assert requests == ["/repos"]
 
 

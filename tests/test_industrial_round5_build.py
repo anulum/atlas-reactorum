@@ -18,7 +18,6 @@ import shutil
 import ssl
 import subprocess
 import threading
-import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -469,6 +468,7 @@ class SourceServer(ThreadingHTTPServer):
     """Serve the complete genuine UK selection over a real trusted TLS socket."""
 
     bodies: dict[str, bytes]
+    closing: threading.Event
 
 
 class SourceHandler(BaseHTTPRequestHandler):
@@ -496,7 +496,7 @@ class SourceHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.path == "/stall":
-            time.sleep(0.2)
+            server.closing.wait(600)
         try:
             self.wfile.write(body)
         except (BrokenPipeError, ConnectionResetError, ssl.SSLError):
@@ -557,6 +557,7 @@ def tls_source(tmp_path: Path) -> Iterator[tuple[str, Path]]:
         timeout=600,
     )
     server = SourceServer(("127.0.0.1", 0), SourceHandler)
+    server.closing = threading.Event()
     server.bodies = {
         "/repd": SOURCE.read_bytes(),
         "/ademe": ADEME.read_bytes(),
@@ -570,6 +571,7 @@ def tls_source(tmp_path: Path) -> Iterator[tuple[str, Path]]:
     try:
         yield f"https://127.0.0.1:{server.server_port}", ca
     finally:
+        server.closing.set()
         server.shutdown()
         server.server_close()
         thread.join(timeout=600)
@@ -631,7 +633,7 @@ def test_native_transport_refusals(
     """Unsafe redirects, invalid HTTP statuses and a real delayed body refuse with their actual transport errors."""
     url, ca = tls_source
     with pytest.raises((ValueError, HTTPError, URLError, TimeoutError)):
-        producer.download(url + path, ca_file=ca, timeout=0.03 if path == "/stall" else 5)
+        producer.download(url + path, ca_file=ca, timeout=1 if path == "/stall" else 600)
 
 
 def test_real_certificate_trust_and_limits(

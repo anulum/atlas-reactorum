@@ -20,7 +20,6 @@ import ssl
 import subprocess
 import sys
 import threading
-import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -97,13 +96,14 @@ class TaxonomyServer(ThreadingHTTPServer):
     pdf: bytes
     empty_pdf: bytes
     registrations: dict[str, str]
+    closing: threading.Event
 
 
 class SourceHandler(BaseHTTPRequestHandler):
     """Expose genuine response, redirect, body failure and registration cases."""
 
     def do_GET(self) -> None:
-        """Serve genuine access, registration and PDF controls; delayed responses stall for 0.3 seconds."""
+        """Serve genuine access, registration and PDF controls; a stalled response waits until the listener closes."""
         server = self.server
         assert isinstance(server, TaxonomyServer)
         path = unquote(urlsplit(self.path).path)
@@ -111,7 +111,7 @@ class SourceHandler(BaseHTTPRequestHandler):
             self.send_response(200)
             self.send_header("Content-Length", "100")
             self.end_headers()
-            time.sleep(0.3)
+            server.closing.wait(600)
             self.close_connection = True
             return
         if path == "/drop" or path.startswith("/drop/"):
@@ -246,6 +246,7 @@ def https_sources(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[st
     )
     server = TaxonomyServer(("127.0.0.1", 0), SourceHandler)
     server.daemon_threads = True
+    server.closing = threading.Event()
     server.pdf, server.empty_pdf = taxonomy_pdf(), taxonomy_pdf(empty=True)
     server.registrations = {
         record["url"].split("doi.org/", 1)[1]: record["registered_title"]
@@ -262,6 +263,7 @@ def https_sources(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[st
     try:
         yield f"https://localhost:{server.server_port}", certificate
     finally:
+        server.closing.set()
         server.shutdown()
         server.server_close()
         thread.join(timeout=600)
@@ -402,7 +404,7 @@ def test_genuine_redirect_read_and_access_observations(
     base, certificate = https_sources
     module = load_module(str(SCRIPT.relative_to(ROOT)), "atlas_taxonomy_source_checker")
     config = module.CheckConfig(
-        ca_certificate=certificate, timeout=0.1 if route == "/stall" else 3, max_bytes=4096
+        ca_certificate=certificate, timeout=1 if route == "/stall" else 600, max_bytes=4096
     )
     record = module.check(base + route, config)
     assert record["access"] == access

@@ -17,7 +17,6 @@ import shutil
 import ssl
 import subprocess
 import threading
-import time
 from collections.abc import Iterator
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -360,6 +359,7 @@ class SourceServer(ThreadingHTTPServer):
 
     ca_body: bytes
     au_body: bytes
+    closing: threading.Event
 
 
 class SourceHandler(BaseHTTPRequestHandler):
@@ -387,7 +387,7 @@ class SourceHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         if self.path == "/stall":
-            time.sleep(0.2)
+            server.closing.wait(600)
         try:
             self.wfile.write(body)
         except (BrokenPipeError, ConnectionResetError, ssl.SSLError):
@@ -448,6 +448,7 @@ def tls_sources(tmp_path: Path) -> Iterator[tuple[str, Path]]:
         timeout=600,
     )
     server = SourceServer(("127.0.0.1", 0), SourceHandler)
+    server.closing = threading.Event()
     server.ca_body = (FIXTURES / "canada.csv").read_bytes()
     server.au_body = (FIXTURES / "australia.csv").read_bytes()
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -458,6 +459,7 @@ def tls_sources(tmp_path: Path) -> Iterator[tuple[str, Path]]:
     try:
         yield f"https://127.0.0.1:{server.server_port}", ca
     finally:
+        server.closing.set()
         server.shutdown()
         server.server_close()
         thread.join(timeout=600)
@@ -502,7 +504,7 @@ def test_native_transport_refusals(
     """Reject unsafe redirects, non-200 responses and the actual response timeout."""
     url, ca = tls_sources
     with pytest.raises((ValueError, HTTPError, URLError, TimeoutError)):
-        producer.download(url + path, ca_file=ca, timeout=0.03 if path == "/stall" else 5)
+        producer.download(url + path, ca_file=ca, timeout=1 if path == "/stall" else 600)
 
 
 def test_native_transport_trust_and_limits(

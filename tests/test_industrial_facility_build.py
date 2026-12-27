@@ -501,7 +501,7 @@ def test_real_tls_source_count_page_and_transport_refusals(
     page_path = next(
         path for path in routes if path.startswith("/eea/") and "resultOffset=0" in path
     )
-    options: dict[str, Any] = {"ca_file": certificate[0], "timeout": 0.5}
+    options: dict[str, Any] = {"ca_file": certificate[0], "timeout": 600}
     if case in {"count-scalar", "count-negative", "count-bool", "count-small"}:
         count = {
             "count-scalar": "6150",
@@ -546,8 +546,8 @@ def test_real_tls_source_count_page_and_transport_refusals(
     elif case == "untrusted":
         options["ca_file"] = None
     else:
-        routes[count_path] = (200, {}, routes[count_path][2], 0.15)
-        options["timeout"] = 0.03
+        routes[count_path] = (200, {}, routes[count_path][2], 600.0)
+        options["timeout"] = 1
     with api_server(certificate, routes) as (base, requests):
         with pytest.raises((OSError, ValueError)):
             producer.query_all(

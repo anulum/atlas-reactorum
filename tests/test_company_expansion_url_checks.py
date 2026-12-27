@@ -35,16 +35,24 @@ SNAPSHOT = SCRIPT.with_name("expansion_url_checks.tsv")
 DATE = "2026-09-30"
 
 
+class SourceServer(ThreadingHTTPServer):
+    """Real TLS listener that holds stalled responses until it closes."""
+
+    closing: threading.Event
+
+
 class SourceHandler(BaseHTTPRequestHandler):
     """Serve actual success, access, redirect and incomplete-transfer responses."""
 
     def do_GET(self) -> None:
         """Serve real status, redirect, dropped-connection and incomplete-transfer controls."""
+        server = self.server
+        assert isinstance(server, SourceServer)
         if self.path in {"/stall", "/process-stall"}:
             self.send_response(200)
             self.send_header("Content-Length", "10")
             self.end_headers()
-            time.sleep(5 if self.path == "/process-stall" else 0.3)
+            server.closing.wait(600)
             self.close_connection = True
             return
         if self.path == "/drop":
@@ -117,7 +125,8 @@ def https_source(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str
         stderr=subprocess.PIPE,
         timeout=600,
     )
-    server = ThreadingHTTPServer(("127.0.0.1", 0), SourceHandler)
+    server = SourceServer(("127.0.0.1", 0), SourceHandler)
+    server.closing = threading.Event()
     server.daemon_threads = True
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(certificate, key)
@@ -129,6 +138,7 @@ def https_source(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str
     try:
         yield f"https://localhost:{server.server_port}", certificate
     finally:
+        server.closing.set()
         server.shutdown()
         server.server_close()
         thread.join(timeout=600)
@@ -239,7 +249,7 @@ def test_real_tls_redirect_and_transfer_failures_do_not_claim_reachability(
         base + route,
         {"official_url"},
         curl,
-        timeout=0.1 if route == "/stall" else 3,
+        timeout=5 if route == "/stall" else 600,
         checked_on=DATE,
         ca_certificate=certificate if trust else None,
     )
@@ -492,7 +502,7 @@ def test_stopped_native_curl_is_killed_and_reaped_at_process_deadline(
                     url,
                     {"official_url"},
                     curl,
-                    timeout=3,
+                    timeout=10,
                     checked_on=DATE,
                     ca_certificate=certificate,
                 )

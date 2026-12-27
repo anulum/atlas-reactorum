@@ -156,7 +156,7 @@ def wait_for_page(endpoint: str, page_url: str, *, timeout: float = 90) -> None:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         with requests.get(
-            endpoint + "/json/list", timeout=min(1, timeout), allow_redirects=False
+            endpoint + "/json/list", timeout=min(60, timeout), allow_redirects=False
         ) as response:
             response.raise_for_status()
             targets = response.json()
