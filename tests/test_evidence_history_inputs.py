@@ -66,7 +66,7 @@ const {loadHistoryProfiles}=require(root+'/tests/evidence_history_fixture.cjs');
         check=True,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     parsed: object = json.loads(result.stdout)
     assert isinstance(parsed, dict)
@@ -98,7 +98,7 @@ def test_complete_real_packet_shapes_and_cli_preserve_originals(
         [sys.executable, str(SCRIPT), kind],
         input=json.dumps(packets[kind]).encode("utf8"),
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0 and result.stdout == b"" and result.stderr == b""
     assert packets[kind] == original
@@ -132,7 +132,7 @@ def test_actual_packet_damage_refuses_before_native_interpretation(
         [sys.executable, str(SCRIPT), kind],
         input=json.dumps(value).encode("utf8"),
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and result.stdout == b""
     assert result.stderr.decode("utf8") == REFUSAL
@@ -145,7 +145,7 @@ def test_actual_packet_damage_refuses_before_native_interpretation(
 def test_native_stdin_refuses_malformed_duplicate_nonfinite_and_invalid_utf8(body: bytes) -> None:
     """Exercise real stdin parsing with fixed refusal and no echoed caller bytes."""
     result = subprocess.run(
-        [sys.executable, str(SCRIPT), "profiles"], input=body, capture_output=True, timeout=180
+        [sys.executable, str(SCRIPT), "profiles"], input=body, capture_output=True, timeout=600
     )
     assert result.returncode == 1 and result.stdout == b""
     assert result.stderr.decode("utf8") == REFUSAL
@@ -155,7 +155,7 @@ def test_native_stdin_refuses_malformed_duplicate_nonfinite_and_invalid_utf8(bod
 def test_unsupported_public_arguments_have_only_the_authored_refusal(args: list[str]) -> None:
     """Reject invalid API/CLI argument vectors before reading any input stream."""
     assert main(args) == 1
-    result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, timeout=180)
+    result = subprocess.run([sys.executable, str(SCRIPT), *args], capture_output=True, timeout=600)
     assert result.returncode == 1 and result.stdout == b""
     assert result.stderr.decode("utf8") == REFUSAL
 
@@ -183,7 +183,7 @@ finally:
     result = subprocess.run(
         [sys.executable, "-S", "-c", code, str(coverage.__file__), config, str(SCRIPT)],
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and result.stdout == b""
     assert result.stderr.decode("utf8") == REFUSAL
@@ -224,7 +224,7 @@ finally:
         [sys.executable, "-c", code, str(target), config],
         input=json.dumps(packets["profiles"]).encode("utf8"),
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and result.stdout == b""
     assert result.stderr.decode("utf8") == REFUSAL

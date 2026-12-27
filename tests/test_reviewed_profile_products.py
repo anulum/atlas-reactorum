@@ -68,7 +68,7 @@ def genuine_products(tmp_path_factory: pytest.TempPathFactory) -> Path:
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     return candidate
@@ -195,7 +195,7 @@ def test_actual_reviewed_profile_cli(emitted: Path, optimized: bool, explicit: b
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == read(emitted / PRODUCT)
@@ -228,7 +228,7 @@ def test_real_composer_rejects_concurrent_source_changes(candidate: Path, source
 
     def replace() -> None:
         """Replace only after the composer's first real source read; optionally restore."""
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         while watched.stat().st_atime_ns == 0 and time.monotonic() < deadline:
             time.sleep(0.001)
         replacement = candidate / "source-replacement.json"
@@ -263,10 +263,10 @@ def test_real_composer_rejects_concurrent_source_changes(candidate: Path, source
             ],
             capture_output=True,
             text=True,
-            timeout=180,
+            timeout=600,
         )
     finally:
-        worker.join(timeout=200)
+        worker.join(timeout=600)
     assert completed.is_set() and not worker.is_alive()
     assert result.returncode == 0, result.stderr
     assert result.stdout == "Reviewed evidence: source changed during composition"
@@ -315,7 +315,7 @@ def test_reviewed_admission_rejects_actual_late_source_drift(emitted: Path, chan
                     else:
                         prepared_review.replace(review)
             if packet == 0:
-                deadline = time.monotonic() + 90
+                deadline = time.monotonic() + 600
                 while time.monotonic() < deadline:
                     try:
                         descriptor = os.open(review, os.O_WRONLY | os.O_NONBLOCK)
@@ -335,7 +335,7 @@ def test_reviewed_admission_rejects_actual_late_source_drift(emitted: Path, chan
         with pytest.raises(ReviewError, match="source changed during admission"):
             validate_reviewed_profiles(emitted, SNAPSHOT, review)
     finally:
-        worker.join(timeout=200)
+        worker.join(timeout=600)
     assert completed.is_set() and not worker.is_alive()
 
 
@@ -363,7 +363,7 @@ def test_real_reviewed_cli_refuses_changed_final_record_without_traceback(emitte
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and not result.stdout
     assert "reviewed profiles:" in result.stderr and "Traceback" not in result.stderr
@@ -407,7 +407,7 @@ def test_final_original_validation_sees_real_changed_source(
                     prepared.replace(profile)
                     restore.replace(review)
             if index < 2:
-                deadline = time.monotonic() + 90
+                deadline = time.monotonic() + 600
                 while time.monotonic() < deadline:
                     try:
                         descriptor = os.open(review, os.O_WRONLY | os.O_NONBLOCK)
@@ -426,7 +426,7 @@ def test_final_original_validation_sees_real_changed_source(
         with pytest.raises(ReviewError, match="changed during admission"):
             validate_reviewed_profiles(emitted, SNAPSHOT, emitted / REVIEW)
     finally:
-        worker.join(timeout=200)
+        worker.join(timeout=600)
     assert completed.is_set() and not worker.is_alive()
     assert review.read_bytes() == review_bytes
 

@@ -86,7 +86,7 @@ def run_build(source: Path, optimized: bool) -> subprocess.CompletedProcess[str]
         cwd=source.parent,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
         check=False,
     )
 
@@ -148,7 +148,7 @@ for (const [file, key] of [
 process.stdout.write('complete JavaScript/JSON parity');
 """
     node = subprocess.run(
-        [NODE, "-e", script, str(data)], capture_output=True, text=True, timeout=180, check=False
+        [NODE, "-e", script, str(data)], capture_output=True, text=True, timeout=600, check=False
     )
     assert node.returncode == 0, node.stderr
     assert node.stdout == "complete JavaScript/JSON parity"

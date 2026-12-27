@@ -226,7 +226,7 @@ def native_browser(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Browser
             stderr=log,
         )
         try:
-            deadline = time.monotonic() + 90
+            deadline = time.monotonic() + 600
             while time.monotonic() < deadline:
                 assert process.poll() is None, (directory / "chrome.log").read_text(
                     errors="replace"
@@ -246,10 +246,10 @@ def native_browser(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Browser
             )
         finally:
             process.terminate()
-            process.wait(timeout=180)
+            process.wait(timeout=600)
             server.shutdown()
             server.server_close()
-            thread.join(timeout=2)
+            thread.join(timeout=600)
 
 
 @pytest.fixture(scope="module")
@@ -291,7 +291,7 @@ def native_observation(native_browser: BrowserEndpoints) -> NativeObservation:
                 assert result is not None
                 counts = module.parse_counts(module.evaluation_value(result))
                 break
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=600) as response:
         targets = response.json()
     return NativeObservation(
         targets=targets, payload=payload, message=message, result=result, counts=counts

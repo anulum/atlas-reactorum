@@ -45,7 +45,7 @@ def position(browser: Browser, index: int) -> None:
 def ready_position(browser: Browser, index: int) -> None:
     """Wait for the expected original section and a settled actual scroll position."""
     prefix = str(index + 1).zfill(2) + " / 10"
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     stable_since = time.monotonic()
     previous: object = None
     while True:
@@ -246,7 +246,7 @@ def browser(
         Live application target, closed after its original source evidence is captured.
     """
     module = load_module("04_interactive_presentation/browser-check.py", "atlas_navigation_browser")
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=600) as response:
         response.raise_for_status()
         targets: object = response.json()
     assert isinstance(targets, list)

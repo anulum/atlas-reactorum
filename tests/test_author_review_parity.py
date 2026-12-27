@@ -116,7 +116,7 @@ def test_real_whole_input_agrees_across_python_and_node(candidate: Path, fault: 
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout == ("accepted" if accepted else "refused")

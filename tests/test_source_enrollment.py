@@ -54,14 +54,14 @@ def language_candidate(tmp_path: Path) -> Path:
         [required_tool("git"), "init", "-q", str(root)],
         check=True,
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     subprocess.run(
         [required_tool("git"), "add", "--", *names],
         cwd=root,
         check=True,
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     return root
 

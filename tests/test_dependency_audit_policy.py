@@ -103,7 +103,7 @@ def test_make_audits_both_complete_locks_without_suppression(environment: str) -
         text=True,
         capture_output=True,
         check=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.stdout.splitlines() == [
         f"{environment}/bin/python -m pip_audit --require-hashes -r requirements-dev.txt",

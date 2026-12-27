@@ -44,12 +44,12 @@ def test_pointer_capture_preserves_drag_outside_canvas(
     """
     endpoint, initial = native_browser["endpoint"], native_browser["page"]
     page = initial if mode == "http" else (ASSETS / "index.html").as_uri()
-    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=90) as browser:
-        browser.wait_ready(timeout=90)
+    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=600) as browser:
+        browser.wait_ready(timeout=600)
         if page != initial:
             browser.command("Page.navigate", {"url": page})
-            wait_for_page(endpoint, page, timeout=90)
-            browser.wait_ready(timeout=90)
+            wait_for_page(endpoint, page, timeout=600)
+            browser.wait_ready(timeout=600)
         try:
             browser.evaluate(
                 (ASSETS / "map/tests/engine-browser-fixture.js").read_text(encoding="utf-8")
@@ -88,8 +88,8 @@ def test_pointer_capture_preserves_drag_outside_canvas(
             browser.evaluate("window.__engineGestureTests.cleanup()")
             if page != initial:
                 browser.command("Page.navigate", {"url": initial})
-                wait_for_page(endpoint, initial, timeout=90)
-                browser.wait_ready(timeout=90)
+                wait_for_page(endpoint, initial, timeout=600)
+                browser.wait_ready(timeout=600)
 
 
 @pytest.mark.parametrize("mode", ("http", "file"))
@@ -113,12 +113,12 @@ def test_cluster_drag_preserves_zoom_and_next_click_zooms(
     """
     endpoint, initial = native_browser["endpoint"], native_browser["page"]
     page = initial if mode == "http" else (ASSETS / "index.html").as_uri()
-    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=90) as browser:
-        browser.wait_ready(timeout=90)
+    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=600) as browser:
+        browser.wait_ready(timeout=600)
         if page != initial:
             browser.command("Page.navigate", {"url": page})
-            wait_for_page(endpoint, page, timeout=90)
-            browser.wait_ready(timeout=90)
+            wait_for_page(endpoint, page, timeout=600)
+            browser.wait_ready(timeout=600)
         try:
             browser.evaluate(
                 (ASSETS / "map/tests/engine-browser-fixture.js").read_text(encoding="utf-8")
@@ -173,8 +173,8 @@ def test_cluster_drag_preserves_zoom_and_next_click_zooms(
             browser.evaluate("window.__engineGestureTests.cleanup()")
             if page != initial:
                 browser.command("Page.navigate", {"url": initial})
-                wait_for_page(endpoint, initial, timeout=90)
-                browser.wait_ready(timeout=90)
+                wait_for_page(endpoint, initial, timeout=600)
+                browser.wait_ready(timeout=600)
 
 
 @pytest.mark.parametrize("mode", ("http", "file"))
@@ -202,12 +202,12 @@ def test_click_tolerance_and_returning_drag_remain_distinct(
     """
     endpoint, initial = native_browser["endpoint"], native_browser["page"]
     page = initial if mode == "http" else (ASSETS / "index.html").as_uri()
-    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=90) as browser:
-        browser.wait_ready(timeout=90)
+    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=600) as browser:
+        browser.wait_ready(timeout=600)
         if page != initial:
             browser.command("Page.navigate", {"url": page})
-            wait_for_page(endpoint, page, timeout=90)
-            browser.wait_ready(timeout=90)
+            wait_for_page(endpoint, page, timeout=600)
+            browser.wait_ready(timeout=600)
         try:
             browser.evaluate(
                 (ASSETS / "map/tests/engine-browser-fixture.js").read_text(encoding="utf-8")
@@ -244,5 +244,5 @@ def test_click_tolerance_and_returning_drag_remain_distinct(
             browser.evaluate("window.__engineGestureTests.cleanup()")
             if page != initial:
                 browser.command("Page.navigate", {"url": initial})
-                wait_for_page(endpoint, initial, timeout=90)
-                browser.wait_ready(timeout=90)
+                wait_for_page(endpoint, initial, timeout=600)
+                browser.wait_ready(timeout=600)

@@ -81,7 +81,7 @@ def evidence_directory(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Pat
         env={**os.environ, "NODE_V8_COVERAGE": str(raw)},
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert all(

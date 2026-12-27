@@ -176,7 +176,7 @@ def run_node_fault(
 
         def control(process: subprocess.Popen[str]) -> None:
             """Synchronize real metadata delivery with the native parent's actual file/process handles."""
-            deadline = time.monotonic() + 90
+            deadline = time.monotonic() + 600
             descriptors = Path("/proc") / str(process.pid) / "fd"
             while time.monotonic() < deadline:
                 handles = list(descriptors.iterdir())

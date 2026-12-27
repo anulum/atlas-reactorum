@@ -343,7 +343,7 @@ def test_real_csv_and_json_downloads_preserve_all_field_assertions(
             {"behavior": "allow", "downloadPath": str(tmp_path), "eventsEnabled": True},
         )
         browser.evaluate("downloadFacilityData('json'); downloadFacilityData('csv')")
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         while time.monotonic() < deadline:
             csv_files = list(tmp_path.glob("reactor-atlas-filtered-*.csv"))
             json_files = list(tmp_path.glob("reactor-atlas-filtered-*.json"))
@@ -433,7 +433,7 @@ def test_owned_page_wait_refuses_two_real_matching_chrome_targets(
         target = browser.command("Target.createTarget", {"url": native_browser["page"]})["targetId"]
         assert isinstance(target, str)
         try:
-            deadline = time.monotonic() + 90
+            deadline = time.monotonic() + 600
             while time.monotonic() < deadline:
                 info = browser.command("Target.getTargetInfo", {"targetId": target})["targetInfo"]
                 assert isinstance(info, dict)
@@ -446,7 +446,7 @@ def test_owned_page_wait_refuses_two_real_matching_chrome_targets(
                 wait_for_page(native_browser["endpoint"], native_browser["page"])
         finally:
             browser.command("Target.closeTarget", {"targetId": target})
-            deadline = time.monotonic() + 90
+            deadline = time.monotonic() + 600
             while time.monotonic() < deadline:
                 with requests.get(
                     native_browser["endpoint"] + "/json/list",

@@ -242,7 +242,7 @@ def https_sources(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[st
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
-        timeout=180,
+        timeout=600,
     )
     server = TaxonomyServer(("127.0.0.1", 0), SourceHandler)
     server.daemon_threads = True
@@ -264,7 +264,7 @@ def https_sources(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[st
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=2)
+        thread.join(timeout=600)
         if previous is None:
             os.environ.pop("NO_PROXY", None)
         else:

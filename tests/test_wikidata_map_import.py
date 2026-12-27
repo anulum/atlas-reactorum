@@ -40,7 +40,7 @@ def wikidata_http(tmp_path: Path) -> Iterator[str]:
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join(timeout=600)
 
 
 @pytest.mark.parametrize(

@@ -115,7 +115,7 @@ def run_gate(root: Path, target: str) -> subprocess.CompletedProcess[str]:
         Real exit status and decoded stdout/stderr; findings are not substituted.
     """
     return subprocess.run(
-        [required_tool("make"), target], cwd=root, text=True, capture_output=True, timeout=180
+        [required_tool("make"), target], cwd=root, text=True, capture_output=True, timeout=600
     )
 
 

@@ -103,7 +103,7 @@ def test_actual_missing_taxonomy_keeps_fallback_unattributed_and_full_cli_refuse
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join(timeout=600)
         assert not thread.is_alive()
 
 

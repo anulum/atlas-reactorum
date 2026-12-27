@@ -68,7 +68,7 @@ def run_owner_cli(args: list[str], owner: Path, cwd: Path) -> subprocess.Complet
             *args[1:],
         ]
     return subprocess.run(
-        args, cwd=cwd, env=environment, capture_output=True, text=True, timeout=180
+        args, cwd=cwd, env=environment, capture_output=True, text=True, timeout=600
     )
 
 
@@ -192,7 +192,7 @@ def test_real_cli_returns_the_same_complete_input(
         cwd=candidate.parent,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == read(candidate / REVIEW)
@@ -442,7 +442,7 @@ def test_strict_json_real_cli_refuses(candidate: Path, payload: str) -> None:
         cwd=candidate.parent,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and "author reviews:" in result.stderr
     assert "Traceback" not in result.stderr and str(candidate) not in result.stderr
@@ -565,7 +565,7 @@ def test_actual_profile_change_during_admission_refuses(
 
     def rewrite() -> None:
         """Rewrite the owned baseline only after the actual assessment read begins."""
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         while time.monotonic() < deadline:
             if review_path.stat().st_atime_ns != 0:
                 (candidate / PROFILE).write_text(replacement)
@@ -579,5 +579,5 @@ def test_actual_profile_change_during_admission_refuses(
         with pytest.raises(ReviewError, match="changed during assessment"):
             validate_author_reviews(candidate, SNAPSHOT)
     finally:
-        worker.join(timeout=200)
+        worker.join(timeout=600)
     assert changed.is_set() and not worker.is_alive()

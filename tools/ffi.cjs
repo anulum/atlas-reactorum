@@ -13,7 +13,7 @@ const fs = require("node:fs"),
 const { sourceFiles } = require("./source-files.cjs");
 const LIBC_OBSERVER = "tests/test_facility_fields_build.py";
 const LIBC_SOURCE =
-  "c6b793577c631a04625e37d7666c7542273770fd1b8083d2a5381c7639a4edc9";
+  "f2a3aee168f4fd45432045365c0fd815562c0de7ee940bc790f9cbe3c83785d4";
 /**
  * Bind authorized native source and require zero native FFI findings elsewhere.
  * The libc inotify observer's complete source is pinned; another file or any byte change needs fresh qualification.

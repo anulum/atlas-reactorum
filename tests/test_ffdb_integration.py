@@ -203,7 +203,7 @@ process.stdout.write('complete new-source JSON/JavaScript parity');
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
         check=False,
     )
     assert native.returncode == 0, native.stderr

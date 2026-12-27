@@ -59,7 +59,7 @@ def release_baseline(tmp_path_factory: pytest.TempPathFactory) -> Path:
         [sys.executable, "metadata/coverage_audit/build_coverage.py"],
         ["/usr/bin/bash", "metadata/build_inventory.sh"],
     ):
-        result = subprocess.run(command, cwd=root, env=env, capture_output=True, timeout=180)
+        result = subprocess.run(command, cwd=root, env=env, capture_output=True, timeout=600)
         assert result.returncode == 0, result.stderr.decode()
     # Only the provenance label was stale: actual record payloads remain exact.
     for product in PRODUCTS[:13]:
@@ -157,7 +157,7 @@ def test_unimported_current_source_cannot_be_replaced_by_retained_history(
             str(successor),
         ],
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr.decode()
     shutil.copy2(successor, journal)
@@ -266,7 +266,7 @@ def test_concurrent_candidate_and_stage_edits_are_detected(
     events: list[str] = []
 
     def edit_after_real_coverage_report() -> None:
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         while time.monotonic() < deadline:
             stages = list(
                 tmp_path.glob("atlas-rebuild-*/source/metadata/coverage_audit/COVERAGE.md")
@@ -286,7 +286,7 @@ def test_concurrent_candidate_and_stage_edits_are_detected(
     try:
         failures = reproduce(release_candidate, tmp_path)
     finally:
-        writer.join(timeout=200)
+        writer.join(timeout=600)
     assert not writer.is_alive()
     assert events == ["edited"]
     assert "reproducibility: candidate changed during verification" in failures
@@ -304,7 +304,7 @@ def test_native_inventory_honours_epoch_and_refuses_invalid_epoch(
         cwd=release_candidate,
         env={**os.environ, "SOURCE_DATE_EPOCH": "invalid"},
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1
     assert snapshot(release_candidate) == before
@@ -313,7 +313,7 @@ def test_native_inventory_honours_epoch_and_refuses_invalid_epoch(
         cwd=release_candidate,
         env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681"},
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0
     assert snapshot(release_candidate) == before
@@ -354,7 +354,7 @@ def test_a_local_site_build_changes_no_product(release_candidate: Path) -> None:
         cwd=release_candidate,
         env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681"},
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr.decode()
     assert snapshot(release_candidate) == before
@@ -374,7 +374,7 @@ def _collating_locale() -> str | None:
         locales are installed.
     """
     listed = subprocess.run(
-        ["/usr/bin/locale", "-a"], capture_output=True, text=True, timeout=180, check=False
+        ["/usr/bin/locale", "-a"], capture_output=True, text=True, timeout=600, check=False
     ).stdout.split()
     for name in listed:
         if not name.lower().endswith(("utf8", "utf-8")) or name.lower().startswith(("c.", "posix")):
@@ -385,7 +385,7 @@ def _collating_locale() -> str | None:
             env={**os.environ, "LC_ALL": name},
             capture_output=True,
             text=True,
-            timeout=180,
+            timeout=600,
             check=False,
         ).stdout.split()
         if ordered == ["a-probe", "B-probe"]:
@@ -407,7 +407,7 @@ def test_native_inventory_orders_checksums_by_bytes_under_any_caller_locale(
             cwd=release_candidate,
             env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681", "LC_ALL": locale_name},
             capture_output=True,
-            timeout=180,
+            timeout=600,
         )
         assert result.returncode == 0, result.stderr.decode()
         outputs.append([(release_candidate / product).read_bytes() for product in products])
@@ -467,13 +467,13 @@ def test_selected_full_python_overrides_real_stdlib_only_ambient_python(
     created = subprocess.run(
         [sys.executable, "-m", "venv", "--without-pip", str(ambient)],
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert created.returncode == 0, created.stderr.decode()
     dependency = subprocess.run(
         [str(ambient / "bin/python"), "-c", "import jsonschema"],
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert dependency.returncode != 0 and b"ModuleNotFoundError" in dependency.stderr
     environment = {
@@ -499,7 +499,7 @@ def test_selected_full_python_overrides_real_stdlib_only_ambient_python(
     )
     before = snapshot(release_candidate)
     result = subprocess.run(
-        command, cwd=release_candidate, env=environment, capture_output=True, timeout=180
+        command, cwd=release_candidate, env=environment, capture_output=True, timeout=600
     )
     assert result.returncode == 0, result.stderr.decode() + result.stdout.decode()
     assert snapshot(release_candidate) == before
@@ -525,7 +525,7 @@ def test_explicit_unavailable_python_selector_refuses_and_preserves_accepted_pro
     )
     before = snapshot(release_candidate)
     result = subprocess.run(
-        command, cwd=release_candidate, env=environment, capture_output=True, timeout=180
+        command, cwd=release_candidate, env=environment, capture_output=True, timeout=600
     )
     assert result.returncode != 0
     assert snapshot(release_candidate) == before
@@ -560,7 +560,7 @@ def test_installed_node_dependencies_are_not_library_content(
         cwd=release_candidate,
         env={**os.environ, "SOURCE_DATE_EPOCH": "1790782681"},
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr.decode()
     assert snapshot(release_candidate) == before

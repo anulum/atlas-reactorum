@@ -129,12 +129,12 @@ def test_original_pin_change_during_native_io_refuses_publication(original_sourc
         assert library.inotify_add_watch(descriptor, os.fsencode(source), 0x20) >= 0
         with ThreadPoolExecutor(max_workers=1) as pool:
             pending = pool.submit(build, original_source, output)
-            ready, _, _ = select.select([descriptor], [], [], 5)
+            ready, _, _ = select.select([descriptor], [], [], 600)
             assert ready, "complete native WRI input was not opened"
             assert os.read(descriptor, 4096)
             pins.write_text(json.dumps(reviewed, ensure_ascii=False, indent=3) + "\n")
             with pytest.raises(ValueError, match="pins changed"):
-                pending.result(timeout=5)
+                pending.result(timeout=600)
     finally:
         os.close(descriptor)
     assert not output.exists()

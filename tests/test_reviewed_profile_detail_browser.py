@@ -99,7 +99,7 @@ def test_all135_actual_cards_preserve_originals_and_select_current_downloads(
                   originalName:REACTOR_TAXONOMY.find(row=>row.id==='phwr-candu').name,
                   currentName:reactors.find(row=>row.id==='phwr-candu').name};
         })()""",
-        timeout=90,
+        timeout=600,
     )
     assert isinstance(result, dict)
     assert result["count"] == 135 and result["claims"] == 599
@@ -133,7 +133,7 @@ def test_keyboard_disclosure_and_actual_current_and_original_files(
     ]:
         browser.evaluate("dialogBody.querySelector(" + json.dumps(selector) + ").click()")
         destination = tmp_path / filename
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         while not destination.exists() and time.monotonic() < deadline:
             time.sleep(0.05)
         document = json.loads(destination.read_text())

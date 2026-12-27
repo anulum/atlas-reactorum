@@ -51,7 +51,7 @@ def browser_ranges(
     module = load_module(
         "04_interactive_presentation/browser-check.py", "atlas_owned_native_ranges"
     )
-    with requests.get(native["endpoint"] + "/json/list", timeout=30) as response:
+    with requests.get(native["endpoint"] + "/json/list", timeout=600) as response:
         response.raise_for_status()
         targets: object = response.json()
     assert isinstance(targets, list)

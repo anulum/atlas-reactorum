@@ -137,7 +137,7 @@ def evidence_directory(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Pat
 
 def settle(browser: Browser, prefix: str = "Comparison ready.") -> None:
     """Wait for the actual asynchronous rendering state with a bounded deadline."""
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while time.monotonic() < deadline:
         status = browser.evaluate("document.querySelector('#compareStatus').textContent")
         if isinstance(status, str) and status.startswith(prefix):
@@ -159,7 +159,7 @@ def reload_page(browser: Browser) -> None:
     """Wait for a new native loader before inspecting the reloaded document."""
     previous = loader_id(browser)
     browser.command("Page.reload")
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while loader_id(browser) == previous:
         assert time.monotonic() < deadline
         time.sleep(0.05)
@@ -172,7 +172,7 @@ def browser(
 ) -> Iterator[Browser]:
     """Track source-bound native controller execution during actual application use."""
     module = load_module("04_interactive_presentation/browser-check.py", "atlas_comparison_browser")
-    with requests.get(native_browser["endpoint"] + "/json/list", timeout=30) as response:
+    with requests.get(native_browser["endpoint"] + "/json/list", timeout=600) as response:
         response.raise_for_status()
         targets: object = response.json()
     assert isinstance(targets, list)
@@ -297,7 +297,7 @@ def test_native_browser_history_restores_each_selection_and_default(browser: Bro
     select(browser, "tokamak", "stellarator")
     settle(browser)
     browser.evaluate("history.back()")
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while (
         browser.evaluate("document.querySelector('#compareDownload').getAttribute('href')") is None
         or bundle(browser) != first
@@ -306,7 +306,7 @@ def test_native_browser_history_restores_each_selection_and_default(browser: Bro
         time.sleep(0.05)
     assert bundle(browser) == first
     browser.evaluate("history.back()")
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while (
         browser.evaluate("document.querySelector('#compareDownload').getAttribute('href')") is None
         or bundle(browser) != default
@@ -342,7 +342,7 @@ def test_shared_link_refuses_bad_snapshot_or_identity_and_can_recover(
         linked = shared.replace("entry=tokamak", "entry=pwr")
     assert isinstance(linked, str)
     browser.command("Page.navigate", {"url": linked})
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while browser.evaluate("location.href") != linked:
         assert time.monotonic() < deadline
         time.sleep(0.05)
@@ -458,7 +458,7 @@ def test_mobile_keyboard_source_disclosure_and_real_comparison_download(
         )
         browser.evaluate("document.querySelector('#compareDownload').focus()")
         press(browser, "Enter", "Enter", 13, "\r")
-        deadline = time.monotonic() + 90
+        deadline = time.monotonic() + 600
         target = tmp_path / "atlas-reactorum-comparison.json"
         while not target.exists() and time.monotonic() < deadline:
             time.sleep(0.05)

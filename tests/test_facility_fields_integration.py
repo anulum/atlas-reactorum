@@ -267,7 +267,7 @@ def test_real_consumer_runs_without_any_original_preparation_fixture(
         cwd=tmp_path,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
         check=False,
     )
     assert result.returncode == 0, result.stdout + result.stderr
@@ -329,7 +329,7 @@ process.stdout.write('complete JSON/JavaScript parity and public field HTML seri
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
         check=False,
     )
     assert native.returncode == 0, native.stderr

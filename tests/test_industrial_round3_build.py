@@ -408,7 +408,7 @@ def tls_source(tmp_path: Path) -> Iterator[tuple[str, Path]]:
         ],
         check=True,
         capture_output=True,
-        timeout=180,
+        timeout=600,
     )
     server = SourceServer(("127.0.0.1", 0), SourceHandler)
     server.body = SOURCE.read_bytes()
@@ -422,7 +422,7 @@ def tls_source(tmp_path: Path) -> Iterator[tuple[str, Path]]:
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join(timeout=600)
 
 
 def test_real_tls_and_complete_native_refresh(

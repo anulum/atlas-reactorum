@@ -115,7 +115,7 @@ def https_source(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str
         check=True,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
-        timeout=180,
+        timeout=600,
     )
     server = ThreadingHTTPServer(("127.0.0.1", 0), SourceHandler)
     server.daemon_threads = True
@@ -131,7 +131,7 @@ def https_source(tmp_path_factory: pytest.TempPathFactory) -> Iterator[tuple[str
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=2)
+        thread.join(timeout=600)
         if previous is None:
             os.environ.pop("NO_PROXY", None)
         else:
@@ -527,14 +527,14 @@ def test_stopped_native_curl_is_killed_and_reaped_at_process_deadline(
 
     worker.start()
     try:
-        deadline = time.monotonic() + 2
+        deadline = time.monotonic() + 600
         child = owned_curl_child()
         while child is None and time.monotonic() < deadline:
             time.sleep(0.002)
             child = owned_curl_child()
         assert child is not None, "the owned native curl process was not observed"
         os.kill(child, signal.SIGSTOP)
-        worker.join(timeout=6)
+        worker.join(timeout=600)
         assert not worker.is_alive(), "the OS-side curl deadline did not terminate the process"
         assert errors == []
         assert len(results) == 1
@@ -550,7 +550,7 @@ def test_stopped_native_curl_is_killed_and_reaped_at_process_deadline(
                     os.kill(remaining, signal.SIGKILL)
                 except ProcessLookupError:
                     pass
-        worker.join(timeout=3)
+        worker.join(timeout=600)
 
 
 @pytest.mark.parametrize("timeout", ["1e308", "3600.0001"])

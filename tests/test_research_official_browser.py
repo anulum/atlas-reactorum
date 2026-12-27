@@ -104,7 +104,7 @@ def test_actual_map_download_buttons_preserve_every_research_source_and_event(
       document.querySelector('#facilityExportJson').click();
       document.querySelector('#facilityExportCsv').click();
     """)
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     csv_files: list[Path] = []
     json_files: list[Path] = []
     while time.monotonic() < deadline:

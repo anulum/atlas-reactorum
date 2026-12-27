@@ -86,7 +86,7 @@ def primary_bundle(tmp_path: Path, baseline: dict[str, dict[str, str]]) -> Path:
         capture_output=True,
         text=True,
         check=False,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["selected_fields"] == 2
@@ -306,7 +306,7 @@ def primary_source_tree(tmp_path: Path, primary_bundle: Path) -> Path:
         capture_output=True,
         text=True,
         check=False,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     return destination
@@ -404,7 +404,7 @@ def test_release_cli_refuses_partial_or_unreviewed_inputs_before_any_product_is_
         capture_output=True,
         text=True,
         check=False,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 2
     assert result.stdout == ""

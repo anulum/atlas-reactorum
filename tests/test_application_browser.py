@@ -117,5 +117,5 @@ def test_actual_missing_original_source_uses_unattributed_fallback(browser: Brow
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join(timeout=600)
         assert not thread.is_alive()

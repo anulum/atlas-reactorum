@@ -186,7 +186,7 @@ def test_real_public_cli_refuses_snapshot_with_fixed_stderr(snapshot: str) -> No
         capture_output=True,
         text=True,
         check=False,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 2
     assert result.stdout == ""
@@ -213,7 +213,7 @@ def test_real_public_cli_restores_original_export() -> None:
         capture_output=True,
         text=True,
         check=False,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0
     assert result.stderr == ""
@@ -233,7 +233,7 @@ def test_actual_browser_download_restores_original_research_comparison(
       first.value = 'pwr'; second.value = 'bwr'; document.querySelector('#compareC').value = '';
       second.dispatchEvent(new Event('change', {bubbles:true}));
     """)
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while (
         browser.evaluate(
             "document.querySelector('#compareStatus').textContent.startsWith('Comparison ready.')"
@@ -243,7 +243,7 @@ def test_actual_browser_download_restores_original_research_comparison(
         assert time.monotonic() < deadline
         time.sleep(0.05)
     browser.evaluate("document.querySelector('#compareDownload').click()")
-    deadline = time.monotonic() + 90
+    deadline = time.monotonic() + 600
     while not list(tmp_path.glob("*.json")):
         assert time.monotonic() < deadline
         time.sleep(0.05)

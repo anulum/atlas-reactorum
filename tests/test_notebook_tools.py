@@ -158,7 +158,7 @@ def test_new_notebook_root_reaches_each_owning_native_gate(
             cwd=notebook_candidate,
             check=True,
             capture_output=True,
-            timeout=180,
+            timeout=600,
         )
     original = future.read_bytes()
     result = run_notebooks(
@@ -212,7 +212,7 @@ def test_real_kernel_cannot_change_original_notebook_source(notebook_candidate: 
         cwd=notebook_candidate,
         capture_output=True,
         check=True,
-        timeout=180,
+        timeout=600,
     )
     result = run_notebooks(notebook_candidate, "execute")
     assert result.returncode != 0

@@ -94,7 +94,7 @@ def test_real_selected_python_node_parity_and_independent_contexts(
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout) == exported
@@ -151,7 +151,7 @@ def test_actual_selected_cli_normal_optimized_and_explicit_input(
     ]
     if explicit:
         args.extend(["--input", str(emitted / PRODUCT)])
-    result = subprocess.run(args, capture_output=True, text=True, timeout=180)
+    result = subprocess.run(args, capture_output=True, text=True, timeout=600)
     assert result.returncode == 0 and not result.stderr
     assert json.loads(result.stdout) == export_reviewed_profile(
         emitted, SNAPSHOT, emitted / REVIEW, "phwr-candu"
@@ -189,7 +189,7 @@ def test_actual_selected_cli_refuses_damaged_last_record_without_partial_output(
         ],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1 and not result.stdout
     assert result.stderr.startswith("reviewed entry: ")

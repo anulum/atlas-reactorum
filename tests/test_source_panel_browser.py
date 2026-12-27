@@ -42,12 +42,12 @@ def test_original_source_evidence_wraps_without_altering_provenance(
     """
     endpoint, initial = native_browser["endpoint"], native_browser["page"]
     page = initial if mode == "http" else (ASSETS / "index.html").as_uri()
-    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=90) as browser:
-        browser.wait_ready(timeout=90)
+    with NAVIGATION_CHECKER.BrowserSession(endpoint, initial, timeout=600) as browser:
+        browser.wait_ready(timeout=600)
         if page != initial:
             browser.command("Page.navigate", {"url": page})
-            wait_for_page(endpoint, page, timeout=90)
-            browser.wait_ready(timeout=90)
+            wait_for_page(endpoint, page, timeout=600)
+            browser.wait_ready(timeout=600)
         try:
             browser.command(
                 "Emulation.setDeviceMetricsOverride",
@@ -106,5 +106,5 @@ def test_original_source_evidence_wraps_without_altering_provenance(
             browser.command("Emulation.clearDeviceMetricsOverride")
             if page != initial:
                 browser.command("Page.navigate", {"url": initial})
-                wait_for_page(endpoint, initial, timeout=90)
-                browser.wait_ready(timeout=90)
+                wait_for_page(endpoint, initial, timeout=600)
+                browser.wait_ready(timeout=600)

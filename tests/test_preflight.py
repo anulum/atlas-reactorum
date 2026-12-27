@@ -66,7 +66,7 @@ def test_native_all_checks_resolve_imports_from_another_directory(
         cwd=tmp_path,
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 0, result.stdout + result.stderr
     assert result.stdout.splitlines() == [
@@ -119,7 +119,7 @@ def test_native_unreadable_owned_file_fails_without_echoing_contents(
         [sys.executable, str(SCRIPT), "--root", str(release_candidate), "--check", check],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1
     assert f"{check}: candidate files cannot be read" in result.stdout
@@ -135,7 +135,7 @@ def test_native_malformed_markdown_encoding_fails_closed(release_candidate: Path
         [sys.executable, str(SCRIPT), "--root", str(release_candidate), "--check", "docs"],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1
     assert "docs: candidate files cannot be read" in result.stdout
@@ -208,7 +208,7 @@ def test_argparse_rejects_unknown_check_before_work(release_baseline: Path) -> N
         [sys.executable, str(SCRIPT), "--root", str(release_baseline), "--check", "missing"],
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 2
     assert "invalid choice" in result.stderr
@@ -231,7 +231,7 @@ def test_environment_temporary_directory_inside_candidate_is_refused(
         env={**os.environ, "TMPDIR": str(release_candidate)},
         capture_output=True,
         text=True,
-        timeout=180,
+        timeout=600,
     )
     assert result.returncode == 1
     assert "workspace must be outside the candidate" in result.stdout

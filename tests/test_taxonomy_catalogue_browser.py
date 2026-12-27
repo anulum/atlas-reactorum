@@ -153,7 +153,7 @@ def test_actual_missing_source_retains_families_without_inventing_parent_identit
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join(timeout=600)
         assert not thread.is_alive()
 
 

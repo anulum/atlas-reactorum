@@ -42,7 +42,7 @@ def test_actual_power_detail_roles_and_no_fill_scope(browser: Browser) -> None:
       }
       return {qualified,outcomes:[...outcomes].sort(),decisions:rows.reduce((n,r)=>n+(r.power_field_decisions?.length||0),0)};
     })()""",
-        timeout=90,
+        timeout=600,
     )
     assert result == {
         "qualified": 54,

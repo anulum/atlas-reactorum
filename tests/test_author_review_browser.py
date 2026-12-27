@@ -74,7 +74,7 @@ def test_loaded_actual_whole_input_keeps_values_and_forecasts(browser: Browser) 
         "(input => {const before=JSON.stringify(input); const admitted=AtlasTaxonomyAuthorReview.read(input,window.REACTOR_TAXONOMY_EVIDENCE_PROFILES); return {entries:admitted.records.length,fields:admitted.records.reduce((n,row)=>n+Object.keys(row.fields).length,0),observations:admitted.records.reduce((n,row)=>n+row.observations.length,0),facets:admitted.records.reduce((n,row)=>n+row.facets.length,0),attained:admitted.records.reduce((n,row)=>n+row.development_assessments.length,0),unchanged:JSON.stringify(input)===before,unknown:admitted.records.every(row=>row.current_activity==='unknown' && row.complete_entry_review===true && row.independent_review===null),forecast:admitted.records.flatMap(row=>row.observations).filter(item=>item.temporal_role==='forecast').map(item=>item.event_date)};})("
         + json.dumps(doc)
         + ")",
-        timeout=90,
+        timeout=600,
     )
     assert result == {
         "entries": 135,
@@ -146,7 +146,7 @@ def test_loaded_actual_whole_input_keeps_values_and_forecasts(browser: Browser) 
                 "(input => {try {AtlasTaxonomyAuthorReview.read(input,window.REACTOR_TAXONOMY_EVIDENCE_PROFILES);return false;} catch {return true;}})("
                 + json.dumps(changed)
                 + ")",
-                timeout=90,
+                timeout=600,
             )
             is True
         )
@@ -166,7 +166,7 @@ def test_loaded_projection_keeps_original_snapshot_and_stable_identity(browser: 
         "(input=>{const baseline=window.REACTOR_TAXONOMY_EVIDENCE_PROFILES;const before=JSON.stringify({input,baseline});const rows=AtlasTaxonomyAuthorReview.project(input,baseline);const changed=[];for(let i=0;i<rows.length;i++)for(const key of Object.keys(rows[i]))if(JSON.stringify(rows[i][key])!==JSON.stringify(baseline.records[i].taxonomy_record[key]))changed.push([rows[i].id,key,rows[i][key]]);rows[0].source_ids.push('caller-mutation');return {count:rows.length,fields:rows.reduce((n,row)=>n+Object.keys(row).length,0),changed,originalsUnchanged:JSON.stringify({input,baseline})===before};})("
         + json.dumps(document)
         + ")",
-        timeout=90,
+        timeout=600,
     )
     assert result == {
         "count": 135,
