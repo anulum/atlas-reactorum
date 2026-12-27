@@ -115,7 +115,7 @@ JavaScript development graph. Install the package manager with
 executables to PATH. No package of this lock has an installation script, and the
 package manager refuses such scripts by default. TypeScript6.0.3 remains within the native
 parser's declared `>=4.8.4 <6.1.0` peer range. `make lint` includes ESLint10.17.0,
-JSDoc65.10.3 and Prettier3.10.3; `make typecheck` includes TypeScript6.0.3
+JSDoc65.10.4 and Prettier3.10.3; `make typecheck` includes TypeScript6.0.3
 with `allowJs`, `checkJs`, `strict` and declaration checking. The same
 commands run from the installed pre-commit hooks and hosted correctness CI.
 Tracked and new JS, CJS and MJS files enter native discovery, including new
