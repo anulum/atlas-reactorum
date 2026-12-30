@@ -1,0 +1,22 @@
+{
+  "$schema": "./repository-domain.schema.json",
+  "boundary": "Atlas Reactorum is a static evidence library with an offline interactive front end.",
+  "category": "evidence_library",
+  "entry_points": {
+    "build_datasets": "04_interactive_presentation/scripts/build_datasets.py:main",
+    "build_group_map": "metadata/group_map/build_group_map.py:main"
+  },
+  "owner_group": "SCPN-REACTOR-SYSTEMS",
+  "repository_name": "ATLAS-REACTORUM",
+  "schema": "scpn.repository-domain.v1",
+  "scope_limit": "It owns no reactor physics, no solver mathematics and no control authority. It does not actuate anything.",
+  "sources": {
+    "architecture": "ARCHITECTURE.md",
+    "boundary": "ARCHITECTURE.md",
+    "dependencies": "pyproject.toml",
+    "presentation": "04_interactive_presentation/index.html",
+    "scope_limit": "docs/adr/0001-repository-boundary.md",
+    "validation": "VALIDATION.md",
+    "web_tooling": "package.json"
+  }
+}

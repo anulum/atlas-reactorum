@@ -1,0 +1,98 @@
+{
+  "$id": "urn:scpn:reactor-systems:atlas-reactorum:repository-domain:v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Scope and limits quote the named sources. Entry points name repository paths and public symbols. This record grants no registration or release.",
+  "properties": {
+    "$schema": {
+      "const": "./repository-domain.schema.json"
+    },
+    "boundary": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "category": {
+      "const": "evidence_library"
+    },
+    "entry_points": {
+      "additionalProperties": false,
+      "properties": {
+        "build_datasets": {
+          "const": "04_interactive_presentation/scripts/build_datasets.py:main"
+        },
+        "build_group_map": {
+          "const": "metadata/group_map/build_group_map.py:main"
+        }
+      },
+      "required": [
+        "build_datasets",
+        "build_group_map"
+      ],
+      "type": "object"
+    },
+    "owner_group": {
+      "const": "SCPN-REACTOR-SYSTEMS"
+    },
+    "repository_name": {
+      "const": "ATLAS-REACTORUM"
+    },
+    "schema": {
+      "const": "scpn.repository-domain.v1"
+    },
+    "scope_limit": {
+      "minLength": 1,
+      "pattern": "\\S",
+      "type": "string"
+    },
+    "sources": {
+      "additionalProperties": false,
+      "properties": {
+        "architecture": {
+          "const": "ARCHITECTURE.md"
+        },
+        "boundary": {
+          "const": "ARCHITECTURE.md"
+        },
+        "dependencies": {
+          "const": "pyproject.toml"
+        },
+        "presentation": {
+          "const": "04_interactive_presentation/index.html"
+        },
+        "scope_limit": {
+          "const": "docs/adr/0001-repository-boundary.md"
+        },
+        "validation": {
+          "const": "VALIDATION.md"
+        },
+        "web_tooling": {
+          "const": "package.json"
+        }
+      },
+      "required": [
+        "architecture",
+        "boundary",
+        "dependencies",
+        "presentation",
+        "scope_limit",
+        "validation",
+        "web_tooling"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "$schema",
+    "boundary",
+    "category",
+    "entry_points",
+    "owner_group",
+    "repository_name",
+    "schema",
+    "scope_limit",
+    "sources"
+  ],
+  "title": "ATLAS-REACTORUM repository boundary",
+  "type": "object"
+}
