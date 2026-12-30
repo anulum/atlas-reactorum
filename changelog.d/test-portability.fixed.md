@@ -13,3 +13,5 @@ file system than the checkout, for example in memory: they copy the installed pa
 where a hard link is impossible. The limits that end a hanging process or browser wait
 are longer, so that a loaded machine does not break them, and `browser-check.py` waits up
 to 60 seconds for a page instead of 15.
+The copies of the atlas that many tests work in go as soon as their test has passed. One
+run used to keep them all and could fill a small disk.

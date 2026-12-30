@@ -208,6 +208,10 @@ showcontent = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+# Many tests work in a copy of the atlas. Only the folder of a failed test is kept,
+# or the copies of one run fill tens of gigabytes.
+tmp_path_retention_count = 1
+tmp_path_retention_policy = "failed"
 # A publisher changing a page must not turn the correctness gate red. Cases
 # that reach a third-party publisher carry this marker; `make test` leaves
 # them out and `make source-drift` runs them, outside the gate.
