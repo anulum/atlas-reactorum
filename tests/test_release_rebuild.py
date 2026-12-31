@@ -537,9 +537,10 @@ def test_installed_node_dependencies_are_not_library_content(
 ) -> None:
     """Keep actual installed dependency files out of library counts, duplicates and checksums.
 
-    The installed package contains an empty Markdown file which the library
-    report must not label as missing source content. A copy of the accepted
-    public README also exercises the duplicate boundary in the same native run.
+    The dependency tree holds an installed package that package.json names, an
+    empty Markdown file, which the library report must not label as missing
+    source content, and a copy of the accepted public README, which exercises
+    the duplicate boundary in the same native run.
     All 26 accepted products and owned source bytes must remain identical.
 
     Parameters
@@ -551,9 +552,10 @@ def test_installed_node_dependencies_are_not_library_content(
     """
     before = snapshot(release_candidate)
     dependencies = release_candidate / parent / "node_modules"
-    package = ROOT / "node_modules/napi-build-utils"
+    package = ROOT / "node_modules/globals"
     assert package.is_dir()
-    shutil.copytree(package, dependencies / "napi-build-utils")
+    shutil.copytree(package, dependencies / package.name)
+    (dependencies / "empty.md").touch()
     shutil.copy2(release_candidate / "README.md", dependencies / "library-README.md")
     result = subprocess.run(
         ["/usr/bin/bash", "metadata/build_inventory.sh"],
