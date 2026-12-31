@@ -64,7 +64,7 @@ selected through `TMPDIR`.
 
 The public `package-lock.json` pins the complete JavaScript development graph.
 Install it with `npm ci` using Node26.15.1/npm12.2.3. ESLint10.17.0,
-JSDoc65.12.0, TypeScript6.0.3 and Prettier3.10.3 run through
+JSDoc65.12.1, TypeScript6.0.3 and Prettier3.10.3 run through
 `tools/javascript.cjs`; the same native entry points are used by Make,
 pre-commit hooks and CI. Strict type checking uses declarations for dependencies
 and keeps `skipLibCheck=false`; it does not infer third-party JavaScript under
